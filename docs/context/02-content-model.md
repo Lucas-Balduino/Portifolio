@@ -66,8 +66,10 @@ outcome: string opcional        # D2: uma frase "problema → o que fiz → o qu
                                 # card. Só o autor escreve; "pendente" não aparece.
                                 # Sem métrica inventada.
 design_system: objeto opcional  # painel visual após a ideia principal:
-                                # title?, colors[{name, hex}] (com botão de
-                                # copiar), fonts[{role, family, weights?, webfont}],
+                                # title?, colors[{name, hex, main?}] (com botão de
+                                # copiar; `main: true` em uma cor = cor do projeto
+                                # no site, conceito G1: card em foco e acento do
+                                # case. Sem `main`, o projeto fica neutro), fonts[{role, family, weights?, webfont}],
                                 # link?{href, label}. Padrão único para todos os
                                 # cases: sem escalas de tom nem prints de
                                 # componentes. `webfont: true` só se a família

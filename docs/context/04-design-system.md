@@ -32,7 +32,30 @@ Direção **do site**. Não aplicar tokens novos nesta conversa da spec. Hex nov
 
 Não copiar a paleta por modalidade do Kinetic para o site inteiro.
 
-Fundo liso (`--bg`), sem brilho radial. Seleção de texto, contorno de foco e barra de rolagem usam a paleta (branco/cinza no escuro, preto/cinza no claro).
+### Conceito G1 — "o site é neutro; a cor vem dos projetos" (etapa 8, escolhido pelo autor)
+
+O site continua preto, branco e cinza. A única cor que aparece é a do projeto: a cor marcada com `main: true` em `design_system.colors` do MDX (`src/lib/project-colors.ts`). Nenhum hex novo: as variantes saem dessa cor misturada com branco (tema escuro) ou preto (tema claro) até passar AA.
+
+| Variável | Uso |
+|---|---|
+| `--pc-a` | Acento: ≥ 4,5:1 com `--bg` e `--surface` do tema ativo (`--pc-a-d` / `--pc-a-l`) |
+| `--pc-a-ink` | Texto sobre o acento (seleção, botão do case), ≥ 4,5:1 |
+| `--pc-t` | Fundo tingido do card de `/projetos` em foco; o cinza `--muted` continua ≥ 4,5:1 |
+
+| Projeto | Cor principal | Acento escuro / claro |
+|---|---|---|
+| Kinetic | Primary `#005CEE` | `#2e79f1` / `#005cee` |
+| Mapa Virtual do IdA | Amarelo institucional `#FFEB6A` | `#ffeb6a` / `#7a7133` |
+| Descubra Cerrado | Verde cerrado `#006633` | `#3d8b64` / `#006633` |
+| JetPack Guy | Superfície `#183251` | `#708093` / `#183251` |
+
+Onde a cor aparece:
+- **Home e `/projetos`:** o projeto em foco (mouse, teclado ou, sem eles, o card mais perto do meio da janela) ganha sublinhado de 2px no "Ver case →" e, em `/projetos`, fundo tingido. A cor dele também vai para a seleção de texto, o sublinhado dos links e o ponto do "lucas.". Sem projeto em foco (topo da home), tudo fica neutro. A capa fica com a borda neutra (sem anel colorido, nem no hover) e a capa com as telas ocupa a caixa inteira, sem margem colorida (decisão do autor).
+- **Página do case:** herda a cor como acento: caminho (nome do case), botão principal ("Ver demo"/"Ver protótipo"/"Jogar"), índice (traço atual e linha de progresso), seleção, sublinhados e ponto do "lucas.". A capa do case fica com a borda neutra. O "Próximo projeto" usa a cor do projeto seguinte no hover.
+- **Fica neutro:** fundo (liso), títulos, texto, botões secundários, foco do teclado e o sublinhado do email no fechamento (branco/preto, decisão do autor).
+- Projeto sem `main: true` fica neutro. Transições de cor (300ms) somem com `prefers-reduced-motion`.
+
+Fundo liso (`--bg`), sem brilho radial. Contorno de foco e barra de rolagem usam a paleta (branco/cinza no escuro, preto/cinza no claro); a seleção de texto também, quando não há projeto em foco.
 
 ## Tipo e espaço
 
@@ -49,7 +72,7 @@ Fundo liso (`--bg`), sem brilho radial. Seleção de texto, contorno de foco e b
 | Sobre | Página de leitura na largura da coluna: título e frase com foto redonda ao lado (em cima no celular) → "Por que Design e Computação" → "Como eu trabalho" (3 princípios numerados, cada um com o case de exemplo) → "Agora" → "O que procuro" com "Ver currículo" e "Baixar PDF" → fechamento. Sem listas de formação, ferramentas ou idiomas (ficam no currículo) | — |
 | Contato | Sem formulário: o bloco de fechamento como página, com título "Contato", frase sobre o que procura, email com copiar, LinkedIn e GitHub | — |
 | Rótulos | Maiúsculas com espaçamento só nos rótulos da ficha do case; nos demais lugares, texto normal em `--muted` | — |
-| Motion | `--transition: 240ms`; topo da home entra em cascata (50ms entre itens, `cubic-bezier(0.23, 1, 0.32, 1)`), uma vez; botões afundam a 97% no clique, sem pular no hover. Transição entre páginas (`<ClientRouter />`): a capa do projeto passa do card/linha para o topo do case e volta, só quando está visível nas duas páginas; o resto da página faz um fade. Capas e imagens grandes abaixo da dobra entram com opacidade + 12px em 500ms, uma vez; texto não anima. Capas: cor principal do projeto com o nome na identidade dele, como uma marca (molde no Figma, 1600×1000). Hover nos projetos (só com mouse): a capa de marca dá lugar à capa com as telas (`hover_image`) em 300ms; no toque essa imagem nem é baixada. Scripts rodam a cada página com `onPage` (`src/lib/page.ts`). Respeita `prefers-reduced-motion` | GSAP = horizonte / fora do ROADMAP atual |
+| Motion | `--transition: 240ms`; topo da home entra em cascata (50ms entre itens, `cubic-bezier(0.23, 1, 0.32, 1)`), uma vez; botões afundam a 97% no clique, sem pular no hover. Transição entre páginas (`<ClientRouter />`): a capa do projeto passa do card/linha para o topo do case e volta, só quando está visível nas duas páginas; o resto da página faz um fade. Capas e imagens grandes abaixo da dobra entram com opacidade + 12px em 500ms, uma vez; texto não anima. Capas: cor principal do projeto com o nome na identidade dele, como uma marca (molde no Figma, 1600×1000). Hover nos projetos (só com mouse): a capa de marca dá lugar à capa com as telas (`hover_image`) em 300ms, inteira; no toque essa imagem nem é baixada. Scripts rodam a cada página com `onPage` (`src/lib/page.ts`). Respeita `prefers-reduced-motion` | GSAP = horizonte / fora do ROADMAP atual |
 | Ícones sociais | Texto (“GitHub”, “LinkedIn”) | SVG `(pendente)` — artefato do autor |
 
 ## Fora (agora)

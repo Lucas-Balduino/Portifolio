@@ -47,7 +47,12 @@ const projects = defineCollection({
 		design_system: z
 			.object({
 				title: z.string().optional(),
-				colors: z.array(z.object({ name: z.string().min(1), hex: hexColor })).default([]),
+				// G1 — `main: true` marca a cor do projeto: tinge o card em foco e vira o acento do case.
+				colors: z
+					.array(
+						z.object({ name: z.string().min(1), hex: hexColor, main: z.boolean().default(false) })
+					)
+					.default([]),
 				fonts: z
 					.array(
 						z.object({

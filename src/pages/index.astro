@@ -5,6 +5,7 @@ import ContactCta from '../components/ContactCta.astro';
 import fotoMinha from '../../img/FotoMinha.jpg?url';
 import { META } from '../site-config';
 import { getSortedProjects, projectMeta, hoverScreen } from '../lib/projects';
+import { projectColorStyle } from '../lib/project-colors';
 
 const projects = await getSortedProjects();
 const isFilled = (value?: string) => Boolean(value && value.trim() && value.trim() !== 'pendente');
@@ -57,6 +58,7 @@ const isFilled = (value?: string) => Boolean(value && value.trim() && value.trim
 						}
 						image={entry.data.image}
 						screen={hoverScreen(entry.data)}
+						color={projectColorStyle(entry.data.design_system?.colors)}
 						technologies={entry.data.technologies}
 						meta={projectMeta(entry.data.summary)}
 						reverse={index % 2 === 1}

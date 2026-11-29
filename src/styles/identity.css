@@ -98,10 +98,39 @@ h3 {
 	transform: scale(0.97);
 }
 
-/* Superfícies do navegador na paleta: seleção, foco e barra de rolagem. */
+/* G1 — o site é neutro; a cor vem dos projetos. Cards e case trazem as variáveis do projeto
+   (src/lib/project-colors.ts) num style inline; aqui cada tema escolhe a variante que passa AA.
+   Sem projeto, as variáveis ficam inválidas e tudo cai no neutro (o segundo valor do var()). */
+body,
+.project-row,
+.project-card,
+.case-next-link {
+	--pc-a: var(--pc-a-d);
+	--pc-a-ink: var(--pc-a-ink-d);
+	--pc-t: var(--pc-t-d);
+}
+
+body.theme-light,
+body.theme-light :is(.project-row, .project-card, .case-next-link) {
+	--pc-a: var(--pc-a-l);
+	--pc-a-ink: var(--pc-a-ink-l);
+	--pc-t: var(--pc-t-l);
+}
+
+/* Sublinhados na cor do projeto em foco (o email do fechamento mantém o branco). */
+a {
+	text-decoration-color: var(--pc-a, currentColor);
+}
+
+.brand-dot {
+	color: var(--pc-a, var(--muted));
+	transition: color 300ms ease;
+}
+
+/* Superfícies do navegador na paleta: seleção (na cor do projeto, se houver), foco e barra de rolagem. */
 ::selection {
-	background: var(--text);
-	color: var(--bg);
+	background: var(--pc-a, var(--text));
+	color: var(--pc-a-ink, var(--bg));
 }
 
 :focus-visible {
@@ -156,7 +185,8 @@ h3 {
 
 @media (prefers-reduced-motion: reduce) {
 	.btn,
-	.btn-project {
+	.btn-project,
+	.brand-dot {
 		transition: none;
 	}
 }

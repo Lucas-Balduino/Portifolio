@@ -14,9 +14,11 @@ interface Props {
 	title?: string;
 	description: string;
 	ogImage?: string;
+	/** G1 — variáveis da cor do projeto (`projectColorStyle`): a página do case herda a cor. */
+	projectColor?: string;
 }
 
-const { title = 'Lucas — Portfólio', description, ogImage } = Astro.props;
+const { title = 'Lucas — Portfólio', description, ogImage, projectColor } = Astro.props;
 const currentPath = Astro.url.pathname;
 const canonical = canonicalUrl(currentPath);
 const ogImageAbs = ogImage ? absoluteUrl(ogImage) : absoluteUrl(defaultOgImage);
@@ -62,7 +64,7 @@ const ogImageAbs = ogImage ? absoluteUrl(ogImage) : absoluteUrl(defaultOgImage);
 			});
 		</script>
 	</head>
-	<body>
+	<body style={projectColor}>
 		<script is:inline>
 			(function () {
 				try {
@@ -80,6 +82,7 @@ const ogImageAbs = ogImage ? absoluteUrl(ogImage) : absoluteUrl(defaultOgImage);
 		<Footer />
 		<script>
 			import { onPage } from '../lib/page';
+			import { trackProjectFocus } from '../lib/project-focus';
 
 			// F1 — só a capa visível nas duas páginas faz a passagem; as que estão fora da tela (na
 			// página que sai ou na que entra, já na posição de rolagem final) não "voam" pela tela.
@@ -96,6 +99,9 @@ const ogImageAbs = ogImage ? absoluteUrl(ogImage) : absoluteUrl(defaultOgImage);
 			document.addEventListener('astro:after-swap', unnameOffscreen);
 
 			onPage((signal) => {
+				// G1 — na home e em /projetos, a cor do projeto em foco tinge a página.
+				trackProjectFocus(signal);
+
 				// Tema: o botão é um interruptor "Tema escuro" (ligado = escuro).
 				const themeToggle = document.getElementById('theme-toggle');
 				const syncTheme = () => {
