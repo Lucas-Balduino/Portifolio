@@ -19,6 +19,8 @@ interface Props {
 	eager?: boolean;
 	/** F3 — telas do projeto, mostradas no hover (só com mouse). */
 	screen?: HoverScreen;
+	/** G1 — variáveis da cor do projeto (`projectColorStyle`). */
+	color?: string;
 }
 
 const {
@@ -30,7 +32,8 @@ const {
 	meta,
 	reverse = false,
 	eager = false,
-	screen
+	screen,
+	color
 } = Astro.props;
 
 // Só 2–3 ferramentas; as competências ficam no case.
@@ -51,7 +54,11 @@ const screenImage = screen
 	: undefined;
 ---
 
-<a class:list={['project-row', { 'project-row--reverse': reverse }]} href={`/projetos/${slug}`}>
+<a
+	class:list={['project-row', { 'project-row--reverse': reverse }]}
+	href={`/projetos/${slug}`}
+	style={color}
+>
 	<div class="project-row-media" data-reveal>
 		<img
 			transition:name={`capa-${slug}`}
@@ -193,9 +200,11 @@ const screenImage = screen
 		color: var(--text);
 	}
 
-	.project-row:hover .project-row-cta {
-		text-decoration: underline;
-		text-underline-offset: 4px;
+	.project-row:is(:hover, .is-active) .project-row-cta {
+		text-decoration-line: underline;
+		text-decoration-color: var(--pc-a, currentColor);
+		text-decoration-thickness: 2px;
+		text-underline-offset: 5px;
 	}
 
 	.project-row:focus-visible {
