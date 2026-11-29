@@ -1,0 +1,108 @@
+---
+/**
+ * Capa grande (a imagem vem no slot). Com `href`, ela vira palco de jogo (D8): o botão "Jogar"
+ * troca a capa pelo jogo num iframe, que só carrega no clique e já recebe o foco (espaço e ↑ vão
+ * para ele). Usado no case jogável e na página 404 (G4).
+ */
+interface Props {
+	/** Endereço do jogo. Sem ele, é só a figura da capa. */
+	href?: string;
+	/** Nome do iframe para leitores de tela. */
+	title?: string;
+}
+
+const { href, title = 'Jogo' } = Astro.props;
+---
+
+<figure
+	class:list={['project-image', { 'case-play': href }]}
+	data-play={href}
+	data-play-title={href ? title : undefined}
+>
+	<slot />
+	{
+		href && (
+			<button type="button" class="btn case-play-btn" data-play-start>
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M8 5.5v13l10.5-6.5z" />
+				</svg>
+				Jogar
+			</button>
+		)
+	}
+</figure>
+
+<script>
+	import { onPage } from '../lib/page';
+
+	onPage(() => {
+		for (const stage of document.querySelectorAll<HTMLElement>('[data-play]')) {
+			stage.querySelector('[data-play-start]')?.addEventListener('click', () => {
+				const frame = document.createElement('iframe');
+				frame.className = 'case-play-frame';
+				frame.src = stage.dataset.play ?? '';
+				frame.title = stage.dataset.playTitle ?? 'Jogo';
+				frame.allow = 'autoplay; fullscreen';
+				frame.addEventListener('load', () => frame.focus(), { once: true });
+				stage.replaceChildren(frame);
+				stage.classList.add('is-playing');
+			});
+		}
+	});
+</script>
+
+<style>
+	/* Palco do jogo: a capa em 16:10; depois do clique, altura para o jogo (que é em pé). */
+	.case-play {
+		position: relative;
+		aspect-ratio: 16 / 10;
+		overflow: hidden;
+		border-radius: 8px;
+		border: 1px solid var(--line);
+		background: var(--surface);
+	}
+
+	.case-play.is-playing {
+		aspect-ratio: auto;
+		height: min(80vh, 720px);
+	}
+
+	.case-play :global(.project-hero-img) {
+		height: 100%;
+		border: 0;
+		border-radius: 0;
+	}
+
+	/* Embaixo, no centro: não cobre o nome na capa de marca. No case, na cor do projeto (G1). */
+	.case-play-btn {
+		position: absolute;
+		inset: auto 0 var(--space-6);
+		width: fit-content;
+		height: fit-content;
+		margin-inline: auto;
+		gap: var(--space-2);
+		background: var(--pc-a, var(--accent));
+		color: var(--pc-a-ink, var(--bg));
+		box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+	}
+
+	/* Capa baixa no celular: o botão desce para não encostar no nome. */
+	@media (max-width: 560px) {
+		.case-play-btn {
+			bottom: var(--space-4);
+		}
+	}
+
+	.case-play-btn svg {
+		width: 1.1em;
+		height: 1.1em;
+		fill: currentColor;
+	}
+
+	.case-play :global(.case-play-frame) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		border: 0;
+	}
+</style>

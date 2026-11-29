@@ -6,12 +6,14 @@ import Gallery from '../../components/Gallery.astro';
 import CaseSummary from '../../components/CaseSummary.astro';
 import DesignSystem from '../../components/DesignSystem.astro';
 import ContactCta from '../../components/ContactCta.astro';
+import PlayStage from '../../components/PlayStage.astro';
 import { projectColorStyle } from '../../lib/project-colors';
+import { pageTitle } from '../../site-config';
 import {
 	imageKey,
 	projectImage,
 	responsiveImage,
-	singleImage,
+	openGraphImage,
 	type ResponsiveImage
 } from '../../lib/images';
 
@@ -161,7 +163,7 @@ const cover = await responsiveImage(
 	[640, 960, 1280, 1920],
 	'(max-width: 1148px) calc(100vw - 48px), 1100px'
 );
-const ogImage = await singleImage(data.image, 1200, 'jpg');
+const ogImage = await openGraphImage(data.image);
 const outcome = isFilled(data.outcome) ? data.outcome : undefined;
 const githubHref = data.repo_url.trim();
 const liveHref = data.live_url.trim();
@@ -179,7 +181,7 @@ const nextCover = nextProject
 ---
 
 <Layout
-	title={`${data.title} — Lucas`}
+	title={pageTitle(data.title)}
 	description={data.short_desc}
 	ogImage={ogImage}
 	projectColor={projectColorStyle(data.design_system?.colors)}
@@ -214,11 +216,7 @@ const nextCover = nextProject
 
 		{
 			data.image && (
-				<figure
-					class:list={['project-image', { 'case-play': playHref }]}
-					data-play={playHref}
-					data-play-title={playHref ? `${data.title} — jogo` : undefined}
-				>
+				<PlayStage href={playHref} title={`${data.title} — jogo`}>
 					<img
 						class="project-hero-img"
 						transition:name={`capa-${data.slug}`}
@@ -230,15 +228,7 @@ const nextCover = nextProject
 						height={cover.height}
 						fetchpriority="high"
 					/>
-					{playHref && (
-						<button type="button" class="btn case-play-btn" data-play-start>
-							<svg viewBox="0 0 24 24" aria-hidden="true">
-								<path d="M8 5.5v13l10.5-6.5z" />
-							</svg>
-							Jogar
-						</button>
-					)}
-				</figure>
+				</PlayStage>
 			)
 		}
 
@@ -390,20 +380,6 @@ const nextCover = nextProject
 	import { onPage } from '../../lib/page';
 
 	onPage((signal) => {
-		// D8 — o jogo só carrega no clique em "Jogar" e já recebe o foco (espaço e ↑ vão para ele).
-		for (const stage of document.querySelectorAll<HTMLElement>('[data-play]')) {
-			stage.querySelector('[data-play-start]')?.addEventListener('click', () => {
-				const frame = document.createElement('iframe');
-				frame.className = 'case-play-frame';
-				frame.src = stage.dataset.play ?? '';
-				frame.title = stage.dataset.playTitle ?? 'Jogo';
-				frame.allow = 'autoplay; fullscreen';
-				frame.addEventListener('load', () => frame.focus(), { once: true });
-				stage.replaceChildren(frame);
-				stage.classList.add('is-playing');
-			});
-		}
-
 		// F1 — a capa do próximo projeto só ganha nome de transição no clique. Com nome fixo, ela
 		// "voaria" até o card do mesmo projeto ao voltar para a home ou para /projetos.
 		document.querySelector('.case-next-link')?.addEventListener('click', (event) => {
@@ -574,8 +550,7 @@ const nextCover = nextProject
 		color: var(--pc-a, var(--text));
 	}
 
-	.case-actions :global(.btn:not(.ghost)),
-	.case-play-btn {
+	.case-actions :global(.btn:not(.ghost)) {
 		background: var(--pc-a, var(--accent));
 		color: var(--pc-a-ink, var(--bg));
 	}
@@ -907,51 +882,6 @@ const nextCover = nextProject
 
 	.case-intro {
 		margin-bottom: var(--space-5);
-	}
-
-	/* D8 — palco do jogo: a capa em 16:10; depois do clique, altura para o jogo (que é em pé). */
-	.case-play {
-		position: relative;
-		aspect-ratio: 16 / 10;
-		overflow: hidden;
-		border-radius: 8px;
-		border: 1px solid var(--line);
-		background: var(--surface);
-	}
-
-	.case-play.is-playing {
-		aspect-ratio: auto;
-		height: min(80vh, 720px);
-	}
-
-	.case-play .project-hero-img {
-		height: 100%;
-		border: 0;
-		border-radius: 0;
-	}
-
-	/* Embaixo, no centro: não cobre o nome na capa de marca. */
-	.case-play-btn {
-		position: absolute;
-		inset: auto 0 var(--space-6);
-		width: fit-content;
-		height: fit-content;
-		margin-inline: auto;
-		gap: var(--space-2);
-		box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-	}
-
-	.case-play-btn svg {
-		width: 1.1em;
-		height: 1.1em;
-		fill: currentColor;
-	}
-
-	.case-play :global(.case-play-frame) {
-		display: block;
-		width: 100%;
-		height: 100%;
-		border: 0;
 	}
 
 	/* Subtítulos da seção lado a lado, em vez de texto corrido. */
