@@ -56,7 +56,7 @@ export async function responsiveImage(
 	};
 }
 
-/** Uma versão só, ex.: a imagem grande do lightbox ou a do Open Graph. */
+/** Uma versão só, ex.: a imagem grande do lightbox. */
 export async function singleImage(
 	path: string,
 	width: number,
@@ -64,6 +64,24 @@ export async function singleImage(
 ): Promise<string> {
 	const meta = projectImage(path);
 	const image = await getImage({ src: meta, width: Math.min(width, meta.width), format });
+	return image.src;
+}
+
+/**
+ * G4/H3 — imagem de compartilhamento (Open Graph) 1200×630 a partir da capa do projeto. As capas
+ * de marca são 16:10 com fundo liso e o nome no centro: o recorte tira só fundo. PNG para as
+ * capas de marca (cor chapada, letra nítida), JPG para foto.
+ */
+export async function openGraphImage(path: string): Promise<string> {
+	const meta = projectImage(path);
+	const image = await getImage({
+		src: meta,
+		width: 1200,
+		height: 630,
+		fit: 'cover',
+		position: 'center',
+		format: meta.format === 'png' ? 'png' : 'jpg'
+	});
 	return image.src;
 }
 

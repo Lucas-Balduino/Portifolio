@@ -27,7 +27,7 @@ Direção **do site**. Não aplicar tokens novos nesta conversa da spec. Hex nov
 | Token | Hex / família | Uso |
 |---|---|---|
 | Acento | `#F5F5F6` | CTA, links, foco. Monocromático (3.1): contraste com os prints coloridos dos cases. Não é Kinetic `#005CEE` nem Cursor `#F54E00`. |
-| Display | **Inter** (Syne descartada pelo autor) | Títulos grandes (hero / títulos de página) via `--font-display`. Nova display = `(pendente)`, decisão do autor. |
+| Display | **Inter** (decidido no B7) | Títulos grandes (hero / títulos de página) via `--font-display`. Sem fonte display própria: o autor testou e recusou Syne, Archivo largo, Host Grotesk, Geist, Mona Sans, Fraunces e Space Grotesk, e também Inter maior em peso 600. |
 | Fundo dark | `(pendente)` até a 3.2 | Superfícies e texto no default dark — tokens atuais de `style.css` até a 3.2 aplicar |
 
 Não copiar a paleta por modalidade do Kinetic para o site inteiro.
@@ -61,8 +61,9 @@ Fundo liso (`--bg`), sem brilho radial. Contorno de foco e barra de rolagem usam
 
 | Camada | Agora | Horizonte |
 |---|---|---|
-| UI | Inter variável servida pelo próprio site (`@fontsource-variable/inter`, arquivo latino pré-carregado), `system-ui` fallback | Inter no corpo e nos títulos; display própria `(pendente)` — Syne descartada |
-| Escala de tipo | 7 degraus em `tokens.css`: `--text-xs` 12 · `--text-sm` 14 · `--text-base` 16 · `--text-md` 18 · `--text-lg` 24 · `--text-xl` 32–48 (título de página) · `--text-display` 44–76 (título da home). Nenhum `font-size` solto fora dos tokens (exceto `/curriculo`, que é A4) | Fonte display `(pendente)` — B7 |
+| UI | Inter variável servida pelo próprio site (`@fontsource-variable/inter`, arquivo latino pré-carregado), `system-ui` fallback | — |
+| Escala de tipo | 7 degraus em `tokens.css`: `--text-xs` 12 · `--text-sm` 14 · `--text-base` 16 · `--text-md` 18 · `--text-lg` 24 · `--text-xl` 32–48 (título de página) · `--text-display` 44–76 (título da home). Nenhum `font-size` solto fora dos tokens (exceto `/curriculo`, que é A4) | — |
+| Display (B7) | Inter no site inteiro, títulos inclusive. Título da home em peso 800 (`--text-display`, `--tracking-display` -0.04em); títulos de página em 700 (`--text-xl`). Em 19/11/2026 o autor viu no site real, só no h1, três caminhos (Inter 600 maior e mais apertada; Fraunces 400 só no h1; Space Grotesk 500 só no h1) e manteve o atual. Não propor fonte display de novo sem pedido do autor | — |
 | Espaço | Escala `--space-1`…`--space-9` (4 · 8 · 12 · 16 · 24 · 32 · 48 · 72 · 112px); ritmos `--rhythm-item` (12), `--rhythm-group` (32), `--rhythm-section` (72–112) | — |
 | Grade | Uma largura para todas as páginas: `--container: 1100px`, conteúdo alinhado ao "lucas." do cabeçalho. Texto longo limitado a `--measure` (68ch) e colunas de texto a `--column` (46rem), sempre à esquerda | — |
 | Superfícies | Máximo 2 níveis. Seções do case sem caixa: linha fina (`--line`, texto a 10%) + título. Caixa só para objetos: card de projeto, card de decisão, ficha, bloco de código, amostras | — |
@@ -71,6 +72,7 @@ Fundo liso (`--bg`), sem brilho radial. Contorno de foco e barra de rolagem usam
 | Fechamento | Mesmo bloco no fim da home, do Sobre e de cada case: "Vamos conversar?" entre 24 e 36px (menor que o título da página), email clicável com botão de copiar, "Entrar em contato", LinkedIn e GitHub. Rodapé sem slogan | Ícones SVG de redes `(pendente)` |
 | Sobre | Página de leitura na largura da coluna: título e frase com foto redonda ao lado (em cima no celular) → "Por que Design e Computação" → "Como eu trabalho" (3 princípios numerados, cada um com o case de exemplo) → "Agora" → "O que procuro" com "Ver currículo" e "Baixar PDF" → fechamento. Sem listas de formação, ferramentas ou idiomas (ficam no currículo) | — |
 | Contato | Sem formulário: o bloco de fechamento como página, com título "Contato", frase sobre o que procura, email com copiar, LinkedIn e GitHub | — |
+| Detalhes (G4) | Título da aba "Página · Lucas Balduino" (home "Lucas Balduino · Portfólio"; `pageTitle` em `site-config.ts`), o mesmo no título do link compartilhado. Imagem de compartilhamento de cada case: a capa recortada em 1200×630 (`openGraphImage`, PNG nas capas de marca). Favicon "l." como o "lucas." do cabeçalho, sem fundo e desenhado em forma: segue o tema do navegador (não o botão do site), com l `#0b0b0d` e ponto `#5d5d66` em aba clara, l `#f5f5f6` e ponto `#9a9aa2` em aba escura. 404: "Você voou longe demais" com a capa do JetPack Guy e o mesmo botão "Jogar" do case (`PlayStage`), e os botões para o início e para os projetos | — |
 | Rótulos | Maiúsculas com espaçamento só nos rótulos da ficha do case; nos demais lugares, texto normal em `--muted` | — |
 | Motion | `--transition: 240ms`; topo da home entra em cascata (50ms entre itens, `cubic-bezier(0.23, 1, 0.32, 1)`), uma vez; botões afundam a 97% no clique, sem pular no hover. Transição entre páginas (`<ClientRouter />`): a capa do projeto passa do card/linha para o topo do case e volta, só quando está visível nas duas páginas; o resto da página faz um fade. Capas e imagens grandes abaixo da dobra entram com opacidade + 12px em 500ms, uma vez; texto não anima. Capas: cor principal do projeto com o nome na identidade dele, como uma marca (molde no Figma, 1600×1000). Hover nos projetos (só com mouse): a capa de marca dá lugar à capa com as telas (`hover_image`) em 300ms, inteira; no toque essa imagem nem é baixada. Scripts rodam a cada página com `onPage` (`src/lib/page.ts`). Respeita `prefers-reduced-motion` | GSAP = horizonte / fora do ROADMAP atual |
 | Ícones sociais | Texto (“GitHub”, “LinkedIn”) | SVG `(pendente)` — artefato do autor |

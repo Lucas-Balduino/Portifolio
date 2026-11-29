@@ -1,13 +1,54 @@
 ---
+import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+import PlayStage from '../components/PlayStage.astro';
 import { META } from '../site-config';
+import { responsiveImage } from '../lib/images';
+
+// G4 — a 404 traz o projeto jogável (D8): a mesma capa e o mesmo botão "Jogar" do case.
+const game = (await getCollection('projects')).find(
+	(project) => project.data.playable && project.data.live_url.trim()
+)?.data;
+const cover = game
+	? await responsiveImage(
+			game.image,
+			[640, 960, 1440],
+			'(max-width: 768px) calc(100vw - 48px), 720px'
+		)
+	: undefined;
 ---
 
 <Layout title={META.notFound.title} description={META.notFound.description}>
 	<section class="not-found">
 		<p class="not-found-code">404</p>
-		<h1>Página não encontrada</h1>
-		<p class="muted">O endereço pode ter mudado ou não existir mais.</p>
+		<h1>Você voou longe demais</h1>
+		{
+			game && cover ? (
+				<p class="muted">
+					Esta página não existe. Já que está aqui, dá para jogar o{' '}
+					<a href={`/projetos/${game.slug}`}>{game.title}</a>.
+				</p>
+			) : (
+				<p class="muted">Esta página não existe.</p>
+			)
+		}
+		{
+			game && cover && (
+				<div class="not-found-game">
+					<PlayStage href={game.live_url.trim()} title={`${game.title} — jogo`}>
+						<img
+							class="project-hero-img"
+							src={cover.src}
+							srcset={cover.srcset}
+							sizes={cover.sizes}
+							alt={game.title}
+							width={cover.width}
+							height={cover.height}
+						/>
+					</PlayStage>
+				</div>
+			)
+		}
 		<div class="not-found-actions">
 			<a href="/" class="btn-project">Ir para o início</a>
 			<a href="/projetos" class="btn ghost">Ver projetos</a>
@@ -43,7 +84,30 @@ import { META } from '../site-config';
 	}
 
 	.not-found p.muted {
-		margin: 0 0 var(--space-4);
+		max-width: var(--measure);
+		margin: 0;
+	}
+
+	/* Mesmo link em texto do Sobre: branco, sublinhado fraco que acende no hover. */
+	.not-found p.muted a {
+		font-weight: 600;
+		color: var(--text);
+		text-decoration: underline;
+		text-decoration-color: color-mix(in srgb, var(--text) 30%, transparent);
+		text-underline-offset: 4px;
+	}
+
+	.not-found p.muted a:hover {
+		text-decoration-color: var(--text);
+	}
+
+	.not-found-game {
+		width: min(100%, 720px);
+		margin-block: var(--space-4);
+	}
+
+	.not-found-game :global(.project-image) {
+		margin: 0;
 	}
 
 	.not-found-actions {
