@@ -1,0 +1,113 @@
+/* Componentes globais: botões, títulos de página e a grade de /projetos. */
+
+/* Botões: sem pular no hover; afundam um pouco no clique, na hora. */
+.btn,
+.btn-project {
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	padding: var(--space-3) var(--space-4);
+	border-radius: 6px;
+	background: var(--accent);
+	text-decoration: none;
+	font-weight: 700;
+	transition:
+		transform 160ms ease-out,
+		background-color var(--transition),
+		border-color var(--transition);
+}
+
+.btn {
+	display: inline-flex;
+	color: var(--bg);
+	font-size: var(--text-base);
+	font-family: var(--font-body);
+	border: none;
+}
+
+.btn-project {
+	display: inline-block;
+	color: var(--bg) !important;
+}
+
+.btn:active,
+.btn-project:active {
+	transform: scale(0.97);
+}
+
+/* Botão secundário com borda visível nos dois temas. */
+.btn.ghost {
+	background: transparent;
+	color: var(--accent);
+	border: 1px solid color-mix(in srgb, var(--text) 20%, transparent);
+}
+
+.btn.ghost:hover {
+	border-color: color-mix(in srgb, var(--text) 40%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.btn,
+	.btn-project {
+		transition: none;
+	}
+}
+
+/* Títulos */
+/* Título da home; a margem fica no index.astro. */
+.hero-title {
+	font-size: var(--text-display);
+	font-weight: 800;
+	letter-spacing: var(--tracking-display);
+	line-height: var(--leading-display);
+}
+
+.about-page h1,
+.contact-page h1,
+.projects-list .section-head h1,
+.project-hero h1 {
+	font-size: var(--text-xl);
+	font-weight: 700;
+	letter-spacing: var(--tracking-heading);
+	line-height: var(--leading-heading);
+}
+
+.section-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--space-4);
+	margin: 0 0 var(--space-5) 0;
+}
+
+/* B2 — páginas internas começam na mesma altura e alinhadas ao "lucas." do cabeçalho. */
+.projects-list,
+.project-detail,
+.about-page,
+.contact-page {
+	padding-top: var(--space-7);
+}
+
+.contact-page {
+	max-width: var(--column);
+}
+
+/* /projetos: 2 cards por linha (1 no celular). */
+.projects-list .section-head h1 {
+	margin: 0 0 var(--space-2) 0;
+}
+
+.projects-list-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-6);
+	list-style: none;
+	padding: 0;
+	margin: var(--space-6) 0 0 0;
+}
+
+@media (max-width: 700px) {
+	.projects-list-grid {
+		grid-template-columns: 1fr;
+	}
+}

@@ -1,0 +1,144 @@
+/* Base: elementos, foco, seleção, barra de rolagem, utilitários e a entrada ao rolar. */
+
+* {
+	box-sizing: border-box;
+}
+
+/* Sem height:100% no body: com ele o body tinha a altura da janela e o cabeçalho sticky
+   (e a linha de progresso do case) deixava de acompanhar a rolagem depois da primeira tela.
+   Fundo liso, sem brilho decorativo. */
+body {
+	margin: 0;
+	font-family: var(--font-body);
+	color: var(--text);
+	background: var(--bg);
+	-webkit-font-smoothing: antialiased;
+	line-height: 1.45;
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	transition:
+		background var(--transition),
+		color var(--transition);
+}
+
+.hero-title,
+h1 {
+	font-family: var(--font-display);
+}
+
+/* Títulos de seção e de card: degrau lg, um pouco apertados. */
+h2,
+h3 {
+	line-height: var(--leading-title);
+	letter-spacing: var(--tracking-title);
+	text-wrap: balance;
+}
+
+/* Sublinhados na cor do projeto em foco (o email do fechamento mantém o branco). */
+a {
+	text-decoration-color: var(--pc-a, currentColor);
+}
+
+/* Superfícies do navegador na paleta: seleção (na cor do projeto, se houver), foco e barra de rolagem. */
+::selection {
+	background: var(--pc-a, var(--text));
+	color: var(--pc-a-ink, var(--bg));
+}
+
+:focus-visible {
+	outline: 2px solid var(--text);
+	outline-offset: 3px;
+}
+
+::-webkit-scrollbar {
+	width: 12px;
+	height: 12px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+	background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+	background: var(--scroll-thumb);
+	background-clip: padding-box;
+	border: 3px solid transparent;
+	border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: var(--scroll-thumb-hover);
+	background-clip: padding-box;
+}
+
+/* Firefox não tem ::-webkit-scrollbar: barra fina com as mesmas cores. */
+@supports not selector(::-webkit-scrollbar) {
+	html {
+		scrollbar-width: thin;
+		scrollbar-color: var(--scroll-thumb) transparent;
+	}
+}
+
+/* Utilitários */
+.muted {
+	color: var(--muted);
+}
+
+.link-muted {
+	color: var(--muted);
+	text-decoration: none;
+	font-weight: 700;
+	transition: color var(--transition);
+}
+
+.sr-only {
+	position: absolute;
+	left: -10000px;
+	top: auto;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+/* Link "Pular para o conteúdo": só aparece com o teclado. */
+.skip-link {
+	position: absolute;
+	top: 0.75rem;
+	left: 0.75rem;
+	z-index: 100;
+	padding: var(--space-2) var(--space-4);
+	border-radius: 6px;
+	background: var(--text);
+	color: var(--bg);
+	font-weight: 700;
+	text-decoration: none;
+	transform: translateY(-200%);
+}
+
+.skip-link:focus {
+	transform: none;
+}
+
+/* F2 — capas e imagens grandes abaixo da dobra: opacidade + 12px, 500ms, uma vez.
+   O script do Layout só põe .reveal no que está fora da tela; texto não anima. */
+.reveal {
+	opacity: 0;
+	transform: translateY(12px);
+}
+
+.reveal.is-revealed {
+	opacity: 1;
+	transform: none;
+	transition:
+		opacity 500ms ease-out,
+		transform 500ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.reveal {
+		opacity: 1;
+		transform: none;
+	}
+}
