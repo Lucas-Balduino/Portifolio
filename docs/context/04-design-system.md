@@ -10,17 +10,17 @@ Direção **do site**. Não aplicar tokens novos nesta conversa da spec. Hex nov
 
 ## Paleta
 
-### Agora (código em `style.css`)
+### Agora (código em `src/styles/tokens.css`)
 
 | Token | Hex / valor | Uso |
 |---|---|---|
-| `--bg` | `#ffffff` light / `#0b0b0d` dark | Fundo |
-| `--surface` | `#f7f7f8` / `#0f1113` | Cards, header |
-| `--text` | `#0b0b0b` / `#f5f5f6` | Texto |
-| `--muted` | `#5d5d66` / `#9a9aa2` | Descrições (contraste ≥ 4.5:1 nos dois temas) |
-| `--accent` | `#111111` / `#ffffff` | Títulos, links, botão primário do card |
-| `--glass` | preto/branco em alpha | Bordas, chips, botões secundários |
-| `--radius` | `8px` | Cards, blocos, foto; botões e chips `6px`; pílulas e círculos ficam como estão |
+| `--bg` | `#0b0b0d` escuro (padrão) / `#ffffff` claro | Fundo |
+| `--surface` | `#0f1113` / `#f7f7f8` | Cards, blocos, item ativo do menu |
+| `--text` | `#f5f5f6` / `#0b0b0b` | Texto |
+| `--muted` | `#9a9aa2` / `#5d5d66` | Descrições (contraste ≥ 4.5:1 nos dois temas) |
+| `--accent` | `#f5f5f6` / `#111111` | Títulos, links, botão primário |
+| `--line` | `--text` a 10% | Linhas finas de separação e bordas de capa |
+| Raios | `8px` / `6px` (sem token) | Cards, blocos, foto em 8px; botões e chips em 6px; pílulas e círculos ficam como estão |
 
 ### Horizonte (A4)
 
@@ -28,7 +28,7 @@ Direção **do site**. Não aplicar tokens novos nesta conversa da spec. Hex nov
 |---|---|---|
 | Acento | `#F5F5F6` | CTA, links, foco. Monocromático (3.1): contraste com os prints coloridos dos cases. Não é Kinetic `#005CEE` nem Cursor `#F54E00`. |
 | Display | **Inter** (decidido no B7) | Títulos grandes (hero / títulos de página) via `--font-display`. Sem fonte display própria: o autor testou e recusou Syne, Archivo largo, Host Grotesk, Geist, Mona Sans, Fraunces e Space Grotesk, e também Inter maior em peso 600. |
-| Fundo dark | `(pendente)` até a 3.2 | Superfícies e texto no default dark — tokens atuais de `style.css` até a 3.2 aplicar |
+| Fundo dark | `(pendente)` até a 3.2 | Escuro é o padrão desde a 3.2; o claro é `body.theme-light` (`src/styles/tokens.css`) |
 
 Não copiar a paleta por modalidade do Kinetic para o site inteiro.
 
@@ -56,6 +56,8 @@ Onde a cor aparece:
 - Projeto sem `main: true` fica neutro. Transições de cor (300ms) somem com `prefers-reduced-motion`.
 
 Fundo liso (`--bg`), sem brilho radial. Contorno de foco e barra de rolagem usam a paleta (branco/cinza no escuro, preto/cinza no claro); a seleção de texto também, quando não há projeto em foco.
+
+Arquivos de estilo (B6): os globais ficam em `src/styles/` e o `Layout.astro` importa nesta ordem: `tokens.css` (todas as variáveis, temas e a cor do projeto do G1) → `base.css` (elementos, foco, seleção, barra de rolagem, utilitários, entrada ao rolar) → `layout.css` (grade, cabeçalho, menu, interruptor de tema, rodapé) → `components.css` (botões, títulos de página, grade de `/projetos`) → `case.css` (topo e texto do case, embeds do Figma). O resto fica no `<style>` de cada página ou componente. Transições sempre com propriedades nomeadas (nada de `transition: all`).
 
 ## Tipo e espaço
 

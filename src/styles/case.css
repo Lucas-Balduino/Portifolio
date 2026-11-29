@@ -1,0 +1,203 @@
+/* Página do case: topo, capa, seções, texto do MDX e protótipos do Figma.
+   O resto do case (ficha, índice, telas, próximo projeto) fica no [slug].astro e nos componentes. */
+
+.project-hero {
+	margin-bottom: 0;
+}
+
+.project-hero h1 {
+	margin: 0 0 var(--space-3) 0;
+	color: var(--accent);
+}
+
+.project-hero .muted {
+	max-width: var(--measure);
+	margin: 0;
+	font-size: var(--text-md);
+	line-height: 1.55;
+}
+
+/* Capa grande, na largura da grade, logo abaixo do título (D1). As capas seguem o molde 16:10. */
+.project-image {
+	margin: var(--space-6) 0 0;
+}
+
+.project-hero-img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 10;
+	object-fit: cover;
+	border-radius: 8px;
+	border: 1px solid var(--line);
+	background: var(--surface);
+}
+
+/* Seções do case sem caixa: separadas por espaço, uma linha fina e o título. */
+.project-section,
+.project-images {
+	margin: var(--space-7) 0 0;
+	padding-top: var(--space-6);
+	border-top: 1px solid var(--line);
+	max-width: 100%;
+}
+
+.project-section h2,
+.project-images h2 {
+	margin: 0 0 var(--space-5) 0;
+	color: var(--accent);
+	font-size: var(--text-lg);
+}
+
+/* Texto do MDX */
+.project-rich-text {
+	line-height: 1.7;
+	color: var(--text);
+	overflow-wrap: anywhere;
+	word-break: break-word;
+}
+
+.project-rich-text > *:first-child {
+	margin-top: 0;
+}
+
+/* Linha de leitura confortável; blocos de código e cards usam a largura toda. */
+.project-rich-text > p,
+.project-rich-text > ul,
+.project-rich-text > ol,
+.project-rich-text > h3 {
+	max-width: var(--measure);
+}
+
+.project-rich-text > *:last-child {
+	margin-bottom: 0;
+}
+
+.project-rich-text p {
+	margin: 0 0 var(--space-4) 0;
+}
+
+.project-rich-text h3 {
+	margin: var(--space-5) 0 var(--space-2) 0;
+	font-size: var(--text-md);
+	color: var(--accent);
+}
+
+.project-rich-text h3:first-child {
+	margin-top: 0;
+}
+
+.project-rich-text ul,
+.project-rich-text ol {
+	margin: 0 0 var(--space-4) 0;
+	padding-left: var(--space-5);
+}
+
+.project-rich-text li {
+	margin: var(--space-1) 0;
+}
+
+.project-rich-text code {
+	background: color-mix(in srgb, var(--text) 8%, transparent);
+	padding: var(--space-1) var(--space-2);
+	border-radius: 4px;
+	font-family: ui-monospace, 'Cascadia Code', 'Courier New', monospace;
+	font-size: var(--text-sm);
+}
+
+.project-rich-text pre {
+	margin: 0 0 var(--space-4) 0;
+	padding: var(--space-4);
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: 6px;
+	overflow-x: auto;
+	max-width: 100%;
+	-webkit-overflow-scrolling: touch;
+}
+
+.project-rich-text pre code {
+	display: block;
+	padding: 0;
+	background: transparent;
+	font-size: var(--text-sm);
+	line-height: 1.5;
+}
+
+/* Embeds Figma
+   - NÃO usar overflow:hidden no wrapper: o modo tela cheia do player
+     aplica fullscreen no iframe e o overflow do pai corta/destroi o layout.
+   - Usar scaling=scale-down-width + content-scaling=fixed + hide-ui=1 na URL:
+     o frame ocupa a largura toda sem corte. min-zoom (tamanho real) cortava
+     o frame desktop; com a UI do Figma, o botão de tela cheia cobria o protótipo. */
+.figma-embed {
+	position: relative;
+	width: 100%;
+	margin: var(--space-4) 0 var(--space-5);
+	border-radius: 8px;
+	background: var(--surface);
+}
+
+.figma-embed iframe {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+	border-radius: 8px;
+}
+
+.figma-embed--desktop {
+	aspect-ratio: 16 / 9;
+	min-height: 520px;
+}
+
+.figma-embed--mobile {
+	max-width: 360px;
+	width: 100%;
+	aspect-ratio: 9 / 19.5;
+	margin-left: auto;
+	margin-right: auto;
+	min-height: 680px;
+}
+
+.figma-embed:fullscreen,
+.figma-embed:-webkit-full-screen,
+.figma-embed iframe:fullscreen,
+.figma-embed iframe:-webkit-full-screen {
+	aspect-ratio: auto;
+	max-width: none;
+	width: 100%;
+	height: 100%;
+	min-height: 100%;
+	border-radius: 0;
+	background: #000;
+	margin: 0;
+}
+
+/* Botão logo abaixo do protótipo: abre o Figma em tela cheia sem voltar ao topo.
+   A margem vem de .project-rich-text p (o <p> do MDX). */
+.figma-open {
+	display: flex;
+	justify-content: center;
+}
+
+/* O parágrafo do botão ocupa a largura toda (não a linha de leitura), para centralizar com o protótipo. */
+.project-rich-text > .figma-open {
+	max-width: none;
+}
+
+@media (max-width: 700px) {
+	.project-rich-text pre code {
+		font-size: var(--text-xs);
+	}
+
+	.figma-embed--desktop {
+		min-height: 300px;
+	}
+
+	.figma-embed--mobile {
+		max-width: min(100%, 360px);
+		min-height: 560px;
+	}
+}

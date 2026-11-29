@@ -34,7 +34,7 @@ Não há `05-editorial-guidelines.md`: este repo não é caderno de notas.
 
 ## Onde está o conteúdo / o código
 
-- Código e páginas: `src/`, `astro.config.mjs`, `package.json`, `style.css`
+- Código e páginas: `src/`, `astro.config.mjs`, `package.json`; CSS global em `src/styles/` (tokens só em `tokens.css`)
 - Cases: `src/content/projects/*.mdx` + imagens em `src/assets/img/` (o Astro gera WebP; no MDX o caminho é `img/...`). `img/` na raiz só tem foto, og-image e favicon
 - CV: `public/Resume/CurriculoPT.pdf` (cópia de `Resume/`)
 - Spec: `docs/context/`

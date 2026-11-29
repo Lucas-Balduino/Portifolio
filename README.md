@@ -25,7 +25,7 @@ Portifolio/
 ├── src/layouts/            # Layout, header, footer
 ├── src/assets/img/         # Imagens dos cases (o build gera WebP em vários tamanhos)
 ├── public/Resume/          # CurriculoPT.pdf
-├── style.css               # Tokens e estilos (importados pelo Layout)
+├── src/styles/             # CSS global: tokens, base, layout, componentes, case (importados pelo Layout)
 └── astro.config.mjs
 ```
 
