@@ -1,18 +1,24 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { META } from '../site-config';
+import { metaFor } from '../site-config';
+import { toLocale } from '../lib/i18n';
 import { getSortedProjects, projectMeta, hoverScreen } from '../lib/projects';
 import { projectColorStyle } from '../lib/project-colors';
 
 const projects = await getSortedProjects();
+const meta = metaFor(Astro.currentLocale);
+const copy = {
+	pt: { title: 'Projetos', lead: 'Cases de design e projetos de código.' },
+	en: { title: 'Projects', lead: 'Design case studies and code projects.' }
+}[toLocale(Astro.currentLocale)];
 ---
 
-<Layout title={META.projects.title} description={META.projects.description}>
+<Layout title={meta.projects.title} description={meta.projects.description}>
 	<section class="projects-list">
 		<div class="section-head">
-			<h1>Projetos</h1>
-			<p class="muted">Cases de design e projetos de código.</p>
+			<h1>{copy.title}</h1>
+			<p class="muted">{copy.lead}</p>
 		</div>
 
 		<div class="projects-list-grid">

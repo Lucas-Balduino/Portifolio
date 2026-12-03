@@ -7,44 +7,100 @@
 import Layout from '../layouts/Layout.astro';
 import ContactCta from '../components/ContactCta.astro';
 import fotoMinha from '../../img/FotoMinha.jpg?url';
-import { META } from '../site-config';
+import { metaFor } from '../site-config';
+import { localePath, toLocale } from '../lib/i18n';
+import { useUi } from '../i18n/ui';
 
-const principles = [
-	{
-		title: 'Começo pelo problema',
-		text: 'No Mapa Virtual do IdA, o prédio novo não podia receber placas. Em vez de desenhar sinalização, a resposta foi um mapa digital aberto por QR code, com a busca de salas como porta de entrada.',
-		slug: 'mapaVirtualIdA',
-		project: 'Mapa Virtual do IdA'
+// 4.2 — o PT é a fonte (rascunho ainda em revisão pelo autor); o EN traduz o mesmo texto.
+const copy = {
+	pt: {
+		title: 'Sobre mim',
+		lead: 'Estudo Design na UnB e Ciência da Computação no UniCEUB. Trabalho entre os dois: pesquiso, desenho a interface e construo o que desenhei.',
+		photoAlt: 'Foto do Lucas Balduino',
+		whyTitle: 'Por que Design e Computação',
+		why: 'No Design, aprendo a perguntar para quem é e o que a pessoa precisa resolver. Na Computação, aprendo como isso vira software. Com os dois, desenho sabendo como a tela vai ser construída e programo sem perder o que foi decidido no design.',
+		howTitle: 'Como eu trabalho',
+		principles: [
+			{
+				title: 'Começo pelo problema',
+				text: 'No Mapa Virtual do IdA, o prédio novo não podia receber placas. Em vez de desenhar sinalização, a resposta foi um mapa digital aberto por QR code, com a busca de salas como porta de entrada.',
+				slug: 'mapaVirtualIdA',
+				link: 'Ver o case Mapa Virtual do IdA →'
+			},
+			{
+				title: 'O design system vai para o código',
+				text: 'No Kinetic, a paleta, os ícones e os componentes desenhados no Figma viraram componentes em React Native, com a lógica de dados separada da interface.',
+				slug: 'kineticFitnessApp',
+				link: 'Ver o case Kinetic →'
+			},
+			{
+				title: 'Mostro o que ainda falta',
+				text: 'No Descubra Cerrado, o case diz o que não foi testado e o que eu faria diferente: testar a raspadinha com cinco pessoas antes de refinar as telas.',
+				slug: 'descubraCerrado',
+				link: 'Ver o case Descubra Cerrado →'
+			}
+		],
+		nowTitle: 'Agora',
+		now: 'Sou bolsista de extensão no projeto Gêmeos Digitais da CAL/UnB, que gera modelos 3D de obras para o acervo online da Casa de Cultura da América Latina. Ajudo no escaneamento das obras e na preparação do site do acervo. Em 2024.2, fui monitor de HTML e CSS no UniCEUB.',
+		lookingTitle: 'O que procuro',
+		looking: 'Estágio em UX/UI ou front-end, num time onde eu possa desenhar e construir. Também estou aberto a projetos freelance.',
+		more: 'Formação, ferramentas e idiomas estão no currículo.',
+		viewCv: 'Ver currículo',
+		downloadPdf: 'Baixar PDF',
+		contact: 'Sobre uma vaga de estágio, um projeto freelance ou algum dos cases.'
 	},
-	{
-		title: 'O design system vai para o código',
-		text: 'No Kinetic, a paleta, os ícones e os componentes desenhados no Figma viraram componentes em React Native, com a lógica de dados separada da interface.',
-		slug: 'kineticFitnessApp',
-		project: 'Kinetic'
-	},
-	{
-		title: 'Mostro o que ainda falta',
-		text: 'No Descubra Cerrado, o case diz o que não foi testado e o que eu faria diferente: testar a raspadinha com cinco pessoas antes de refinar as telas.',
-		slug: 'descubraCerrado',
-		project: 'Descubra Cerrado'
+	en: {
+		title: 'About me',
+		lead: 'I study Design at UnB and Computer Science at UniCEUB. I work between the two: I research, design the interface and build what I designed.',
+		photoAlt: 'Photo of Lucas Balduino',
+		whyTitle: 'Why Design and Computer Science',
+		why: 'In Design, I learn to ask who it is for and what the person needs to solve. In Computer Science, I learn how that becomes software. With both, I design knowing how the screen will be built, and I code without losing what was decided in the design.',
+		howTitle: 'How I work',
+		principles: [
+			{
+				title: 'I start with the problem',
+				text: 'In Mapa Virtual do IdA, the new building could not have signs. Instead of designing signage, the answer was a digital map opened by QR code, with room search as the way in.',
+				slug: 'mapaVirtualIdA',
+				link: 'View the Mapa Virtual do IdA case →'
+			},
+			{
+				title: 'The design system goes into the code',
+				text: 'In Kinetic, the palette, icons and components designed in Figma became React Native components, with the data logic kept separate from the interface.',
+				slug: 'kineticFitnessApp',
+				link: 'View the Kinetic case →'
+			},
+			{
+				title: 'I show what is still missing',
+				text: 'In Descubra Cerrado, the case says what was not tested and what I would do differently: test the scratch card with five people before refining the screens.',
+				slug: 'descubraCerrado',
+				link: 'View the Descubra Cerrado case →'
+			}
+		],
+		nowTitle: 'Now',
+		now: "I'm an extension scholarship holder in the Digital Twins project at CAL/UnB, which creates 3D models of artworks for the online collection of the Casa de Cultura da América Latina. I help scan the works and prepare the collection's website. In 2024.2, I was an HTML and CSS teaching assistant at UniCEUB.",
+		lookingTitle: "What I'm looking for",
+		looking: "An internship in UX/UI or front-end, on a team where I can design and build. I'm also open to freelance projects.",
+		more: 'Education, tools and languages are in my CV.',
+		viewCv: 'View CV',
+		downloadPdf: 'Download PDF',
+		contact: 'About an internship, a freelance project or one of the case studies.'
 	}
-];
+}[toLocale(Astro.currentLocale)];
+const meta = metaFor(Astro.currentLocale);
+const t = useUi(Astro.currentLocale);
 ---
 
-<Layout title={META.about.title} description={META.about.description}>
+<Layout title={meta.about.title} description={meta.about.description}>
 	<article class="about-page">
 		<header class="about-head">
 			<div>
-				<h1>Sobre mim</h1>
-				<p class="about-lead">
-					Estudo Design na UnB e Ciência da Computação no UniCEUB. Trabalho entre os dois: pesquiso,
-					desenho a interface e construo o que desenhei.
-				</p>
+				<h1>{copy.title}</h1>
+				<p class="about-lead">{copy.lead}</p>
 			</div>
 			<img
 				class="about-photo"
 				src={fotoMinha}
-				alt="Foto do Lucas Balduino"
+				alt={copy.photoAlt}
 				width="160"
 				height="160"
 				loading="lazy"
@@ -52,19 +108,15 @@ const principles = [
 		</header>
 
 		<section class="about-block">
-			<h2>Por que Design e Computação</h2>
-			<p>
-				No Design, aprendo a perguntar para quem é e o que a pessoa precisa resolver. Na Computação,
-				aprendo como isso vira software. Com os dois, desenho sabendo como a tela vai ser construída e
-				programo sem perder o que foi decidido no design.
-			</p>
+			<h2>{copy.whyTitle}</h2>
+			<p>{copy.why}</p>
 		</section>
 
 		<section class="about-block">
-			<h2>Como eu trabalho</h2>
+			<h2>{copy.howTitle}</h2>
 			<ol class="about-principles">
 				{
-					principles.map((item, index) => (
+					copy.principles.map((item, index) => (
 						<li>
 							<span class="about-principle-n" aria-hidden="true">
 								{String(index + 1).padStart(2, '0')}
@@ -72,7 +124,7 @@ const principles = [
 							<div>
 								<h3>{item.title}</h3>
 								<p>{item.text}</p>
-								<a href={`/projetos/${item.slug}`}>Ver o case {item.project} →</a>
+								<a href={localePath(Astro.currentLocale, `/projetos/${item.slug}`)}>{item.link}</a>
 							</div>
 						</li>
 					))
@@ -81,31 +133,22 @@ const principles = [
 		</section>
 
 		<section class="about-block">
-			<h2>Agora</h2>
-			<p>
-				Sou bolsista de extensão no projeto Gêmeos Digitais da CAL/UnB, que gera modelos 3D de obras
-				para o acervo online da Casa de Cultura da América Latina. Ajudo no escaneamento das obras e na
-				preparação do site do acervo. Em 2024.2, fui monitor de HTML e CSS no UniCEUB.
-			</p>
+			<h2>{copy.nowTitle}</h2>
+			<p>{copy.now}</p>
 		</section>
 
 		<section class="about-block">
-			<h2>O que procuro</h2>
-			<p>
-				Estágio em UX/UI ou front-end, num time onde eu possa desenhar e construir. Também estou aberto
-				a projetos freelance.
-			</p>
-			<p class="about-more">
-				Formação, ferramentas e idiomas estão no currículo.
-			</p>
+			<h2>{copy.lookingTitle}</h2>
+			<p>{copy.looking}</p>
+			<p class="about-more">{copy.more}</p>
 			<div class="about-actions">
-				<a class="btn-project" href="/curriculo">Ver currículo</a>
-				<a class="btn ghost" href="/Resume/CurriculoPT.pdf" download>Baixar PDF</a>
+				<a class="btn-project" href={t.cv.page}>{copy.viewCv}</a>
+				<a class="btn ghost" href={t.cv.pdf} download>{copy.downloadPdf}</a>
 			</div>
 		</section>
 	</article>
 
-	<ContactCta text="Sobre uma vaga de estágio, um projeto freelance ou algum dos cases." />
+	<ContactCta text={copy.contact} />
 </Layout>
 
 <style>

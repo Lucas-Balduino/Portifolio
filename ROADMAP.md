@@ -80,8 +80,8 @@ Se a tarefa tiver **PARAR — decisão do autor** e **Decisão registrada:** `(p
 - [x] Tarefa 3.2 — Tokens dark-first e light como alternativa
 - [x] Tarefa 3.3 — Aplicar identidade nas páginas
 - [ ] Fase 4 — i18n PT + EN
-- [ ] Tarefa 4.1 — Rotas `/` e `/en/` com seletor
-- [ ] Tarefa 4.2 — Traduzir chrome (nav, hero, sobre, contato)
+- [x] Tarefa 4.1 — Rotas `/` e `/en/` com seletor
+- [x] Tarefa 4.2 — Traduzir chrome (nav, hero, sobre, contato)
 - [ ] Tarefa 4.3 — Fallback PT quando o case não tiver EN
 
 ### Decisões do autor
@@ -90,7 +90,7 @@ Se a tarefa tiver **PARAR — decisão do autor** e **Decisão registrada:** `(p
 |---|---|---|
 | 2.1 | Gerenciador de pacotes (npm / pnpm / yarn) | **npm** |
 | 2.12 | Projeto Vercel e URL de produção | **https://lucasbalduino.vercel.app** |
-| 3.1 | Hex de acento + família display | **`#F5F5F6` + Inter** (Syne descartada; display nova pendente) |
+| 3.1 | Hex de acento + família display | **`#F5F5F6` + Inter** (Syne descartada; no B7 o autor decidiu manter a Inter também nos títulos — detalhes em `docs/context/04-design-system.md`) |
 | 4.3 | Quais cases ganham EN depois do fallback | `(pendente)` — não bloqueia 4.3 |
 
 ---
@@ -620,13 +620,19 @@ Não reexecutar. Detalhe antigo não vira tarefa SDD.
 **Pronto quando:** 4.3 aceita (chrome EN + fallback de case).
 **Depende de:** Fase 2; default sequencial depois da Fase 3 (ver `06`)
 
-### Tarefa 4.1 — Rotas `/` e `/en/` com seletor
+### Tarefa 4.1 — Rotas `/` e `/en/` com seletor [x]
 
 - **Tipo:** agente
 - **Bloqueada por:** 3.3
 - **Docs obrigatórios:** `docs/context/01-information-architecture.md`, `DECISOES.md`, `docs/context/03-tech-stack.md`
 - **Arquivos permitidos (novos):** `src/pages/en/**`
 - **Arquivos permitidos (editar):** `astro.config.*`, header (seletor), `ROADMAP.md`
+
+**Decisão registrada:**
+
+1. Endereços separados `/` (PT, padrão) e `/en/`, com `hreflang` e links alternados no `<head>` e as duas línguas no sitemap. `/en/` funciona como link direto (para mandar em candidaturas).
+2. Seletor: um link de texto discreto no cabeçalho, sem interruptor e sem bandeira — "EN" na versão em português, "PT" na versão em inglês — para a mesma página na outra língua, com nome acessível que começa pelo texto visível (WCAG 2.5.3: "EN, Read in English" / "PT, Ler em português") e `hreflang`/`lang` no próprio link.
+3. Aviso na primeira visita: navegador preferindo inglês (`navigator.languages`) na versão em português → aviso pequeno e não intrusivo ("This site is also in English", link para a mesma página em `/en/` e botão de fechar). A escolha (link usado ou aviso fechado) fica no `localStorage` e o aviso não volta. Nunca redirecionar sozinho. Sem aviso no caso contrário (navegador em PT na versão EN) por enquanto. O aviso sobrevive às transições do `<ClientRouter />` sem reaparecer, funciona com teclado e não desloca o layout.
 
 **Fazer:**
 
@@ -647,7 +653,7 @@ Não reexecutar. Detalhe antigo não vira tarefa SDD.
 
 **Commit sugerido:** `feat(4.1): adiciona rotas pt en e seletor de idioma`
 
-### Tarefa 4.2 — Traduzir chrome (nav, hero, sobre, contato)
+### Tarefa 4.2 — Traduzir chrome (nav, hero, sobre, contato) [x]
 
 - **Tipo:** agente
 - **Bloqueada por:** 4.1

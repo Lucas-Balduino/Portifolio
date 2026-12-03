@@ -1,0 +1,8 @@
+---
+// 4.1 — case em /en/; corpo em PT até o autor traduzir (fallback com aviso na 4.3).
+import Case, { getStaticPaths as caseStaticPaths } from '../../projetos/[slug].astro';
+
+export const getStaticPaths = caseStaticPaths;
+---
+
+<Case {...Astro.props} />

@@ -1,36 +1,32 @@
 # 03 — Stack técnica
 
-Separar **agora** e **quando**. Não scaffoldar o “quando” para desbloquear a spec. Decisões A1–A5 estão em [`DECISOES.md`](../../DECISOES.md).
+O site Astro está no ar desde a 2.14; o HTML legado foi aposentado. Decisões A1–A5 estão em [`DECISOES.md`](../../DECISOES.md).
 
 ## Agora
 
 | Decisão | Escolha | Por quê |
 |---|---|---|
-| Formato / linguagem | HTML + CSS + JS vanilla, sem bundler | Site já no ar; GitHub Pages na raiz |
-| Dados | `data/projects.json` | CRUD via `admin/` + download; um commit publica |
-| Onde vive | Arquivos na raiz do repo (não há `public/` de app) | |
-| Versionamento | Git neste repositório (`main`) | |
-| Preview / rodar | `npx serve .` (HTML legado) e `npm run dev` / `npm run build` (Astro) | Admin JSON ainda precisa do serve na raiz |
-| Hosting | GitHub Pages — `https://lucas-balduino.github.io/Portifolio` | `SITE_URL` em `js/site-config.js` |
-| Contato | Formulário + EmailJS **se** `js/config.js` local existir; senão mailto `lucasgbalduino@gmail.com` | `config.js` no `.gitignore`; em produção o HTML não referencia o arquivo (E4) |
-| i18n | Detecção `navigator.language`; dicionário EN/ES em `main.js`; sem seletor | PT é o default do HTML |
-| Tema | Light default; `.theme-dark` no `body`; persistência `localStorage` | Tokens em `style.css` |
-| Gerenciador de pacotes | **npm** (2.1) | Decisão do autor; Kinetic também usa npm |
-| Runtime | **Node ≥ 22.23.4** (`.nvmrc`) | Mínimo exigido pelo Astro 7.4 (o CLI recusa versões abaixo) |
+| Framework | **Astro 7 + ilhas React** (A1; `astro@7.4.12`, `@astrojs/react@6.0.6`, `@astrojs/mdx@^7.0.8`) | React já usado no Kinetic; islands sem SPA inteira; OG por rota |
+| Saída | Estática (`output: 'static'` em `astro.config.mjs`) | A3; build em `dist/` |
+| Conteúdo | **MDX + Content Collections** (A2): `src/content/projects/*.mdx`, schema Zod em `src/content.config.ts` | Cases longos; schema validado no build |
+| Imagens | `astro:assets` (`getImage` em `src/lib/images.ts`): WebP em várias larguras, `srcset`, largura e altura | Imagens dos cases em `src/assets/img/` |
+| Estilo | CSS do próprio site em `src/styles/`: `tokens.css` (único lugar com variáveis), `base.css`, `layout.css`, `components.css`, `case.css`, importados no `Layout.astro` | Sem framework de CSS |
+| Tema | Escuro por padrão (A4); `body.theme-light` troca a paleta; persistência em `localStorage` (`theme`) | Script inline no `Layout.astro` reaplica o tema antes de pintar e depois de cada troca de página |
+| Fonte | Inter variável por `@fontsource-variable/inter`, servida pelo próprio site; o arquivo latino é pré-carregado | Decisão B7: fica a Inter (ver `04`) |
+| Transições | `<ClientRouter />` (`astro:transitions`); a capa do card passa para o case (`transition:name="capa-<slug>"`) | Scripts por página rodam por `onPage` (`src/lib/page.ts`), a cada `astro:page-load` |
+| Ícones de tecnologia | `simple-icons` | |
+| SEO | `src/site-config.ts` (URL, títulos "Página · Lucas Balduino", descrições), Open Graph por case, `/sitemap.xml` gerado, `public/robots.txt` | |
+| Contato | mailto `lucasgbalduino@gmail.com` + LinkedIn e GitHub (sem formulário) | E2/E4; EmailJS fora |
+| i18n | Só PT (`<html lang="pt-BR">`) | Fase 4 acrescenta EN |
+| Deploy | **Vercel** (A3), push na `main` publica; preview por PR | Produção: `https://lucasbalduino.vercel.app` |
+| Gerenciador de pacotes | **npm** (2.1) | Decisão do autor |
+| Runtime | **Node ≥ 22.23.4** (`.nvmrc`, `engines`) | Mínimo exigido pelo Astro 7.4 |
 
-## Quando passar à migração (Fase 2 do ROADMAP)
-
-Critério (não data): spec + ROADMAP SDD prontos **e** o autor destravar o projeto Vercel (`06`). Gerenciador: **npm**. A candidatura CEIA já foi enviada; a migração não espera vaga.
+## Quando (Fase 4 do ROADMAP)
 
 | Decisão | Escolha | Por quê |
 |---|---|---|
-| Framework | **Astro 7 + ilhas React** (A1; `astro@7.4.12`, `@astrojs/react@6.0.6`, `@astrojs/mdx@^7.0.8`) | React já usado no Kinetic; islands sem SPA inteira; OG por rota |
-| Conteúdo | **MDX + Content Collections** (A2) | Cases longos em string JSON sofrem; schema no build; admin HTML aposenta |
-| Estilo / UI | CSS do próprio site no início (paridade); dark-first na fase seguinte (A4) | Não misturar scaffold com redesign |
-| Deploy | **Vercel** (A3), output estático | Preview por PR; URL final `(pendente)` |
-| i18n | **PT + EN**, rotas `/` e `/en/`, seletor manual (A5) | **Depois** da paridade; ES atual do `main.js` não faz parte de A5 — não promover a terceiro locale sem o autor |
-| Adapter | Estático (`output: 'static'` / adapter estático) | Decisão A3 + “scaffold Astro estático” em `DECISOES.md` |
-| Pacotes | **npm** (2.1) | Autor escolheu npm |
-| EmailJS no Vercel | `(pendente)` | E4 adotou mailto até haver env ou `config` no host novo |
+| i18n | **PT + EN** com o i18n nativo do Astro: PT padrão na raiz, EN em `/en/`, seletor manual no cabeçalho (A5) | `navigator.language` no máximo como apoio; ES não entra sem o autor |
+| Cases em EN | Fallback PT com aviso até o autor traduzir (4.3) | Não inventar tradução |
 
-Forks ainda abertos: listar no `06`, não escolher aqui. Não inventar versão do Astro nem nome do projeto Vercel.
+Forks ainda abertos: listar no `06`, não escolher aqui. Não inventar versão de pacote.
