@@ -1,5 +1,6 @@
 ---
 import TechList from './TechList.astro';
+import { useUi } from '../i18n/ui';
 
 type Summary = Partial<
 	Record<'type' | 'context' | 'period' | 'role' | 'team' | 'advisor' | 'deliverable', string>
@@ -11,29 +12,31 @@ interface Props {
 }
 
 const { summary = {}, technologies } = Astro.props;
+const t = useUi(Astro.currentLocale);
+const labels = t.caseStudy.summary;
 
 const isFilled = (value?: string) => Boolean(value && value.trim() && value.trim() !== 'pendente');
 
 // "Meu papel" fica em destaque à esquerda; o resto, em campos curtos ao lado.
 const role = isFilled(summary.role) ? summary.role : undefined;
 const fields = [
-	{ key: 'type', label: 'Tipo', wide: false },
-	{ key: 'period', label: 'Período', wide: false },
-	{ key: 'context', label: 'Contexto', wide: false },
-	{ key: 'advisor', label: 'Orientação', wide: false },
-	{ key: 'team', label: 'Equipe', wide: true },
-	{ key: 'deliverable', label: 'Entrega', wide: true }
+	{ key: 'type', label: labels.type, wide: false },
+	{ key: 'period', label: labels.period, wide: false },
+	{ key: 'context', label: labels.context, wide: false },
+	{ key: 'advisor', label: labels.advisor, wide: false },
+	{ key: 'team', label: labels.team, wide: true },
+	{ key: 'deliverable', label: labels.deliverable, wide: true }
 ] as const;
 
 const visibleFields = fields.filter((field) => isFilled(summary[field.key]));
 ---
 
-<section class:list={['case-summary', { 'case-summary--split': role }]} aria-label="Ficha do projeto">
+<section class:list={['case-summary', { 'case-summary--split': role }]} aria-label={labels.label}>
 	{
 		role && (
 			<div class="summary-role">
-				<p class="summary-label">Meu papel</p>
-				<p class="summary-role-text">{role}</p>
+				<p class="summary-label">{labels.role}</p>
+				<p class="summary-role-text" lang={t.contentLang}>{role}</p>
 			</div>
 		)
 	}
@@ -44,7 +47,7 @@ const visibleFields = fields.filter((field) => isFilled(summary[field.key]));
 				{visibleFields.map((field) => (
 					<div class:list={['summary-item', { 'summary-item--wide': field.wide }]}>
 						<dt class="summary-label">{field.label}</dt>
-						<dd>{summary[field.key]}</dd>
+						<dd lang={t.contentLang}>{summary[field.key]}</dd>
 					</div>
 				))}
 			</dl>

@@ -4,6 +4,8 @@
  * troca a capa pelo jogo num iframe, que só carrega no clique e já recebe o foco (espaço e ↑ vão
  * para ele). Usado no case jogável e na página 404 (G4).
  */
+import { useUi } from '../i18n/ui';
+
 interface Props {
 	/** Endereço do jogo. Sem ele, é só a figura da capa. */
 	href?: string;
@@ -12,6 +14,7 @@ interface Props {
 }
 
 const { href, title = 'Jogo' } = Astro.props;
+const t = useUi(Astro.currentLocale);
 ---
 
 <figure
@@ -26,7 +29,7 @@ const { href, title = 'Jogo' } = Astro.props;
 				<svg viewBox="0 0 24 24" aria-hidden="true">
 					<path d="M8 5.5v13l10.5-6.5z" />
 				</svg>
-				Jogar
+				{t.caseStudy.play}
 			</button>
 		)
 	}

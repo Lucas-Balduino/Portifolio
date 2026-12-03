@@ -10,6 +10,7 @@ import PlayStage from '../../components/PlayStage.astro';
 import { projectColorStyle } from '../../lib/project-colors';
 import { pageTitle } from '../../site-config';
 import { localePath } from '../../lib/i18n';
+import { useUi } from '../../i18n/ui';
 import {
 	imageKey,
 	projectImage,
@@ -29,6 +30,12 @@ export async function getStaticPaths() {
 
 const { project, next } = Astro.props;
 const data = project.data;
+const t = useUi(Astro.currentLocale);
+const labels = t.caseStudy;
+// 4.3 — nenhum case tem corpo em inglês ainda (ver docs/context/02): em /en/ o texto do MDX
+// aparece em português, marcado com lang="pt-BR", depois de um aviso curto em inglês.
+const contentLang = t.contentLang;
+const fallbackNotice = labels.fallbackNotice;
 const body = (project.body ?? '').replace(/\r\n/g, '\n');
 
 const isFilled = (value?: string) => Boolean(value && value.trim() && value.trim() !== 'pendente');
@@ -168,7 +175,7 @@ const ogImage = await openGraphImage(data.image);
 const outcome = isFilled(data.outcome) ? data.outcome : undefined;
 const githubHref = data.repo_url.trim();
 const liveHref = data.live_url.trim();
-const liveLabel = liveHref.includes('figma.com') ? 'Ver protótipo' : 'Ver demo';
+const liveLabel = liveHref.includes('figma.com') ? labels.viewPrototype : labels.viewDemo;
 // D8 — projeto jogável: o jogo (live_url) entra no lugar da capa, só depois do clique em "Jogar".
 const playHref = data.playable && liveHref ? liveHref : undefined;
 const nextProject = next && next.data.slug !== data.slug ? next.data : undefined;
@@ -187,16 +194,33 @@ const nextCover = nextProject
 	ogImage={ogImage}
 	projectColor={projectColorStyle(data.design_system?.colors)}
 >
-	<article class="project-detail">
+	<article
+		class="project-detail"
+		data-code-copy={labels.code.copy}
+		data-code-copied={labels.code.copied}
+		data-code-copy-label={labels.code.copyLabel}
+		data-code-copied-label={labels.code.copiedLabel}
+	>
 		<header class="project-hero">
-			<nav class="case-crumbs" aria-label="Caminho">
-				<a href={localePath(Astro.currentLocale, '/projetos')}>Projetos</a>
+			<nav class="case-crumbs" aria-label={labels.crumbs}>
+				<a href={localePath(Astro.currentLocale, '/projetos')}>{t.nav.projects}</a>
 				<span aria-hidden="true">/</span>
-				<span aria-current="page">{data.title}</span>
+				<span aria-current="page" lang={contentLang}>{data.title}</span>
 			</nav>
-			<h1>{data.title}</h1>
-			{outcome && <p class="case-outcome">{outcome}</p>}
-			<p class="muted">{data.short_desc}</p>
+			{
+				fallbackNotice && (
+					<p class="case-lang-notice">
+						<svg viewBox="0 0 24 24" aria-hidden="true">
+							<circle cx="12" cy="12" r="9" />
+							<path d="M12 11v5M12 8h.01" />
+						</svg>
+						{fallbackNotice}
+					</p>
+				)
+			}
+			<h1 lang={contentLang}>{data.title}</h1>
+			{outcome && <p class="case-outcome" lang={contentLang}>{outcome}</p>}
+			<p class="muted" lang={contentLang}>{data.short_desc}</p>
 			{
 				(liveHref || githubHref) && (
 					<div class="case-actions">
@@ -217,7 +241,7 @@ const nextCover = nextProject
 
 		{
 			data.image && (
-				<PlayStage href={playHref} title={`${data.title} — jogo`}>
+				<PlayStage href={playHref} title={`${data.title} — ${labels.game}`}>
 					<img
 						class="project-hero-img"
 						transition:name={`capa-${data.slug}`}
@@ -225,6 +249,7 @@ const nextCover = nextProject
 						srcset={cover.srcset}
 						sizes={cover.sizes}
 						alt={data.title}
+						lang={contentLang}
 						width={cover.width}
 						height={cover.height}
 						fetchpriority="high"
@@ -238,10 +263,10 @@ const nextCover = nextProject
 		<div class="case-body">
 		{
 			blocks.length > 1 && (
-				<nav class="case-toc" aria-label="Seções do case" data-case-toc>
+				<nav class="case-toc" aria-label={labels.toc.label} data-case-toc>
 					<div class="case-toc-inner">
-						<p class="case-toc-label">Neste case</p>
-						<ol>
+						<p class="case-toc-label">{labels.toc.heading}</p>
+						<ol lang={contentLang}>
 							{blocks.map((block) => (
 								<li>
 									<a href={`#${block.id}`}>
@@ -273,6 +298,7 @@ const nextCover = nextProject
 					<section
 						class:list={['project-section', { 'project-section--lead': index === 0 && !block.cards }]}
 						id={block.id}
+						lang={contentLang}
 					>
 						<h2>{block.title}</h2>
 						{block.cards ? (
@@ -295,7 +321,7 @@ const nextCover = nextProject
 														class="case-card-media"
 														data-reveal
 														data-open-in-gallery={card.image.key}
-														aria-label={`Ampliar imagem: ${card.image.alt || card.title}`}
+														aria-label={`${labels.gallery.enlargeImage}: ${card.image.alt || card.title}`}
 													>
 														<img
 															src={card.image.img!.src}
@@ -343,18 +369,18 @@ const nextCover = nextProject
 
 	{
 		nextProject && (
-			<nav class="case-next" aria-label="Próximo projeto">
+			<nav class="case-next" aria-label={labels.next.label}>
 				<a
 					class="case-next-link"
 					href={localePath(Astro.currentLocale, `/projetos/${nextProject.slug}`)}
 					style={projectColorStyle(nextProject.design_system?.colors)}
 				>
 					<span class="case-next-text">
-						<span class="case-next-label">Próximo projeto</span>
-						<span class="case-next-title">{nextProject.title}</span>
-						<span class="case-next-desc">{nextProject.short_desc}</span>
+						<span class="case-next-label">{labels.next.label}</span>
+						<span class="case-next-title" lang={contentLang}>{nextProject.title}</span>
+						<span class="case-next-desc" lang={contentLang}>{nextProject.short_desc}</span>
 						<span class="case-next-cta" aria-hidden="true">
-							Ver case →
+							{labels.next.cta}
 						</span>
 					</span>
 					<span class="case-next-media" data-reveal>
@@ -374,7 +400,7 @@ const nextCover = nextProject
 		)
 	}
 
-	<ContactCta text="Sobre uma vaga, um projeto ou este case." />
+	<ContactCta text={labels.contact} />
 </Layout>
 
 <script>
@@ -415,6 +441,7 @@ const nextCover = nextProject
 			}
 		};
 
+		const strings = document.querySelector<HTMLElement>('.project-detail')?.dataset ?? {};
 		for (const pre of document.querySelectorAll<HTMLPreElement>('.project-detail pre')) {
 			const code = pre.querySelector('code') ?? pre;
 			const text = code.textContent?.trimEnd() ?? '';
@@ -423,8 +450,11 @@ const nextCover = nextProject
 			button.className = 'code-copy';
 			const setState = (copied: boolean) => {
 				button.innerHTML = copied ? CHECK_ICON : COPY_ICON;
-				button.dataset.tip = copied ? 'Copiado' : 'Copiar';
-				button.setAttribute('aria-label', copied ? 'Comandos copiados' : 'Copiar comandos');
+				button.dataset.tip = (copied ? strings.codeCopied : strings.codeCopy) ?? '';
+				button.setAttribute(
+					'aria-label',
+					(copied ? strings.codeCopiedLabel : strings.codeCopyLabel) ?? ''
+				);
 				button.toggleAttribute('data-copied', copied);
 			};
 			setState(false);
@@ -549,6 +579,34 @@ const nextCover = nextProject
 	/* G1 — a página do case herda a cor do projeto como acento (variáveis no body, via Layout). */
 	.case-crumbs [aria-current] {
 		color: var(--pc-a, var(--text));
+	}
+
+	/* 4.3 — aviso de case só em português, na versão em inglês. Neutro: a cor fica com o projeto. */
+	.case-lang-notice {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--space-2);
+		width: fit-content;
+		max-width: var(--measure);
+		margin: 0 0 var(--space-4);
+		padding: var(--space-2) var(--space-3);
+		border: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+		border-radius: 8px;
+		background: var(--surface);
+		font-size: var(--text-sm);
+		line-height: 1.5;
+		color: var(--muted);
+	}
+
+	.case-lang-notice svg {
+		flex: none;
+		width: 1.125rem;
+		height: 1.125rem;
+		margin-top: 0.125rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+		stroke-linecap: round;
 	}
 
 	.case-actions :global(.btn:not(.ghost)) {

@@ -1,5 +1,6 @@
 ---
 import { imageKey, projectImage, responsiveImage, singleImage } from '../lib/images';
+import { useUi } from '../i18n/ui';
 
 interface Props {
 	id?: string;
@@ -9,6 +10,8 @@ interface Props {
 }
 
 const { id, title, heading, images } = Astro.props;
+const t = useUi(Astro.currentLocale);
+const labels = t.caseStudy.gallery;
 const total = images.length;
 // A faixa tem altura fixa (520px; 420px no celular): a largura de cada tela sai da proporção.
 const shots = await Promise.all(
@@ -24,7 +27,7 @@ const shots = await Promise.all(
 			),
 			full: await singleImage(src, 1600),
 			caption,
-			alt: caption ?? `${title} — tela ${index + 1} de ${total}`
+			alt: caption ?? `${title} — ${labels.screen.replace('{n}', String(index + 1)).replace('{total}', String(total))}`
 		};
 	})
 );
@@ -32,21 +35,21 @@ const shots = await Promise.all(
 
 <section class="project-images" id={id} data-gallery>
 	<div class="shots-head">
-		<h2>{heading}</h2>
+		<h2 lang={t.contentLang}>{heading}</h2>
 		{
 			total > 1 && (
 				<div class="shots-nav">
-					<button type="button" class="shots-btn" data-shots-prev aria-label="Telas anteriores">
+					<button type="button" class="shots-btn" data-shots-prev aria-label={labels.prev}>
 						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
 					</button>
-					<button type="button" class="shots-btn" data-shots-next aria-label="Próximas telas">
+					<button type="button" class="shots-btn" data-shots-next aria-label={labels.next}>
 						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
 					</button>
 				</div>
 			)
 		}
 	</div>
-	<div class="shots" data-reveal tabindex="0" role="region" aria-label={`${heading}: role para o lado para ver mais`}>
+	<div class="shots" data-reveal tabindex="0" role="region" aria-label={`${heading}: ${labels.scroll}`}>
 		{
 			shots.map((shot, index) => (
 				<figure class="shot">
@@ -54,13 +57,14 @@ const shots = await Promise.all(
 						type="button"
 						class="shot-trigger"
 						data-index={index}
-						aria-label={`Ampliar: ${shot.alt}`}
+						aria-label={`${labels.enlarge}: ${shot.alt}`}
 					>
 						<img
 							src={shot.image.src}
 							srcset={shot.image.srcset}
 							sizes={shot.image.sizes}
 							alt={shot.alt}
+							lang={shot.caption ? t.contentLang : undefined}
 							width={shot.image.width}
 							height={shot.image.height}
 							data-key={shot.key}
@@ -69,27 +73,27 @@ const shots = await Promise.all(
 							decoding="async"
 						/>
 					</button>
-					{shot.caption && <figcaption>{shot.caption}</figcaption>}
+					{shot.caption && <figcaption lang={t.contentLang}>{shot.caption}</figcaption>}
 				</figure>
 			))
 		}
 	</div>
 
-	<dialog class="lightbox" aria-label={`Galeria — ${title}`}>
+	<dialog class="lightbox" aria-label={`${labels.label} — ${title}`}>
 		<div class="lightbox-stage">
 			<img class="lightbox-img" src="" alt="" />
 		</div>
 		<p class="lightbox-counter" aria-live="polite"></p>
-		<button type="button" class="lightbox-btn lightbox-close" aria-label="Fechar galeria">
+		<button type="button" class="lightbox-btn lightbox-close" aria-label={labels.close}>
 			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
 		</button>
 		{
 			total > 1 && (
 				<>
-					<button type="button" class="lightbox-btn lightbox-prev" aria-label="Imagem anterior">
+					<button type="button" class="lightbox-btn lightbox-prev" aria-label={labels.prevImage}>
 						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
 					</button>
-					<button type="button" class="lightbox-btn lightbox-next" aria-label="Próxima imagem">
+					<button type="button" class="lightbox-btn lightbox-next" aria-label={labels.nextImage}>
 						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
 					</button>
 				</>
