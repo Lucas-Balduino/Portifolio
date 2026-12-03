@@ -102,6 +102,16 @@ A ordem das seções `##` segue um de dois moldes. A barra de seções do case l
 
 Não usar os títulos genéricos "Introdução", "Ideia Principal" nem "Imagens". `section_titles.main_idea` diz depois de qual seção entram o design system e as telas; `section_titles.images` dá o título das telas (padrão: "Telas").
 
+### Idioma dos cases (4.3)
+
+Os MDX são escritos só em português. Em `/en/projetos/<slug>` o case aparece em português, sem tradução inventada:
+
+- Antes do título, um aviso em inglês: "This case study is only available in Portuguese for now."
+- O texto que vem do MDX (título, `outcome`, `short_desc`, valores da ficha, seções, legendas das telas, nomes do design system, próximo projeto) leva `lang="pt-BR"`, para leitor de tela e buscadores.
+- Os rótulos da página (ficha, barra de seções, galeria, botões, próximo projeto) ficam em inglês, em `src/i18n/ui.ts` (`caseStudy`).
+
+Não há campo de idioma na collection, porque nenhum case tem corpo em inglês. Quais cases ganham versão em inglês: `pendente`. O formato do corpo EN também é `pendente`: arquivo separado por idioma ou campo no frontmatter, a decidir junto com o primeiro case traduzido. Até lá, nenhum campo novo.
+
 ### Página estática (não é collection)
 
 Sobre, contato, hero: copy no layout/página, não no modelo de projeto. i18n hoje = `main.js`; horizonte = strings por locale do Astro, cases traduzidos **gradualmente** (A5).

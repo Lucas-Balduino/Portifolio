@@ -1,4 +1,6 @@
 ---
+import { useUi } from '../i18n/ui';
+
 interface Color {
 	name: string;
 	hex: string;
@@ -20,6 +22,8 @@ interface Props {
 }
 
 const { id, heading, colors, fonts, link } = Astro.props;
+const t = useUi(Astro.currentLocale);
+const labels = t.caseStudy.design;
 
 // Texto branco ou escuro: o que tiver mais contraste com a cor (WCAG).
 const DARK_LUMINANCE = 0.0056; // #111111
@@ -43,25 +47,31 @@ const fontsHref = webFamilies.length
 	: '';
 ---
 
-<section class="design-system" id={id} data-design-system>
+<section
+	class="design-system"
+	id={id}
+	data-design-system
+	data-copied={labels.copied}
+	data-copied-status={labels.copiedStatus}
+>
 	{fontsHref && <link rel="stylesheet" href={fontsHref} />}
-	<h2>{heading}</h2>
+	<h2 lang={t.contentLang}>{heading}</h2>
 
 	{
 		colors.length > 0 && (
 			<div class="ds-block">
-				<h3>Cores</h3>
+				<h3>{labels.colors}</h3>
 				<ul class="ds-colors">
 					{colors.map((color) => {
 						const hex = color.hex.toUpperCase();
 						return (
 							<li class="ds-color" style={`background:${hex};color:${textOn(hex)};--ds-chip:${textOn(hex) === '#ffffff' ? '#000' : '#fff'}`}>
-								<span class="ds-color-name">{color.name}</span>
+								<span class="ds-color-name" lang={t.contentLang}>{color.name}</span>
 								<button
 									type="button"
 									class="ds-copy"
 									data-hex={hex}
-									aria-label={`Copiar ${hex} (${color.name})`}
+									aria-label={`${labels.copy} ${hex} (${color.name})`}
 								>
 									<span class="ds-copy-label">{hex}</span>
 									<svg viewBox="0 0 24 24" aria-hidden="true">
@@ -80,11 +90,11 @@ const fontsHref = webFamilies.length
 	{
 		fonts.length > 0 && (
 			<div class="ds-block">
-				<h3>Tipografia</h3>
+				<h3>{labels.typography}</h3>
 				<ul class="ds-fonts">
 					{fonts.map((font) => (
 						<li class="ds-font">
-							<span class="ds-font-role">{font.role}</span>
+							<span class="ds-font-role" lang={t.contentLang}>{font.role}</span>
 							<p
 								class="ds-font-name"
 								style={font.webfont ? `font-family:'${font.family}', system-ui, sans-serif` : undefined}
@@ -101,7 +111,13 @@ const fontsHref = webFamilies.length
 
 	{
 		link && (
-			<a class="btn ghost ds-link" href={link.href} target="_blank" rel="noopener noreferrer">
+			<a
+				class="btn ghost ds-link"
+				href={link.href}
+				target="_blank"
+				rel="noopener noreferrer"
+				lang={t.contentLang}
+			>
 				{link.label} ↗
 			</a>
 		)
@@ -141,8 +157,8 @@ const fontsHref = webFamilies.length
 				let timer: number | undefined;
 				button.addEventListener('click', async () => {
 					if (!(await copyText(hex))) return;
-					if (label) label.textContent = 'Copiado!';
-					if (status) status.textContent = `${hex} copiado`;
+					if (label) label.textContent = panel.dataset.copied ?? 'Copiado!';
+					if (status) status.textContent = `${hex} ${panel.dataset.copiedStatus ?? 'copiado'}`;
 					window.clearTimeout(timer);
 					timer = window.setTimeout(() => {
 						if (label) label.textContent = hex;
