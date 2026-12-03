@@ -9,6 +9,7 @@ import ContactCta from '../../components/ContactCta.astro';
 import PlayStage from '../../components/PlayStage.astro';
 import { projectColorStyle } from '../../lib/project-colors';
 import { pageTitle } from '../../site-config';
+import { localePath } from '../../lib/i18n';
 import {
 	imageKey,
 	projectImage,
@@ -189,7 +190,7 @@ const nextCover = nextProject
 	<article class="project-detail">
 		<header class="project-hero">
 			<nav class="case-crumbs" aria-label="Caminho">
-				<a href="/projetos">Projetos</a>
+				<a href={localePath(Astro.currentLocale, '/projetos')}>Projetos</a>
 				<span aria-hidden="true">/</span>
 				<span aria-current="page">{data.title}</span>
 			</nav>
@@ -345,7 +346,7 @@ const nextCover = nextProject
 			<nav class="case-next" aria-label="Próximo projeto">
 				<a
 					class="case-next-link"
-					href={`/projetos/${nextProject.slug}`}
+					href={localePath(Astro.currentLocale, `/projetos/${nextProject.slug}`)}
 					style={projectColorStyle(nextProject.design_system?.colors)}
 				>
 					<span class="case-next-text">

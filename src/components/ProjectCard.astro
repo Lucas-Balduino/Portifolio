@@ -1,5 +1,6 @@
 ---
 import TechList from './TechList.astro';
+import { localePath } from '../lib/i18n';
 import type { HoverScreen } from '../lib/projects';
 import { BLANK_IMAGE, containedImage, responsiveImage } from '../lib/images';
 
@@ -52,7 +53,7 @@ const screenImage = screen
 <!-- O card inteiro é o link para o case; GitHub e demo ficam na ficha do case. -->
 <a
 	class:list={['project-card', { 'project-card--featured': featured }]}
-	href={`/projetos/${slug}`}
+	href={localePath(Astro.currentLocale, `/projetos/${slug}`)}
 	style={color}
 >
 	<div class="project-card-media" data-reveal>

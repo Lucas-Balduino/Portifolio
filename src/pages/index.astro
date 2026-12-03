@@ -4,6 +4,7 @@ import ProjectRow from '../components/ProjectRow.astro';
 import ContactCta from '../components/ContactCta.astro';
 import fotoMinha from '../../img/FotoMinha.jpg?url';
 import { META } from '../site-config';
+import { localePath } from '../lib/i18n';
 import { getSortedProjects, projectMeta, hoverScreen } from '../lib/projects';
 import { projectColorStyle } from '../lib/project-colors';
 
@@ -45,7 +46,7 @@ const isFilled = (value?: string) => Boolean(value && value.trim() && value.trim
 	<section class="home-projects" id="projetos">
 		<div class="section-head">
 			<h2>Projetos</h2>
-			<a class="link-muted" href="/projetos">Ver lista →</a>
+			<a class="link-muted" href={localePath(Astro.currentLocale, '/projetos')}>Ver lista →</a>
 		</div>
 		<div class="home-projects-list">
 			{

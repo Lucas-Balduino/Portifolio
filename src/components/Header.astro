@@ -1,9 +1,15 @@
 ---
+import { LANG_TAG, basePath, localePath, toLocale } from '../lib/i18n';
+
 interface Props {
 	currentPath: string;
+	/** 4.1 — páginas sem equivalente na outra língua (a 404): o seletor leva ao início. */
+	translated?: boolean;
 }
 
-const { currentPath } = Astro.props;
+const { currentPath, translated = true } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const current = basePath(currentPath);
 
 const links = [
 	{ href: '/', label: 'Início' },
@@ -13,15 +19,38 @@ const links = [
 ];
 
 const isActive = (href: string) => {
-	if (href === '/') return currentPath === '/';
-	return currentPath === href || currentPath.startsWith(`${href}/`);
+	if (href === '/') return current === '/';
+	return current === href || current.startsWith(`${href}/`);
 };
+
+// 4.1 (decisão do autor) — um link de texto para a mesma página na outra língua:
+// "EN" na versão em português, "PT" na versão em inglês. Sem interruptor, sem bandeira.
+const other = locale === 'en' ? 'pt' : 'en';
+const switchLink = {
+	href: localePath(other, translated ? current : '/'),
+	label: other === 'en' ? 'EN' : 'PT',
+	name: other === 'en' ? 'Read in English' : 'Ler em português'
+};
+// WCAG 2.5.3: o nome lido começa pelo texto visível ("EN, Read in English").
+const switchAccessibleName = `${switchLink.label}, ${switchLink.name}`;
 ---
 
 <header class="site-header">
 	<div class="container header-inner">
-		<a class="brand" href="/">lucas<span class="brand-dot">.</span></a>
+		<a class="brand" href={localePath(locale, '/')}>lucas<span class="brand-dot">.</span></a>
 		<!-- Botões antes do menu no HTML: no celular, Tab vai do botão do menu direto para os links. -->
+		<a
+			class="lang-switch"
+			href={switchLink.href}
+			hreflang={LANG_TAG[other]}
+			lang={LANG_TAG[other]}
+			aria-label={switchAccessibleName}
+			title={switchLink.name}
+			data-lang-switch={other}
+		>
+			{switchLink.label}
+		</a>
+
 		<button
 			class="btn-theme"
 			id="theme-toggle"
@@ -54,7 +83,7 @@ const isActive = (href: string) => {
 						<li>
 							<a
 								class:list={['nav-link', { active: isActive(link.href) }]}
-								href={link.href}
+								href={localePath(locale, link.href)}
 								aria-current={isActive(link.href) ? 'page' : undefined}
 							>
 								{link.label}
@@ -66,3 +95,55 @@ const isActive = (href: string) => {
 		</nav>
 	</div>
 </header>
+
+<script>
+	import { onPage } from '../lib/page';
+	import { LANG_STORAGE_KEY } from '../lib/i18n';
+
+	// 4.1 — usar o link conta como escolha: o aviso de primeira visita (LangNotice) não volta.
+	onPage((signal) => {
+		for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-lang-switch]')) {
+			link.addEventListener(
+				'click',
+				() => {
+					try {
+						localStorage.setItem(LANG_STORAGE_KEY, link.dataset.langSwitch ?? 'pt');
+					} catch {}
+				},
+				{ signal }
+			);
+		}
+	});
+</script>
+
+<style>
+	/* Visual: marca, menu, idioma, tema (no HTML o seletor vem antes dos botões). */
+	.header-inner > .lang-switch {
+		order: 2;
+	}
+
+	/* Discreto como os links do menu; 44px de altura para o toque, sem aumentar o desenho. */
+	.lang-switch {
+		flex: none;
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		padding: 0 var(--space-2);
+		font-size: var(--text-sm);
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		color: var(--muted);
+		text-decoration: none;
+		border-radius: 6px;
+		transition: color 200ms ease;
+	}
+
+	.lang-switch:hover {
+		color: var(--accent);
+	}
+
+	.lang-switch:focus-visible {
+		outline: 2px solid var(--text);
+		outline-offset: -6px;
+	}
+</style>

@@ -1,6 +1,7 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import LangNotice from '../components/LangNotice.astro';
 import { ClientRouter } from 'astro:transitions';
 import '@fontsource-variable/inter/wght.css';
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
@@ -11,6 +12,7 @@ import '../styles/components.css';
 import '../styles/case.css';
 import defaultOgImage from '../../img/og-image.png?url';
 import { META, SITE_NAME, absoluteUrl, canonicalUrl } from '../site-config';
+import { LANG_TAG, LOCALES, basePath, localePath, toLocale } from '../lib/i18n';
 
 interface Props {
 	title?: string;
@@ -18,21 +20,46 @@ interface Props {
 	ogImage?: string;
 	/** G1 — variáveis da cor do projeto (`projectColorStyle`): a página do case herda a cor. */
 	projectColor?: string;
+	/** 4.1 — false nas páginas sem par na outra língua (a 404): sem hreflang nem aviso de idioma. */
+	translated?: boolean;
 }
 
-const { title = META.home.title, description, ogImage, projectColor } = Astro.props;
+const {
+	title = META.home.title,
+	description,
+	ogImage,
+	projectColor,
+	translated = true
+} = Astro.props;
 const currentPath = Astro.url.pathname;
 const canonical = canonicalUrl(currentPath);
+// 4.1 — a mesma página nas duas línguas; PT é o x-default.
+const locale = toLocale(Astro.currentLocale);
+const alternates = LOCALES.map((code) => ({
+	hreflang: LANG_TAG[code],
+	href: canonicalUrl(localePath(code, basePath(currentPath)))
+}));
+const OG_LOCALE = { pt: 'pt_BR', en: 'en_US' } as const;
 const ogImageAbs = ogImage ? absoluteUrl(ogImage) : absoluteUrl(defaultOgImage);
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang={LANG_TAG[locale]}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width,initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="canonical" href={canonical} />
+		{
+			translated && (
+				<>
+					{alternates.map((alternate) => (
+						<link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
+					))}
+					<link rel="alternate" hreflang="x-default" href={alternates[0].href} />
+				</>
+			)
+		}
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 		<meta name="description" content={description} />
@@ -43,6 +70,13 @@ const ogImageAbs = ogImage ? absoluteUrl(ogImage) : absoluteUrl(defaultOgImage);
 		<meta property="og:description" content={description} />
 		<meta property="og:image" content={ogImageAbs} />
 		<meta property="og:site_name" content={SITE_NAME} />
+		<meta property="og:locale" content={OG_LOCALE[locale]} />
+		{
+			translated &&
+				LOCALES.filter((code) => code !== locale).map((code) => (
+					<meta property="og:locale:alternate" content={OG_LOCALE[code]} />
+				))
+		}
 
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:url" content={canonical} />
@@ -77,7 +111,8 @@ const ogImageAbs = ogImage ? absoluteUrl(ogImage) : absoluteUrl(defaultOgImage);
 			})();
 		</script>
 		<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-		<Header currentPath={currentPath} />
+		{translated && locale === 'pt' && <LangNotice currentPath={currentPath} />}
+		<Header currentPath={currentPath} translated={translated} />
 		<main class="container main-content" id="conteudo" tabindex="-1">
 			<slot />
 		</main>

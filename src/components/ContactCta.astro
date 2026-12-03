@@ -4,6 +4,8 @@
  * Com `page`, vira o conteúdo da página de Contato (E2): título h1, sem linha em cima e sem o
  * botão que leva à própria página.
  */
+import { localePath } from '../lib/i18n';
+
 interface Props {
 	text?: string;
 	page?: boolean;
@@ -52,7 +54,7 @@ const Heading = page ? 'h1' : 'h2';
 			</button>
 		</p>
 		<div class="contact-cta-actions">
-			{!page && <a class="btn-project" href="/contato">Entrar em contato</a>}
+			{!page && <a class="btn-project" href={localePath(Astro.currentLocale, '/contato')}>Entrar em contato</a>}
 			<a
 				class="btn ghost"
 				href="https://www.linkedin.com/in/lucas-balduino-661073327"

@@ -1,5 +1,6 @@
 ---
 import TechList from './TechList.astro';
+import { localePath } from '../lib/i18n';
 import type { HoverScreen } from '../lib/projects';
 import { splitTechnologies } from '../lib/technologies';
 import { BLANK_IMAGE, containedImage, responsiveImage } from '../lib/images';
@@ -56,7 +57,7 @@ const screenImage = screen
 
 <a
 	class:list={['project-row', { 'project-row--reverse': reverse }]}
-	href={`/projetos/${slug}`}
+	href={localePath(Astro.currentLocale, `/projetos/${slug}`)}
 	style={color}
 >
 	<div class="project-row-media" data-reveal>

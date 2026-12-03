@@ -1,0 +1,142 @@
+---
+/**
+ * 4.1 (decisão do autor) — aviso de primeira visita na versão em português: se o navegador
+ * prefere inglês (`navigator.languages`), um aviso pequeno leva à mesma página em `/en/`.
+ * Nunca redireciona. Usar o link (este ou o do cabeçalho) ou fechar fica salvo no
+ * `localStorage` e o aviso não volta. Fica fixo no canto: não desloca o layout.
+ */
+import { LANG_STORAGE_KEY, localePath } from '../lib/i18n';
+
+interface Props {
+	currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+const enHref = localePath('en', currentPath);
+---
+
+<aside class="lang-notice" id="lang-notice" lang="en" aria-label="Language" hidden>
+	<a class="lang-notice-link" href={enHref} hreflang="en" data-lang-switch="en">
+		This site is also in English
+	</a>
+	<button class="lang-notice-close" type="button" aria-label="Dismiss" data-lang-notice-close>
+		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"></path></svg>
+	</button>
+</aside>
+<script is:inline data-astro-rerun define:vars={{ storageKey: LANG_STORAGE_KEY }}>
+	// Roda logo depois do aviso e de novo a cada troca de página (`data-astro-rerun`; sem ele o
+	// <ClientRouter /> pula o script igual ao da página anterior): o aviso não pisca nem some.
+	(function () {
+		var notice = document.getElementById('lang-notice');
+		if (!notice) return;
+		try {
+			if (localStorage.getItem(storageKey)) return;
+		} catch (e) {
+			return;
+		}
+		var langs =
+			navigator.languages && navigator.languages.length
+				? navigator.languages
+				: [navigator.language || ''];
+		for (var i = 0; i < langs.length; i++) {
+			var lang = String(langs[i]).toLowerCase();
+			if (lang.indexOf('pt') === 0) return;
+			if (lang.indexOf('en') === 0) {
+				notice.hidden = false;
+				return;
+			}
+		}
+	})();
+</script>
+
+<script>
+	import { onPage } from '../lib/page';
+	import { LANG_STORAGE_KEY } from '../lib/i18n';
+
+	onPage((signal) => {
+		const notice = document.getElementById('lang-notice');
+		const close = notice?.querySelector<HTMLButtonElement>('[data-lang-notice-close]');
+		if (!notice || !close) return;
+
+		// Fechar = ficar no português. O link para o inglês é salvo pelo script do cabeçalho.
+		close.addEventListener(
+			'click',
+			() => {
+				try {
+					localStorage.setItem(LANG_STORAGE_KEY, 'pt');
+				} catch {}
+				notice.hidden = true;
+				document.getElementById('conteudo')?.focus({ preventScroll: true });
+			},
+			{ signal }
+		);
+	});
+</script>
+
+<style>
+	.lang-notice {
+		position: fixed;
+		right: var(--space-4);
+		bottom: var(--space-4);
+		z-index: 50;
+		display: flex;
+		align-items: center;
+		gap: var(--space-1);
+		max-width: calc(100vw - 2 * var(--space-4));
+		padding: 0 0 0 var(--space-4);
+		background: var(--surface);
+		border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+		border-radius: 8px;
+		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+		font-size: var(--text-sm);
+	}
+
+	.lang-notice[hidden] {
+		display: none;
+	}
+
+	.lang-notice-link {
+		padding: var(--space-3) 0;
+		color: var(--text);
+		font-weight: 600;
+		text-underline-offset: 3px;
+	}
+
+	.lang-notice-link:hover {
+		color: var(--accent);
+	}
+
+	.lang-notice-link:focus-visible,
+	.lang-notice-close:focus-visible {
+		outline: 2px solid var(--text);
+		outline-offset: 2px;
+		border-radius: 6px;
+	}
+
+	.lang-notice-close {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		padding: 0;
+		background: none;
+		border: 0;
+		border-radius: 6px;
+		color: var(--muted);
+		cursor: pointer;
+	}
+
+	.lang-notice-close:hover {
+		color: var(--accent);
+	}
+
+	.lang-notice-close svg {
+		width: 18px;
+		height: 18px;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+		stroke-linecap: round;
+	}
+</style>
