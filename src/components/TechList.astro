@@ -1,5 +1,6 @@
 ---
 import { splitTechnologies } from '../lib/technologies';
+import { useUi } from '../i18n/ui';
 
 interface Props {
 	technologies: string[];
@@ -12,6 +13,7 @@ interface Props {
 }
 
 const { technologies, variant = 'full', limit = 4 } = Astro.props;
+const t = useUi(Astro.currentLocale);
 const { tools, skills } = splitTechnologies(technologies);
 
 // No card, ferramentas vêm primeiro; competências completam até o limite.
@@ -27,7 +29,7 @@ const hidden = hiddenLabels.length;
 {
 	variant === 'tools' ? (
 		tools.length > 0 && (
-			<ul class="tech-list" aria-label="Ferramentas">
+			<ul class="tech-list" aria-label={t.card.tools}>
 				{tools.map((tool) => (
 					<li class="tech-chip">
 						{tool.icon && (
@@ -41,7 +43,7 @@ const hidden = hiddenLabels.length;
 			</ul>
 		)
 	) : variant === 'card' ? (
-		<ul class="tech-list" aria-label="Tecnologias">
+		<ul class="tech-list" aria-label={t.card.technologies}>
 			{cardTools.map((tool) => (
 				<li class="tech-chip">
 					{tool.icon && (
@@ -65,7 +67,7 @@ const hidden = hiddenLabels.length;
 		<div class="tech-groups">
 			{tools.length > 0 && (
 				<div class="tech-group">
-					<h3>Ferramentas</h3>
+					<h3>{t.card.tools}</h3>
 					<ul class="tech-list tech-list--large">
 						{tools.map((tool) => (
 							<li class="tech-chip">
@@ -82,7 +84,7 @@ const hidden = hiddenLabels.length;
 			)}
 			{skills.length > 0 && (
 				<div class="tech-group">
-					<h3>Competências</h3>
+					<h3>{t.card.skills}</h3>
 					<ul class="tech-list">
 						{skills.map((skill) => (
 							<li class="skill-chip">{skill}</li>

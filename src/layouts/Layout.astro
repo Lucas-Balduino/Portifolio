@@ -13,6 +13,7 @@ import '../styles/case.css';
 import defaultOgImage from '../../img/og-image.png?url';
 import { META, SITE_NAME, absoluteUrl, canonicalUrl } from '../site-config';
 import { LANG_TAG, LOCALES, basePath, localePath, toLocale } from '../lib/i18n';
+import { useUi } from '../i18n/ui';
 
 interface Props {
 	title?: string;
@@ -40,6 +41,7 @@ const alternates = LOCALES.map((code) => ({
 	href: canonicalUrl(localePath(code, basePath(currentPath)))
 }));
 const OG_LOCALE = { pt: 'pt_BR', en: 'en_US' } as const;
+const t = useUi(locale);
 const ogImageAbs = ogImage ? absoluteUrl(ogImage) : absoluteUrl(defaultOgImage);
 ---
 
@@ -110,7 +112,7 @@ const ogImageAbs = ogImage ? absoluteUrl(ogImage) : absoluteUrl(defaultOgImage);
 				} catch (e) {}
 			})();
 		</script>
-		<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+		<a class="skip-link" href="#conteudo">{t.skipLink}</a>
 		{translated && locale === 'pt' && <LangNotice currentPath={currentPath} />}
 		<Header currentPath={currentPath} translated={translated} />
 		<main class="container main-content" id="conteudo" tabindex="-1">
@@ -167,7 +169,10 @@ const ogImageAbs = ogImage ? absoluteUrl(ogImage) : absoluteUrl(defaultOgImage);
 					const setOpen = (open: boolean) => {
 						header.classList.toggle('is-open', open);
 						burger.setAttribute('aria-expanded', String(open));
-						burger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+						burger.setAttribute(
+							'aria-label',
+							(open ? burger.dataset.labelClose : burger.dataset.labelOpen) ?? ''
+						);
 					};
 					const isOpen = () => header.classList.contains('is-open');
 

@@ -1,7 +1,8 @@
 ---
 /**
  * Currículo em uma página A4. A mesma página serve para ler no navegador e para gerar o PDF
- * (`npm run cv:pdf`), que substitui public/Resume/CurriculoPT.pdf.
+ * (`npm run cv:pdf`), que substitui public/Resume/CurriculoPT.pdf. Em /en/curriculo, o mesmo conteúdo em
+ * inglês gera public/Resume/CurriculoEN.pdf.
  * Os projetos vêm dos cases (summary), então o currículo acompanha o que está no site.
  */
 import '@fontsource-variable/inter/wght.css';
@@ -10,19 +11,24 @@ import TechList from '../components/TechList.astro';
 import fotoMinha from '../../img/FotoMinha.jpg?url';
 import { getSortedProjects } from '../lib/projects';
 import { canonicalUrl } from '../site-config';
+import { LANG_TAG, LOCALES, localePath, toLocale } from '../lib/i18n';
 import { siGithub } from 'simple-icons';
 
 const projects = await getSortedProjects();
+
+const locale = toLocale(Astro.currentLocale);
+const en = locale === 'en';
+const siteUrl = 'https://lucasbalduino.vercel.app';
 
 const contact = {
 	email: 'lucasgbalduino@gmail.com',
 	phone: '+55 61 99267-7538',
 	phoneHref: 'tel:+5561992677538',
-	city: 'Brasília, DF'
+	city: en ? 'Brasília, DF, Brazil' : 'Brasília, DF'
 };
 
 const links = [
-	{ label: 'lucasbalduino.vercel.app', href: 'https://lucasbalduino.vercel.app', icon: 'globe' },
+	{ label: 'lucasbalduino.vercel.app', href: en ? `${siteUrl}/en` : siteUrl, icon: 'globe' },
 	{ label: 'github.com/Lucas-Balduino', href: 'https://github.com/Lucas-Balduino', icon: 'github' },
 	{
 		label: 'linkedin.com/in/lucas-balduino-661073327',
@@ -31,77 +37,197 @@ const links = [
 	}
 ];
 
-const experience = [
-	{
-		role: 'Bolsista de extensão · Gêmeos Digitais',
-		org: 'CAL/UnB',
-		period: '2025 – atual',
-		points: [
-			'Geração de gêmeos digitais 3D de obras para a formação do acervo online da CAL, com foco em preservação e acessibilidade.',
-			'Apoio ao escaneamento das obras e à preparação do site do acervo (apêndice do portal da CAL).'
-		]
+// 4.2 — o PT é a fonte; o EN traduz o mesmo conteúdo (o PDF em inglês é gerado de /en/curriculo).
+const copy = {
+	pt: {
+		title: 'Currículo · Lucas Balduino',
+		description:
+			'Currículo de Lucas Gonçalves Balduino: designer UX/UI e desenvolvedor front-end em formação.',
+		toolbar: 'Ações do currículo',
+		back: '← Voltar ao portfólio',
+		download: 'Baixar PDF',
+		pdf: '/Resume/CurriculoPT.pdf',
+		photoAlt: 'Foto do Lucas Balduino',
+		role: 'Designer UX/UI e desenvolvedor front-end em formação',
+		experience: 'Experiência',
+		projects: 'Projetos',
+		projectsNote: 'Cases completos, com protótipos e imagens, em lucasbalduino.vercel.app',
+		deliverable: 'Entrega',
+		education: 'Formação',
+		tools: 'Ferramentas',
+		skills: 'Competências',
+		languages: 'Idiomas'
 	},
-	{
-		role: 'Monitor de HTML & CSS',
-		org: 'UniCEUB',
-		period: '2024.2',
-		points: [
-			'Apoio em aulas práticas de estrutura HTML, CSS responsivo e layout.',
-			'Orientação sobre responsividade e boas práticas de CSS, com feedback em atividades.'
+	en: {
+		title: 'CV · Lucas Balduino',
+		description:
+			'CV of Lucas Gonçalves Balduino: UX/UI designer and front-end developer in training.',
+		toolbar: 'CV actions',
+		back: '← Back to portfolio',
+		download: 'Download PDF',
+		pdf: '/Resume/CurriculoEN.pdf',
+		photoAlt: 'Photo of Lucas Balduino',
+		role: 'UX/UI designer and front-end developer in training',
+		experience: 'Experience',
+		projects: 'Projects',
+		projectsNote: 'Full case studies, with prototypes and images, at lucasbalduino.vercel.app/en',
+		deliverable: 'Deliverable',
+		education: 'Education',
+		tools: 'Tools',
+		skills: 'Skills',
+		languages: 'Languages'
+	}
+}[locale];
+
+const experience = en
+	? [
+			{
+				role: 'Extension scholarship holder · Digital Twins',
+				org: 'CAL/UnB',
+				period: '2025 – present',
+				points: [
+					"Creating 3D digital twins of artworks to build CAL's online collection, with a focus on preservation and accessibility.",
+					'Supporting the scanning of the works and the preparation of the collection website (an appendix to the CAL portal).'
+				]
+			},
+			{
+				role: 'HTML & CSS Teaching Assistant',
+				org: 'UniCEUB',
+				period: '2024.2',
+				points: [
+					'Support in hands-on classes on HTML structure, responsive CSS and layout.',
+					'Guidance on responsiveness and CSS best practices, with feedback on assignments.'
+				]
+			}
 		]
-	}
-];
+	: [
+			{
+				role: 'Bolsista de extensão · Gêmeos Digitais',
+				org: 'CAL/UnB',
+				period: '2025 – atual',
+				points: [
+					'Geração de gêmeos digitais 3D de obras para a formação do acervo online da CAL, com foco em preservação e acessibilidade.',
+					'Apoio ao escaneamento das obras e à preparação do site do acervo (apêndice do portal da CAL).'
+				]
+			},
+			{
+				role: 'Monitor de HTML & CSS',
+				org: 'UniCEUB',
+				period: '2024.2',
+				points: [
+					'Apoio em aulas práticas de estrutura HTML, CSS responsivo e layout.',
+					'Orientação sobre responsividade e boas práticas de CSS, com feedback em atividades.'
+				]
+			}
+		];
 
-const education = [
-	{ course: 'Design', school: 'Universidade de Brasília (UnB)', end: 'Previsão: 1º sem. 2028' },
-	{ course: 'Ciência da Computação', school: 'UniCEUB', end: 'Previsão: 2º sem. 2027' }
-];
+const education = en
+	? [
+			{ course: 'Design', school: 'University of Brasília (UnB)', end: 'Expected: 1st semester 2028' },
+			{ course: 'Computer Science', school: 'UniCEUB', end: 'Expected: 2nd semester 2027' }
+		]
+	: [
+			{ course: 'Design', school: 'Universidade de Brasília (UnB)', end: 'Previsão: 1º sem. 2028' },
+			{ course: 'Ciência da Computação', school: 'UniCEUB', end: 'Previsão: 2º sem. 2027' }
+		];
 
-const skills = [
-	{ group: 'Design e prototipagem', items: ['Wireframes', 'Protótipos', 'Identidade visual', 'Design system'] },
-	{
-		group: 'UX',
-		items: ['Pesquisa exploratória', 'Arquitetura de informação', 'Fluxos de usabilidade', 'Design inclusivo (WCAG)']
-	}
-];
+const skills = en
+	? [
+			{ group: 'Design and prototyping', items: ['Wireframes', 'Prototypes', 'Visual identity', 'Design system'] },
+			{
+				group: 'UX',
+				items: ['Exploratory research', 'Information architecture', 'Usability flows', 'Inclusive design (WCAG)']
+			}
+		]
+	: [
+			{ group: 'Design e prototipagem', items: ['Wireframes', 'Protótipos', 'Identidade visual', 'Design system'] },
+			{
+				group: 'UX',
+				items: ['Pesquisa exploratória', 'Arquitetura de informação', 'Fluxos de usabilidade', 'Design inclusivo (WCAG)']
+			}
+		];
 
 const tools = ['Figma', 'HTML', 'CSS', 'JavaScript', 'React', 'React Native', 'Expo', 'Firebase', 'Git', 'GitHub'];
 
-const languages = [
-	{ name: 'Português', level: 'nativo' },
-	{ name: 'Inglês', level: 'fluente' },
-	{ name: 'Espanhol', level: 'intermediário' }
-];
+const languages = en
+	? [
+			{ name: 'Portuguese', level: 'native' },
+			{ name: 'English', level: 'fluent' },
+			{ name: 'Spanish', level: 'intermediate' }
+		]
+	: [
+			{ name: 'Português', level: 'nativo' },
+			{ name: 'Inglês', level: 'fluente' },
+			{ name: 'Espanhol', level: 'intermediário' }
+		];
+
+/**
+ * Resumo de cada case em inglês, só para o currículo EN. Traduz o `summary` do MDX (o PT continua
+ * no MDX); os cases em si só ganham EN quando o autor traduzir (4.3).
+ */
+type Summary = { type?: string; context?: string; period?: string; role?: string; deliverable?: string };
+const summaryEn: Record<string, Summary> = {
+	kineticFitnessApp: {
+		type: 'Academic project',
+		context: 'Mobile Device Programming · UniCEUB',
+		role: 'From interface design to development — full stack.',
+		deliverable: 'Working mobile app in React Native + Expo, with authentication and data on Firebase'
+	},
+	mapaVirtualIdA: {
+		type: 'Academic project (conceptual)',
+		context: 'Design Methodology · Design UnB',
+		role: 'I led most of the design: reference research, information architecture, visual system and prototyping in Figma.',
+		deliverable: "Clickable prototype in Figma, covering the building's ground floor"
+	},
+	descubraCerrado: {
+		type: 'Academic project (conceptual)',
+		context: 'Introduction to Design · UnB',
+		role: "I led the website design (desktop and mobile) and the project's visual identity.",
+		deliverable: 'Website prototype in Figma (desktop and mobile) and a totem validated in a 3D render'
+	},
+	jetPackGuy: {
+		type: 'Personal project',
+		context: 'Started as a Computer Graphics assignment',
+		role: 'Full-stack development of the game.',
+		deliverable: 'Playable browser game, published on GitHub Pages'
+	}
+};
+const summaryOf = (slug: string, summary?: Summary): Summary | undefined =>
+	en ? { ...summary, ...summaryEn[slug] } : summary;
+const projectHref = (slug: string) => `${siteUrl}${en ? '/en' : ''}/projetos/${slug}`;
 
 const isFilled = (value?: string) => Boolean(value && value.trim() && value.trim() !== 'pendente');
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang={LANG_TAG[locale]}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width,initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="canonical" href={canonicalUrl('/curriculo')} />
-		<title>Currículo · Lucas Balduino</title>
-		<meta
-			name="description"
-			content="Currículo de Lucas Gonçalves Balduino: designer UX/UI e desenvolvedor front-end em formação."
-		/>
+		<link rel="canonical" href={canonicalUrl(localePath(locale, '/curriculo'))} />
+		{
+			LOCALES.map((code) => (
+				<link rel="alternate" hreflang={LANG_TAG[code]} href={canonicalUrl(localePath(code, '/curriculo'))} />
+			))
+		}
+		<link rel="alternate" hreflang="x-default" href={canonicalUrl('/curriculo')} />
+		<title>{copy.title}</title>
+		<meta name="description" content={copy.description} />
 		<link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
 	</head>
 	<body>
-		<nav class="cv-toolbar" aria-label="Ações do currículo">
-			<a href="/">← Voltar ao portfólio</a>
-			<a class="cv-download" href="/Resume/CurriculoPT.pdf" download>Baixar PDF</a>
+		<nav class="cv-toolbar" aria-label={copy.toolbar}>
+			<a href={localePath(locale, '/')}>{copy.back}</a>
+			<a class="cv-download" href={copy.pdf} download>{copy.download}</a>
 		</nav>
 
 		<article class="sheet">
 			<header class="cv-header">
-				<img class="cv-photo" src={fotoMinha} alt="Foto do Lucas Balduino" width="96" height="96" />
+				<img class="cv-photo" src={fotoMinha} alt={copy.photoAlt} width="96" height="96" />
 				<div class="cv-id">
 					<h1>Lucas Gonçalves Balduino</h1>
-					<p class="cv-role">Designer UX/UI e desenvolvedor front-end em formação</p>
+					<p class="cv-role">{copy.role}</p>
 					<ul class="cv-contact">
 						<li>
 							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z M3 6l9 7 9-7" /></svg>
@@ -152,16 +278,26 @@ const isFilled = (value?: string) => Boolean(value && value.trim() && value.trim
 				</div>
 			</header>
 
-			<p class="cv-profile">
-				Estudo <strong>Design na UnB</strong> e <strong>Ciência da Computação no UniCEUB</strong> ao
-				mesmo tempo. Trabalho com pesquisa, fluxos e interfaces centradas no usuário, com atenção à
-				usabilidade e à acessibilidade, e levo o protótipo do Figma até o código front-end.
-			</p>
+			{
+				en ? (
+					<p class="cv-profile">
+						I study <strong>Design at UnB</strong> and <strong>Computer Science at UniCEUB</strong> at
+						the same time. I work with research, flows and user-centered interfaces, with attention to
+						usability and accessibility, and I take the prototype from Figma to front-end code.
+					</p>
+				) : (
+					<p class="cv-profile">
+						Estudo <strong>Design na UnB</strong> e <strong>Ciência da Computação no UniCEUB</strong> ao
+						mesmo tempo. Trabalho com pesquisa, fluxos e interfaces centradas no usuário, com atenção à
+						usabilidade e à acessibilidade, e levo o protótipo do Figma até o código front-end.
+					</p>
+				)
+			}
 
 			<div class="cv-grid">
 				<div class="cv-main">
 					<section>
-						<h2>Experiência</h2>
+						<h2>{copy.experience}</h2>
 						{
 							experience.map((item) => (
 								<div class="cv-item">
@@ -181,41 +317,44 @@ const isFilled = (value?: string) => Boolean(value && value.trim() && value.trim
 					</section>
 
 					<section>
-						<h2>Projetos</h2>
-						<p class="cv-note">Cases completos, com protótipos e imagens, em lucasbalduino.vercel.app</p>
+						<h2>{copy.projects}</h2>
+						<p class="cv-note">{copy.projectsNote}</p>
 						{
-							projects.map((entry) => (
+							projects.map((entry) => {
+								const summary = summaryOf(entry.data.slug, entry.data.summary);
+								return (
 								<div class="cv-item cv-project">
 									<div class="cv-item-head">
 										<h3>
-											<a href={`https://lucasbalduino.vercel.app/projetos/${entry.data.slug}`}>
+											<a href={projectHref(entry.data.slug)}>
 												{entry.data.title}
 											</a>
 										</h3>
-										{isFilled(entry.data.summary?.period) && (
-											<span class="cv-date">{entry.data.summary?.period}</span>
+										{isFilled(summary?.period) && (
+											<span class="cv-date">{summary?.period}</span>
 										)}
 									</div>
 									<p class="cv-org">
-										{[entry.data.summary?.type, entry.data.summary?.context]
+										{[summary?.type, summary?.context]
 											.filter(isFilled)
 											.join(' · ')}
 									</p>
-									{isFilled(entry.data.summary?.role) && (
-										<p class="cv-text">{entry.data.summary?.role}</p>
-									)}
-									{isFilled(entry.data.summary?.deliverable) && (
-										<p class="cv-text cv-muted">Entrega: {entry.data.summary?.deliverable}</p>
+									{isFilled(summary?.role) && <p class="cv-text">{summary?.role}</p>}
+									{isFilled(summary?.deliverable) && (
+										<p class="cv-text cv-muted">
+											{copy.deliverable}: {summary?.deliverable}
+										</p>
 									)}
 								</div>
-							))
+								);
+							})
 						}
 					</section>
 				</div>
 
 				<aside class="cv-side">
 					<section>
-						<h2>Formação</h2>
+						<h2>{copy.education}</h2>
 						{
 							education.map((item) => (
 								<div class="cv-item">
@@ -228,12 +367,12 @@ const isFilled = (value?: string) => Boolean(value && value.trim() && value.trim
 					</section>
 
 					<section>
-						<h2>Ferramentas</h2>
+						<h2>{copy.tools}</h2>
 						<TechList technologies={tools} variant="tools" />
 					</section>
 
 					<section>
-						<h2>Competências</h2>
+						<h2>{copy.skills}</h2>
 						{
 							skills.map((group) => (
 								<div class="cv-skill-group">
@@ -245,7 +384,7 @@ const isFilled = (value?: string) => Boolean(value && value.trim() && value.trim
 					</section>
 
 					<section>
-						<h2>Idiomas</h2>
+						<h2>{copy.languages}</h2>
 						<ul class="cv-languages">
 							{
 								languages.map((lang) => (

@@ -1,5 +1,6 @@
 ---
 import { LANG_TAG, basePath, localePath, toLocale } from '../lib/i18n';
+import { useUi } from '../i18n/ui';
 
 interface Props {
 	currentPath: string;
@@ -11,11 +12,13 @@ const { currentPath, translated = true } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
 const current = basePath(currentPath);
 
+const t = useUi(locale);
+
 const links = [
-	{ href: '/', label: 'Início' },
-	{ href: '/projetos', label: 'Projetos' },
-	{ href: '/sobre', label: 'Sobre mim' },
-	{ href: '/contato', label: 'Contato' }
+	{ href: '/', label: t.nav.home },
+	{ href: '/projetos', label: t.nav.projects },
+	{ href: '/sobre', label: t.nav.about },
+	{ href: '/contato', label: t.nav.contact }
 ];
 
 const isActive = (href: string) => {
@@ -57,14 +60,16 @@ const switchAccessibleName = `${switchLink.label}, ${switchLink.name}`;
 			type="button"
 			role="switch"
 			aria-checked="true"
-			aria-label="Tema escuro"
-			title="Alternar tema claro/escuro"></button>
+			aria-label={t.theme.label}
+			title={t.theme.title}></button>
 
 		<button
 			class="nav-burger"
 			id="nav-burger"
 			type="button"
-			aria-label="Abrir menu"
+			aria-label={t.menu.open}
+			data-label-open={t.menu.open}
+			data-label-close={t.menu.close}
 			aria-expanded="false"
 			aria-controls="nav-list"
 		>
@@ -76,7 +81,7 @@ const switchAccessibleName = `${switchLink.label}, ${switchLink.name}`;
 			</svg>
 		</button>
 
-		<nav aria-label="Principal" class="nav">
+		<nav aria-label={t.nav.label} class="nav">
 			<ul class="nav-list" id="nav-list">
 				{
 					links.map((link) => (

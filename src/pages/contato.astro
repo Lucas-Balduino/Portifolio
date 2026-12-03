@@ -1,15 +1,19 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ContactCta from '../components/ContactCta.astro';
-import { META } from '../site-config';
+import { metaFor } from '../site-config';
+import { toLocale } from '../lib/i18n';
+
+const meta = metaFor(Astro.currentLocale);
+const text = {
+	pt: 'Procuro estágio em UX/UI e front-end e estou aberto a projetos freelance. Escreva sobre uma vaga, um projeto ou algum dos cases.',
+	en: "I'm looking for an internship in UX/UI and front-end, and I'm open to freelance projects. Write to me about a job opening, a project or one of the case studies."
+}[toLocale(Astro.currentLocale)];
 ---
 
 <!-- E2 — sem formulário: email com copiar, LinkedIn e GitHub, como no fim da home. -->
-<Layout title={META.contact.title} description={META.contact.description}>
+<Layout title={meta.contact.title} description={meta.contact.description}>
 	<div class="contact-page">
-		<ContactCta
-			page
-			text="Procuro estágio em UX/UI e front-end e estou aberto a projetos freelance. Escreva sobre uma vaga, um projeto ou algum dos cases."
-		/>
+		<ContactCta page text={text} />
 	</div>
 </Layout>

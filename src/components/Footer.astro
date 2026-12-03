@@ -1,10 +1,16 @@
+---
+import { useUi } from '../i18n/ui';
+
+const t = useUi(Astro.currentLocale);
+---
+
 <footer class="site-footer">
 	<div class="container footer-inner">
 		<div class="footer-left">
 			<p class="brand-small">lucas<span class="brand-dot">.</span></p>
 		</div>
 		<div class="footer-right">
-			<nav aria-label="Redes sociais" class="socials">
+			<nav aria-label={t.footer.social} class="socials">
 				<a href="mailto:lucasgbalduino@gmail.com" class="social">Email</a>
 				<a href="https://github.com/Lucas-Balduino" target="_blank" rel="noopener noreferrer" class="social">GitHub</a>
 				<a href="https://www.linkedin.com/in/lucas-balduino-661073327" target="_blank" rel="noopener noreferrer" class="social">LinkedIn</a>

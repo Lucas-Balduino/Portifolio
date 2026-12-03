@@ -1,6 +1,7 @@
 ---
 import TechList from './TechList.astro';
 import { localePath } from '../lib/i18n';
+import { useUi } from '../i18n/ui';
 import type { HoverScreen } from '../lib/projects';
 import { splitTechnologies } from '../lib/technologies';
 import { BLANK_IMAGE, containedImage, responsiveImage } from '../lib/images';
@@ -36,6 +37,7 @@ const {
 	screen,
 	color
 } = Astro.props;
+const t = useUi(Astro.currentLocale);
 
 // Só 2–3 ferramentas; as competências ficam no case.
 const tools = splitTechnologies(technologies)
@@ -95,11 +97,11 @@ const screenImage = screen
 		}
 	</div>
 	<div class="project-row-text">
-		{meta && <p class="project-row-meta">{meta}</p>}
-		<h3 class="project-row-title">{title}</h3>
-		<p class="project-row-desc">{description}</p>
+		{meta && <p class="project-row-meta" lang={t.contentLang}>{meta}</p>}
+		<h3 class="project-row-title" lang={t.contentLang}>{title}</h3>
+		<p class="project-row-desc" lang={t.contentLang}>{description}</p>
 		{tools.length > 0 && <TechList technologies={tools} variant="tools" />}
-		<span class="project-row-cta" aria-hidden="true">Ver case →</span>
+		<span class="project-row-cta" aria-hidden="true">{t.card.cta}</span>
 	</div>
 </a>
 

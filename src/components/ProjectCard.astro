@@ -1,6 +1,7 @@
 ---
 import TechList from './TechList.astro';
 import { localePath } from '../lib/i18n';
+import { useUi } from '../i18n/ui';
 import type { HoverScreen } from '../lib/projects';
 import { BLANK_IMAGE, containedImage, responsiveImage } from '../lib/images';
 
@@ -34,6 +35,7 @@ const {
 	screen,
 	color
 } = Astro.props;
+const t = useUi(Astro.currentLocale);
 const description = outcome && outcome.trim() && outcome.trim() !== 'pendente' ? outcome : shortDesc;
 
 // Card de /projetos: 2 por linha (~540px), 1 por linha no celular.
@@ -90,15 +92,15 @@ const screenImage = screen
 		}
 	</div>
 	<div class="project-card-body">
-		{meta && <p class="project-card-meta">{meta}</p>}
-		<h3 class="project-card-title">{title}</h3>
-		<p class="project-card-desc">{description}</p>
+		{meta && <p class="project-card-meta" lang={t.contentLang}>{meta}</p>}
+		<h3 class="project-card-title" lang={t.contentLang}>{title}</h3>
+		<p class="project-card-desc" lang={t.contentLang}>{description}</p>
 		{
 			technologies.length > 0 && (
 				<TechList technologies={technologies} variant="card" limit={featured ? 4 : 3} />
 			)
 		}
-		<span class="project-card-cta" aria-hidden="true">Ver case →</span>
+		<span class="project-card-cta" aria-hidden="true">{t.card.cta}</span>
 	</div>
 </a>
 

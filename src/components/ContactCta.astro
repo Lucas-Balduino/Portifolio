@@ -5,19 +5,21 @@
  * botão que leva à própria página.
  */
 import { localePath } from '../lib/i18n';
+import { useUi } from '../i18n/ui';
 
 interface Props {
 	text?: string;
 	page?: boolean;
 }
 
-const { text = 'Sobre uma vaga, um projeto ou algum dos cases acima.', page = false } = Astro.props;
+const t = useUi(Astro.currentLocale);
+const { text = t.contact.text, page = false } = Astro.props;
 const email = 'lucasgbalduino@gmail.com';
 const Heading = page ? 'h1' : 'h2';
 ---
 
 <section class:list={['contact-cta', { 'contact-cta--page': page }]}>
-	<Heading>{page ? 'Contato' : 'Vamos conversar?'}</Heading>
+	<Heading>{page ? t.contact.pageHeading : t.contact.heading}</Heading>
 	<p class="contact-cta-text">{text}</p>
 	<div class="contact-cta-row">
 		<p class="contact-email">
@@ -26,8 +28,12 @@ const Heading = page ? 'h1' : 'h2';
 				type="button"
 				class="contact-copy"
 				data-copy={email}
-				data-tip="Copiar"
-				aria-label="Copiar email"
+				data-tip={t.contact.copy}
+				aria-label={t.contact.copyLabel}
+				data-tip-copy={t.contact.copy}
+				data-tip-copied={t.contact.copied}
+				data-label-copy={t.contact.copyLabel}
+				data-label-copied={t.contact.copiedLabel}
 			>
 				<svg
 					class="icon-copy"
@@ -54,7 +60,7 @@ const Heading = page ? 'h1' : 'h2';
 			</button>
 		</p>
 		<div class="contact-cta-actions">
-			{!page && <a class="btn-project" href={localePath(Astro.currentLocale, '/contato')}>Entrar em contato</a>}
+			{!page && <a class="btn-project" href={localePath(Astro.currentLocale, '/contato')}>{t.contact.cta}</a>}
 			<a
 				class="btn ghost"
 				href="https://www.linkedin.com/in/lucas-balduino-661073327"
@@ -93,13 +99,13 @@ const Heading = page ? 'h1' : 'h2';
 					area.remove();
 					if (!ok) return;
 				}
-				button.dataset.tip = 'Copiado';
-				button.setAttribute('aria-label', 'Email copiado');
+				button.dataset.tip = button.dataset.tipCopied;
+				button.setAttribute('aria-label', button.dataset.labelCopied ?? '');
 				button.toggleAttribute('data-copied', true);
 				window.clearTimeout(timer);
 				timer = window.setTimeout(() => {
-					button.dataset.tip = 'Copiar';
-					button.setAttribute('aria-label', 'Copiar email');
+					button.dataset.tip = button.dataset.tipCopy;
+					button.setAttribute('aria-label', button.dataset.labelCopy ?? '');
 					button.toggleAttribute('data-copied', false);
 				}, 2000);
 			});

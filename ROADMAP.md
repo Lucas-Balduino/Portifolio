@@ -81,7 +81,7 @@ Se a tarefa tiver **PARAR — decisão do autor** e **Decisão registrada:** `(p
 - [x] Tarefa 3.3 — Aplicar identidade nas páginas
 - [ ] Fase 4 — i18n PT + EN
 - [x] Tarefa 4.1 — Rotas `/` e `/en/` com seletor
-- [ ] Tarefa 4.2 — Traduzir chrome (nav, hero, sobre, contato)
+- [x] Tarefa 4.2 — Traduzir chrome (nav, hero, sobre, contato)
 - [ ] Tarefa 4.3 — Fallback PT quando o case não tiver EN
 
 ### Decisões do autor
@@ -653,7 +653,7 @@ Não reexecutar. Detalhe antigo não vira tarefa SDD.
 
 **Commit sugerido:** `feat(4.1): adiciona rotas pt en e seletor de idioma`
 
-### Tarefa 4.2 — Traduzir chrome (nav, hero, sobre, contato)
+### Tarefa 4.2 — Traduzir chrome (nav, hero, sobre, contato) [x]
 
 - **Tipo:** agente
 - **Bloqueada por:** 4.1

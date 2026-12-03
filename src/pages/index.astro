@@ -3,50 +3,84 @@ import Layout from '../layouts/Layout.astro';
 import ProjectRow from '../components/ProjectRow.astro';
 import ContactCta from '../components/ContactCta.astro';
 import fotoMinha from '../../img/FotoMinha.jpg?url';
-import { META } from '../site-config';
-import { localePath } from '../lib/i18n';
+import { metaFor } from '../site-config';
+import { localePath, toLocale } from '../lib/i18n';
+import { useUi } from '../i18n/ui';
 import { getSortedProjects, projectMeta, hoverScreen } from '../lib/projects';
 import { projectColorStyle } from '../lib/project-colors';
 
 const projects = await getSortedProjects();
 const isFilled = (value?: string) => Boolean(value && value.trim() && value.trim() !== 'pendente');
+
+// 4.2 — o PT é a fonte; o EN traduz o mesmo texto, sem acrescentar nada.
+const copy = {
+	pt: {
+		title: 'Olá, eu sou Lucas',
+		role: 'Designer UX/UI e desenvolvedor front-end em formação',
+		lead: 'Designer e desenvolvedor em formação (Design na UnB, Ciência da Computação no UniCEUB). Levo a interface do Figma até o app funcionando.',
+		viewProjects: 'Ver projetos',
+		downloadCv: 'Baixar currículo',
+		photoAlt: 'Foto do Lucas Balduino',
+		strip: 'Resumo',
+		nowLabel: 'Agora',
+		now: 'Bolsista no projeto de extensão Gêmeos Digitais · CAL/UnB',
+		educationLabel: 'Formação',
+		education: 'Design · UnB (previsão 2028) · Ciência da Computação · UniCEUB (previsão 2027)',
+		projects: 'Projetos',
+		viewAll: 'Ver lista →'
+	},
+	en: {
+		title: "Hi, I'm Lucas",
+		role: 'UX/UI designer and front-end developer in training',
+		lead: 'Designer and developer in training (Design at UnB, Computer Science at UniCEUB). I take the interface from Figma to a working app.',
+		viewProjects: 'View projects',
+		downloadCv: 'Download CV',
+		photoAlt: 'Photo of Lucas Balduino',
+		strip: 'Summary',
+		nowLabel: 'Now',
+		now: 'Scholarship holder in the Digital Twins extension project · CAL/UnB',
+		educationLabel: 'Education',
+		education: 'Design · UnB (expected 2028) · Computer Science · UniCEUB (expected 2027)',
+		projects: 'Projects',
+		viewAll: 'View all →'
+	}
+}[toLocale(Astro.currentLocale)];
+const meta = metaFor(Astro.currentLocale);
+const t = useUi(Astro.currentLocale);
 ---
 
-<Layout title={META.home.title} description={META.home.description}>
+<Layout title={meta.home.title} description={meta.home.description}>
 	<section class="home-hero">
 		<div class="home-hero-text">
-			<h1 class="hero-title">Olá, eu sou Lucas</h1>
-			<p class="home-role">Designer UX/UI e desenvolvedor front-end em formação</p>
-			<p class="home-lead">
-				Designer e desenvolvedor em formação (Design na UnB, Ciência da Computação no UniCEUB). Levo
-				a interface do Figma até o app funcionando.
-			</p>
+			<h1 class="hero-title">{copy.title}</h1>
+			<p class="home-role">{copy.role}</p>
+			<p class="home-lead">{copy.lead}</p>
 			<div class="home-cta home-cta--hero">
-				<a class="btn-project" href="#projetos">Ver projetos</a>
-				<a class="btn ghost" href="/Resume/CurriculoPT.pdf" download>Baixar currículo</a>
+				<a class="btn-project" href="#projetos">{copy.viewProjects}</a>
+				<a class="btn ghost" href={t.cv.pdf} download>{copy.downloadCv}</a>
 			</div>
 		</div>
 		<figure class="home-photo">
-			<img src={fotoMinha} alt="Foto do Lucas Balduino" width="320" height="320" />
+			<img src={fotoMinha} alt={copy.photoAlt} width="320" height="320" />
 		</figure>
 	</section>
 
 	<!-- C2 — resumo em uma faixa; as ferramentas ficam nos cases e no currículo. -->
-	<dl class="home-strip" aria-label="Resumo">
+	<dl class="home-strip" aria-label={copy.strip}>
 		<div>
-			<dt>Agora</dt>
-			<dd>Bolsista no projeto de extensão Gêmeos Digitais · CAL/UnB</dd>
+			<dt>{copy.nowLabel}</dt>
+			<dd>{copy.now}</dd>
 		</div>
 		<div>
-			<dt>Formação</dt>
-			<dd>Design · UnB (previsão 2028) · Ciência da Computação · UniCEUB (previsão 2027)</dd>
+			<dt>{copy.educationLabel}</dt>
+			<dd>{copy.education}</dd>
 		</div>
 	</dl>
 
 	<section class="home-projects" id="projetos">
 		<div class="section-head">
-			<h2>Projetos</h2>
-			<a class="link-muted" href={localePath(Astro.currentLocale, '/projetos')}>Ver lista →</a>
+			<h2>{copy.projects}</h2>
+			<a class="link-muted" href={localePath(Astro.currentLocale, '/projetos')}>{copy.viewAll}</a>
 		</div>
 		<div class="home-projects-list">
 			{
