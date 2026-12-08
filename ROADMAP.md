@@ -84,7 +84,7 @@ Se a tarefa tiver **PARAR — decisão do autor** e **Decisão registrada:** `(p
 - [x] Tarefa 4.2 — Traduzir chrome (nav, hero, sobre, contato)
 - [x] Tarefa 4.3 — Fallback PT quando o case não tiver EN
 - [ ] Fase 5 — Cases novos
-- [ ] Tarefa 5.1 — Case Gêmeos Digitais CAL (Acervo-CAL)
+- [x] Tarefa 5.1 — Case Gêmeos Digitais CAL (Acervo-CAL)
 - [ ] Tarefa 5.2 — Case Contraverso (bloqueada: decisões do autor)
 - [ ] Tarefa 5.3 — Case EcoTrack Wert (bloqueada: decisões do autor)
 - [ ] Tarefa 5.4 — Case Livro Adriana Varejão (bloqueada: livro impresso e memorial)
@@ -732,7 +732,7 @@ Regras para todos os cases desta fase:
 - Ferramenta nova com logo no Simple Icons: mapear em `src/lib/technologies.ts`; sem logo, fica como competência (texto).
 - O case não é marcado como revisado nem “pronto”: o autor revisa o texto depois do commit.
 
-### Tarefa 5.1 — Case Gêmeos Digitais CAL (Acervo-CAL) [ ]
+### Tarefa 5.1 — Case Gêmeos Digitais CAL (Acervo-CAL) [x]
 
 - **Tipo:** agente (fatos do autor já registrados abaixo)
 - **Bloqueada por:** nada

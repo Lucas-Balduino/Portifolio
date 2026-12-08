@@ -41,7 +41,9 @@ const copy = {
 			}
 		],
 		nowTitle: 'Agora',
-		now: 'Sou bolsista de extensão no projeto Gêmeos Digitais da CAL/UnB, que gera modelos 3D de obras para o acervo online da Casa de Cultura da América Latina. Ajudo no escaneamento das obras e na preparação do site do acervo. Em 2024.2, fui monitor de HTML e CSS no UniCEUB.',
+		now: 'Sou bolsista de extensão no projeto ',
+		nowLink: 'Gêmeos Digitais CAL',
+		nowAfter: ', da UnB com a Casa da Cultura da América Latina, que digitaliza obras do acervo em 3D. Desenvolvo o site e participo do escaneamento e do pós-processamento das peças. Em 2024.2, fui monitor de HTML e CSS no UniCEUB.',
 		lookingTitle: 'O que procuro',
 		looking: 'Estágio em UX/UI ou front-end, num time onde eu possa desenhar e construir. Também estou aberto a projetos freelance.',
 		more: 'Formação, ferramentas e idiomas estão no currículo.',
@@ -77,7 +79,9 @@ const copy = {
 			}
 		],
 		nowTitle: 'Now',
-		now: "I'm an extension scholarship holder in the Digital Twins project at CAL/UnB, which creates 3D models of artworks for the online collection of the Casa de Cultura da América Latina. I help scan the works and prepare the collection's website. In 2024.2, I was an HTML and CSS teaching assistant at UniCEUB.",
+		now: "I'm an extension scholarship holder in the ",
+		nowLink: 'Gêmeos Digitais CAL',
+		nowAfter: " project, by UnB with the Casa da Cultura da América Latina, which digitizes artworks from its collection in 3D. I build the website and take part in scanning and post-processing the pieces. In 2024.2, I was an HTML and CSS teaching assistant at UniCEUB.",
 		lookingTitle: "What I'm looking for",
 		looking: "An internship in UX/UI or front-end, on a team where I can design and build. I'm also open to freelance projects.",
 		more: 'Education, tools and languages are in my CV.',
@@ -134,7 +138,9 @@ const t = useUi(Astro.currentLocale);
 
 		<section class="about-block">
 			<h2>{copy.nowTitle}</h2>
-			<p>{copy.now}</p>
+			<p>
+				{copy.now}<a href={localePath(Astro.currentLocale, '/projetos/gemeosDigitaisCAL')}>{copy.nowLink}</a>{copy.nowAfter}
+			</p>
 		</section>
 
 		<section class="about-block">
