@@ -97,7 +97,7 @@ Se a tarefa tiver **PARAR — decisão do autor** e **Decisão registrada:** `(p
 | 2.12 | Projeto Vercel e URL de produção | **https://lucasbalduino.vercel.app** |
 | 3.1 | Hex de acento + família display | **`#F5F5F6` + Inter** (Syne descartada; no B7 o autor decidiu manter a Inter também nos títulos — detalhes em `docs/context/04-design-system.md`) |
 | 4.3 | Quais cases ganham EN depois do fallback | `(pendente)` — não bloqueia 4.3 |
-| 5.1 | Acervo-CAL entra como case; papel; como citar o aprendizado; fotos com a equipe | **Entra agora, em andamento.** Papel: site + escaneamento + pós-processamento. Aprendizado de escaneamento = prática no projeto (não curso). Luara e Vinicius concordam com as fotos. `outcome` `(pendente)` — não bloqueia |
+| 5.1 | Acervo-CAL entra como case; papel; como citar o aprendizado; fotos com a equipe | **Entra agora, em andamento.** Papel: site + escaneamento + pós-processamento. Aprendizado de escaneamento = prática no projeto (não curso). Luara e Vinicius concordam com as fotos. `outcome` `(pendente)` — não bloqueia. Depois do primeiro commit: cor `main` = terracota do museu `#a9452c` (capas em terracota) e o case em 1º na lista (`order: 1`; os outros descem um) |
 | 5.2 | Contraverso: papel no grupo; cor principal (`#662483` provável, não confirmada); nomes da equipe e período como devem aparecer; `outcome` | `(pendente)` |
 | 5.3 | EcoTrack: pode citar a Wert e o Banco do Brasil em público?; papel; quais telas e se o link do sistema (com login) aparece; `outcome` | `(pendente)` |
 | 5.4 | Livro Adriana Varejão: livro impresso e fotografado; memorial; papel no grupo; como creditar as obras da artista; `outcome` | `(pendente)` |
@@ -752,7 +752,7 @@ Regras para todos os cases desta fase:
 
 - Site no ar: `https://lucas-balduino.github.io/Acervo-CAL/` (`live_url`); repo público `https://github.com/Lucas-Balduino/Acervo-CAL` (`repo_url`). Nome no site: “Gêmeos Digitais CAL”.
 - HTML, CSS e JS sem framework, three.js e model-viewer. Páginas: início, obras (busca e filtros), obra (visualizador 3D, cubo de vistas, download do modelo), museu virtual 3D, sobre (processo do escaneamento ao site), 404. 10 de 20 obras no ar (conferir no site ao executar; usar o número que estiver lá).
-- Cor da CAL `#1d5c86` (`css/tokens.css`) = cor `main`. Outras cores e a fonte: só as de `css/tokens.css`.
+- Cor da CAL `#1d5c86` (`css/tokens.css`) = cor `main`. Trocada pelo autor depois do primeiro commit: `main` = terracota do museu `#a9452c`, e as capas usam esse fundo. Outras cores e a fonte: só as de `css/tokens.css`.
 - Créditos (`sobre.html`): projeto de extensão PJ772-2026 “Expansão do Acervo da CAL e Consolidação de Gêmeos Digitais”; Laboratório Protip, IdA/UnB, com a Casa da Cultura da América Latina; orientação Prof. Miguel Eduardo Gutierrez Paredes; bolsistas Lucas Balduino e Luara Piccinin; voluntário Vinicius Deleon; maio a dezembro de 2026.
 - Ferramentas: Creality CR-Scan Raptor + Creality Scan, EinScan H (Shining 3D, usado nos testes), KIRI Engine (fotogrametria), Blender.
 
