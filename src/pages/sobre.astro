@@ -138,7 +138,7 @@ const t = useUi(Astro.currentLocale);
 
 		<section class="about-block">
 			<h2>{copy.nowTitle}</h2>
-			<p>
+			<p class="about-now">
 				{copy.now}<a href={localePath(Astro.currentLocale, '/projetos/gemeosDigitaisCAL')}>{copy.nowLink}</a>{copy.nowAfter}
 			</p>
 		</section>
@@ -237,7 +237,8 @@ const t = useUi(Astro.currentLocale);
 		color: var(--muted);
 	}
 
-	.about-principles a {
+	.about-principles a,
+	.about-now a {
 		font-weight: 600;
 		color: var(--text);
 		text-decoration: underline;
@@ -245,7 +246,8 @@ const t = useUi(Astro.currentLocale);
 		text-underline-offset: 4px;
 	}
 
-	.about-principles a:hover {
+	.about-principles a:hover,
+	.about-now a:hover {
 		text-decoration-color: var(--text);
 	}
 
