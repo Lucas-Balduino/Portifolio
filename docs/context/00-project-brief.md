@@ -2,7 +2,7 @@
 
 ## O que é
 
-Portfólio pessoal **já publicado** de Lucas Balduino: site estático (HTML/CSS/JS na raiz) com cinco projetos em `data/projects.json`, páginas Início / Projetos / Detalhe / Sobre / Contato, e painel `admin/` que exporta JSON. O visitante vê um designer e desenvolvedor UX/UI em formação (Design UnB + Ciência da Computação UniCEUB). Não é um caderno de notas nem um CMS; é um site de candidatura que o autor mantém sozinho.
+Portfólio pessoal **já publicado** de Lucas Balduino: hoje em Astro na Vercel, em PT e EN, com os cases em MDX (Kinetic, IdA, Cerrado, JetPack Guy) e páginas Início / Projetos / Case / Sobre / Contato. Começou como site estático com cinco projetos em `data/projects.json` e painel `admin/`, aposentados na migração (Fase 2). O visitante vê um designer e desenvolvedor UX/UI em formação (Design UnB + Ciência da Computação UniCEUB). Não é um caderno de notas nem um CMS; é um site de candidatura que o autor mantém sozinho.
 
 ## Por que existe
 
@@ -17,11 +17,13 @@ Recrutadores e o próprio autor precisam de um lugar único onde case studies (F
 
 O artefato útil **já existe** (site no ar, inscrição CEIA enviada, Fase E do ROADMAP antigo fechada). O próximo passo não é “começar um site”: é **migrar o mesmo conteúdo** para a stack decidida no Checkpoint A (Astro + MDX + Vercel), depois identidade dark-first e i18n PT+EN. Loop: uma tarefa SDD → aceite testável → um commit. Conteúdo novo só quando o autor tiver case real; não preencher vitrine por quota.
 
+Migração, identidade e i18n (Fases 2–4) estão cumpridas. Agora (Fase 5, decisão do autor em 03/12/2026) entram **cases novos**, um por tarefa, começando pelo Acervo-CAL — prova do vínculo com a extensão da UnB e resultado público.
+
 ## Escopo — dentro (agora)
 
-1. Manter o site estático **estável** até a migração ter paridade (mesmas páginas, mesmos cinco projetos, CV baixável).
-2. Documentar spec (`docs/context/`) e lista executável (`ROADMAP.md`) para a Fase 2.
-3. Preparar a migração: Content Collections MDX no lugar de `projects.json`; aposentar `admin/` **depois** da paridade.
+1. Adicionar cases novos à collection `projects`, um por tarefa, só com fatos confirmados pelo autor: Acervo-CAL primeiro; Contraverso, EcoTrack e o livro da Adriana Varejão quando as decisões deles estiverem registradas no ROADMAP.
+2. Cases de design gráfico e editorial entram como cases normais, sem agrupamento nem collection própria.
+3. Manter spec (`docs/context/`) e lista executável (`ROADMAP.md`) em dia com cada case.
 
 ## Escopo — fora (agora)
 

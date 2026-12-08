@@ -83,6 +83,11 @@ Se a tarefa tiver **PARAR — decisão do autor** e **Decisão registrada:** `(p
 - [x] Tarefa 4.1 — Rotas `/` e `/en/` com seletor
 - [x] Tarefa 4.2 — Traduzir chrome (nav, hero, sobre, contato)
 - [x] Tarefa 4.3 — Fallback PT quando o case não tiver EN
+- [ ] Fase 5 — Cases novos
+- [ ] Tarefa 5.1 — Case Gêmeos Digitais CAL (Acervo-CAL)
+- [ ] Tarefa 5.2 — Case Contraverso (bloqueada: decisões do autor)
+- [ ] Tarefa 5.3 — Case EcoTrack Wert (bloqueada: decisões do autor)
+- [ ] Tarefa 5.4 — Case Livro Adriana Varejão (bloqueada: livro impresso e memorial)
 
 ### Decisões do autor
 
@@ -92,6 +97,10 @@ Se a tarefa tiver **PARAR — decisão do autor** e **Decisão registrada:** `(p
 | 2.12 | Projeto Vercel e URL de produção | **https://lucasbalduino.vercel.app** |
 | 3.1 | Hex de acento + família display | **`#F5F5F6` + Inter** (Syne descartada; no B7 o autor decidiu manter a Inter também nos títulos — detalhes em `docs/context/04-design-system.md`) |
 | 4.3 | Quais cases ganham EN depois do fallback | `(pendente)` — não bloqueia 4.3 |
+| 5.1 | Acervo-CAL entra como case; papel; como citar o aprendizado; fotos com a equipe | **Entra agora, em andamento.** Papel: site + escaneamento + pós-processamento. Aprendizado de escaneamento = prática no projeto (não curso). Luara e Vinicius concordam com as fotos. `outcome` `(pendente)` — não bloqueia |
+| 5.2 | Contraverso: papel no grupo; cor principal (`#662483` provável, não confirmada); nomes da equipe e período como devem aparecer; `outcome` | `(pendente)` |
+| 5.3 | EcoTrack: pode citar a Wert e o Banco do Brasil em público?; papel; quais telas e se o link do sistema (com login) aparece; `outcome` | `(pendente)` |
+| 5.4 | Livro Adriana Varejão: livro impresso e fotografado; memorial; papel no grupo; como creditar as obras da artista; `outcome` | `(pendente)` |
 
 ---
 
@@ -706,6 +715,205 @@ Não reexecutar. Detalhe antigo não vira tarefa SDD.
 
 ---
 
+## Fase 5 — Cases novos
+
+**Objetivo:** adicionar projetos novos à collection `projects`, um case por tarefa, só com fatos confirmados pelo autor. Começa pelo Acervo-CAL (vínculo com a extensão da UnB e resultado público). Cases de design gráfico e editorial entram como cases normais: sem agrupamento, filtro, página ou collection nova (`06`).
+**Pronto quando:** 5.1–5.4 aceitas. A fase pode ficar aberta enquanto 5.2–5.4 esperam o autor.
+**Depende de:** Fase 4 (4.3)
+
+Regras para todos os cases desta fase:
+
+- Campos e moldes do `02` (ficha `summary`, `design_system` com uma cor `main`, D10). Sem campo novo na collection.
+- Case só em PT; `/en/projetos/<slug>` usa o fallback da 4.3 sem mudança. Sem MDX em EN.
+- `outcome`, `role`, `team` e `period` só com o que o autor confirmou; o resto fica `pendente` (não aparece). Sem métrica inventada.
+- Capa de marca (`image`, 1600×1000) e capa com as telas (`hover_image`) no molde das existentes (`src/assets/img/Kinetic/KineticMarca.png` e `KineticTelas.jpg`; `04`, linha Motion). Se o agente não conseguir reproduzir o molde, **PARAR** e pedir as duas imagens ao autor.
+- Decisões visuais que não mudam: acento branco monocromático, sem blockquote (`>`), raios 8/6px, fundo liso, 2 cards por linha em `/projetos`. A cor do projeto só entra pelo `main` (G1).
+- `order`: próximo número livre (depois do último case). Reordenar a lista é decisão do autor, fora destas tarefas.
+- Ferramenta nova com logo no Simple Icons: mapear em `src/lib/technologies.ts`; sem logo, fica como competência (texto).
+- O case não é marcado como revisado nem “pronto”: o autor revisa o texto depois do commit.
+
+### Tarefa 5.1 — Case Gêmeos Digitais CAL (Acervo-CAL) [ ]
+
+- **Tipo:** agente (fatos do autor já registrados abaixo)
+- **Bloqueada por:** nada
+- **Docs obrigatórios:** `AGENTS.md`, `docs/context/02-content-model.md`, `docs/context/04-design-system.md`, `src/content/projects/kineticFitnessApp.mdx` (molde Design + bloco técnico), `src/content/projects/descubraCerrado.mdx` (ficha com orientador e equipe); no projeto do acervo (`C:\Users\Lucas\Programas\Acervo-CAL`, só leitura): `sobre.html`, `css/tokens.css`, `img/processo/`
+- **Arquivos permitidos (novos):** `src/content/projects/gemeosDigitaisCAL.mdx`; imagens em `src/assets/img/CAL/` (capa de marca, capa com as telas, fotos do processo, telas do site)
+- **Arquivos permitidos (editar):** `src/pages/sobre.astro` (frase sobre o CAL, PT e EN), `src/lib/technologies.ts` (só para mapear ferramentas novas), `ROADMAP.md`
+
+**Decisão registrada (autor):**
+
+1. O case entra agora, como **projeto em andamento**.
+2. Papel: além do site, o autor participou ativamente do **escaneamento e do pós-processamento** das peças.
+3. O escaneamento 3D com os dois scanners foi aprendido **na prática, dentro do projeto** — não é curso nem “capacitação” com certificado. Nada de “capacitação”, “curso” ou “certificado” no case nem no Sobre.
+4. Luara Piccinin e Vinicius Deleon concordam em aparecer nas fotos.
+5. `outcome`: o autor escreve. Até lá, `pendente`.
+
+**Fatos do projeto (confirmados ou lidos no acervo):**
+
+- Site no ar: `https://lucas-balduino.github.io/Acervo-CAL/` (`live_url`); repo público `https://github.com/Lucas-Balduino/Acervo-CAL` (`repo_url`). Nome no site: “Gêmeos Digitais CAL”.
+- HTML, CSS e JS sem framework, three.js e model-viewer. Páginas: início, obras (busca e filtros), obra (visualizador 3D, cubo de vistas, download do modelo), museu virtual 3D, sobre (processo do escaneamento ao site), 404. 10 de 20 obras no ar (conferir no site ao executar; usar o número que estiver lá).
+- Cor da CAL `#1d5c86` (`css/tokens.css`) = cor `main`. Outras cores e a fonte: só as de `css/tokens.css`.
+- Créditos (`sobre.html`): projeto de extensão PJ772-2026 “Expansão do Acervo da CAL e Consolidação de Gêmeos Digitais”; Laboratório Protip, IdA/UnB, com a Casa da Cultura da América Latina; orientação Prof. Miguel Eduardo Gutierrez Paredes; bolsistas Lucas Balduino e Luara Piccinin; voluntário Vinicius Deleon; maio a dezembro de 2026.
+- Ferramentas: Creality CR-Scan Raptor + Creality Scan, EinScan H (Shining 3D, usado nos testes), KIRI Engine (fotogrametria), Blender.
+
+**Fazer:**
+
+1. Criar `gemeosDigitaisCAL.mdx` (título “Gêmeos Digitais CAL”), `order` no próximo número livre, molde **Design + bloco técnico** (D10): Contexto e Problema → Decisões de Design → Identidade e Telas (painel + galeria) → Como Funciona (three.js, model-viewer, modelos e download) → Processo (escaneamento → pós-processamento → site) → Resultado e Aprendizados. Sem Protótipo Interativo nem Como Executar: o site está no ar.
+2. Ficha `summary` só com os fatos acima: tipo (extensão, em andamento), contexto (Protip, IdA/UnB, com a CAL), período, orientador, papel (decisão 2), equipe (Luara e Vinicius com o vínculo de cada um), entregável (site público, N de 20 obras no ar).
+3. `design_system` com `#1d5c86` como `main`, as demais cores e a fonte de `css/tokens.css` (`webfont: true` só se a família existir no Google Fonts), link para o site.
+4. Galeria: fotos de `img/processo/` (escaneamento, pós-processamento, equipe) e telas do site capturadas da versão no ar (início, obras, obra com o 3D, museu virtual, sobre). Uma legenda curta por imagem, dizendo o que mostra.
+5. Capa de marca (fundo `#1d5c86`, nome na identidade do site do acervo) e capa com as telas, no molde das existentes. Não redesenhar a marca UnB | CAL.
+6. Texto do case: resumir o que está no `sobre.html` do acervo e nos fatos acima, sem copiar blocos inteiros e sem inventar número ou reflexão. Aprendizado do escaneamento como prática no projeto (decisão 3). A pergunta que guiou o projeto, se houver, em itálico no texto.
+7. `technologies`: mapear three.js e Blender em `src/lib/technologies.ts` (existem no Simple Icons); scanners, KIRI Engine, model-viewer, escaneamento 3D e fotogrametria ficam como competências.
+8. `src/pages/sobre.astro`, PT e EN: a frase do CAL passa a apontar para o case (`/projetos/gemeosDigitaisCAL` e `/en/projetos/gemeosDigitaisCAL`), com o papel da decisão 2 e o nome “Casa da Cultura da América Latina” (como no site do acervo; hoje está “Casa de Cultura”). O resto da seção não muda.
+
+**Fora de escopo:** `outcome`; versão EN do case; `src/pages/curriculo.astro` e o PDF do CV; a linha “Agora” da home; reordenar os outros cases; mexer no repo Acervo-CAL; cases 5.2–5.4.
+
+**Critérios de aceite:**
+
+- `npm run build` passa; a collection valida o MDX novo; nenhum path com `\`.
+- `/projetos/gemeosDigitaisCAL` abre com capa, ficha, painel de design system, telas e as seções na ordem do item 1; `/en/projetos/gemeosDigitaisCAL` mostra o aviso da 4.3 e o texto em PT.
+- O card aparece na home e em `/projetos`; no hover a capa de marca dá lugar à capa com as telas; com o projeto em foco, a cor é `#1d5c86`.
+- Botões levam ao site no ar e ao repo.
+- Ficha sem dado fora da lista de fatos; `outcome` pendente não aparece.
+- Galeria com legenda em todas as imagens; fotos de pessoas só da equipe (decisão 4).
+- Nenhuma ocorrência de “capacitação”, “curso” ou “certificado” no case e na frase do Sobre.
+- Sobre PT e EN apontam para o case e dizem “Casa da Cultura”.
+
+**Como testar:**
+
+- `npm run build`, depois `npm run dev`: abrir home, `/projetos`, o case em PT e em EN, `/sobre` e `/en/sobre`.
+- Passar o mouse no card; navegar até o case por teclado.
+- `grep -i -E "capacita|curso|certificado"` no MDX novo e em `src/pages/sobre.astro`.
+
+**Commit sugerido:** `feat(5.1): adiciona case gemeos digitais cal`
+
+### Tarefa 5.2 — Case Contraverso [ ]
+
+- **Tipo:** autor+agente
+- **Bloqueada por:** decisões do autor abaixo; 5.1
+- **Docs obrigatórios:** `docs/context/02-content-model.md`, `docs/context/04-design-system.md`, `src/content/projects/descubraCerrado.mdx` (molde Design com peças); pasta do projeto (`C:\Users\Lucas\Unb - Design\Quinto Semestre\Programacao Visual`, só leitura)
+- **Arquivos permitidos (novos):** `src/content/projects/contraverso.mdx`; imagens em `src/assets/img/Contraverso/`
+- **Arquivos permitidos (editar):** `src/lib/technologies.ts` (só ferramentas novas), `ROADMAP.md`
+
+> **PARAR — decisão do autor.** Não escrever o case enquanto **Decisão registrada** for `(pendente)`.
+
+**O que se sabe:** sistema de identidade visual (SIV) da disciplina Programação Visual 2, UnB; grupo de Lucas, Malu, Maria Clara e Vinicius.
+
+**Pergunta:**
+
+1. Qual foi o seu papel no grupo?
+2. A cor principal do projeto é `#662483`?
+3. Como os nomes da equipe e o período devem aparecer na ficha?
+4. `outcome` (opcional: sem ele, fica `pendente` e não aparece).
+
+**Decisão registrada:** `(pendente)`
+
+**Fazer:**
+
+1. Com as respostas gravadas, criar o MDX no molde **Design** (D10), sem Protótipo Interativo; as telas viram peças (`section_titles.images`, como “Telas e Peças” no Cerrado).
+2. Ficha, `design_system` (cor `main` da resposta 2), galeria das peças com legenda, capa de marca e capa de hover no molde da fase.
+
+**Fora de escopo:** agrupamento ou filtro “design gráfico”; versão EN; outros cases.
+
+**Critérios de aceite:**
+
+- Decisão registrada ≠ `(pendente)` antes de qualquer arquivo novo.
+- `npm run build` passa; case abre em PT e em EN (aviso 4.3); card na home e em `/projetos` com a cor `main`.
+- Ficha e texto só com fatos confirmados.
+
+**Como testar:**
+
+- `npm run build`; abrir o case, o card e o hover.
+
+**Commit sugerido:** `feat(5.2): adiciona case contraverso`
+
+### Tarefa 5.3 — Case EcoTrack Wert [ ]
+
+- **Tipo:** autor+agente
+- **Bloqueada por:** decisões do autor abaixo; 5.1
+- **Docs obrigatórios:** `docs/context/02-content-model.md`, `docs/context/04-design-system.md`, `src/content/projects/kineticFitnessApp.mdx` (molde Design + bloco técnico); pasta do projeto (`C:\Users\Lucas\Programas\EcoTrack`, só leitura)
+- **Arquivos permitidos (novos):** `src/content/projects/ecoTrack.mdx`; imagens em `src/assets/img/EcoTrack/`
+- **Arquivos permitidos (editar):** `src/lib/technologies.ts` (só ferramentas novas), `ROADMAP.md`
+
+> **PARAR — decisão do autor.** Não escrever o case enquanto **Decisão registrada** for `(pendente)`.
+
+**O que se sabe:** Projeto Integrador II, CEUB; equipe de 4; Lucas como Scrum Master e no code review; repositório interno da organização CAMPUSCEUB; sistema no ar com login.
+
+**Pergunta:**
+
+1. Pode citar a Wert e o Banco do Brasil publicamente?
+2. Como descrever o seu papel (Scrum Master, code review, o que mais)?
+3. Quais telas podem aparecer (sem dado real de cliente) e o link do sistema entra como `live_url`?
+4. `outcome` (opcional: sem ele, fica `pendente` e não aparece).
+
+**Decisão registrada:** `(pendente)`
+
+**Fazer:**
+
+1. Com as respostas gravadas, criar o MDX no molde **Design + bloco técnico** (D10), com o que a resposta 1 permitir citar.
+2. `repo_url: ""` (repositório interno, sem link para o código).
+3. Ficha, `design_system`, galeria com legenda, capa de marca e capa de hover no molde da fase.
+
+**Fora de escopo:** link para o código; o fluxo de trabalho com IA deste projeto; dados reais do sistema; versão EN; outros cases.
+
+**Critérios de aceite:**
+
+- Decisão registrada ≠ `(pendente)` antes de qualquer arquivo novo.
+- `npm run build` passa; case abre em PT e em EN (aviso 4.3).
+- Sem botão GitHub; sem nome de empresa que a resposta 1 não liberou; telas sem dado real.
+
+**Como testar:**
+
+- `npm run build`; abrir o case; procurar no MDX os nomes da resposta 1.
+
+**Commit sugerido:** `feat(5.3): adiciona case ecotrack`
+
+### Tarefa 5.4 — Case Livro Adriana Varejão [ ]
+
+- **Tipo:** autor+agente
+- **Bloqueada por:** livro impresso e fotografado; memorial escrito; decisões do autor abaixo; 5.1
+- **Docs obrigatórios:** `docs/context/02-content-model.md`, `docs/context/04-design-system.md`, `src/content/projects/descubraCerrado.mdx` (molde Design com peças); pasta do projeto (`C:\Users\Lucas\Unb - Design\Quinto Semestre\Analise Grafica II`, só leitura)
+- **Arquivos permitidos (novos):** `src/content/projects/livroAdrianaVarejao.mdx`; imagens em `src/assets/img/LivroVarejao/`
+- **Arquivos permitidos (editar):** `src/lib/technologies.ts` (só ferramentas novas), `ROADMAP.md`
+
+> **PARAR — decisão do autor.** Não escrever o case enquanto o livro não estiver impresso, o memorial não existir e **Decisão registrada** for `(pendente)`.
+
+**O que se sabe:** diagramação de livro na disciplina Análise Gráfica 2, UnB; grupo de 4; capa feita pela Malu.
+
+**Pergunta:**
+
+1. O livro já foi impresso? Quais fotos dele entram?
+2. Onde está o memorial?
+3. Qual foi o seu papel no grupo (e como creditar a capa da Malu)?
+4. Como creditar as obras da Adriana Varejão que aparecem nas fotos e páginas?
+5. `outcome` (opcional: sem ele, fica `pendente` e não aparece).
+
+**Decisão registrada:** `(pendente)`
+
+**Fazer:**
+
+1. Com as respostas gravadas, criar o MDX no molde **Design** (D10), sem Protótipo Interativo; as telas viram páginas e fotos do livro (`section_titles.images`).
+2. Texto a partir do memorial, sem inventar decisão de diagramação.
+3. Crédito das obras da artista e da capa como a resposta 3–4 mandar, nas legendas e no texto.
+4. Ficha, `design_system`, capa de marca e capa de hover no molde da fase.
+
+**Fora de escopo:** reproduzir obras da artista sem o crédito da resposta 4; agrupamento “editorial”; versão EN; outros cases.
+
+**Critérios de aceite:**
+
+- Decisão registrada ≠ `(pendente)` antes de qualquer arquivo novo.
+- `npm run build` passa; case abre em PT e em EN (aviso 4.3).
+- Toda imagem com obra da artista tem o crédito; a capa credita a Malu.
+
+**Como testar:**
+
+- `npm run build`; abrir o case e conferir as legendas da galeria.
+
+**Commit sugerido:** `feat(5.4): adiciona case livro adriana varejao`
+
+---
+
 ## Fora do roadmap atual
 
 Não executar até o autor pedir um novo briefing `06`:
@@ -714,6 +922,5 @@ Não executar até o autor pedir um novo briefing `06`:
 - Screenshots da Agência de Viagens; GIF/vídeo JetPack Guy; ícones SVG das redes.
 - Terceiro idioma (ES do `main.js`).
 - EmailJS com env na Vercel (mailto basta até o autor configurar).
-- Agrupamento “design gráfico e editorial” UnB.
+- Agrupamento, filtro ou collection “design gráfico e editorial” (os cases dessas áreas entram soltos na Fase 5).
 - Domínio custom pago; desligar GitHub Pages (o autor decide depois da 2.13).
-- Conteúdo CAL/UnB no portfólio (experiência no Sobre já existe; produto do acervo não é case ainda).
