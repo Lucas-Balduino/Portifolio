@@ -1,4 +1,5 @@
 import {
+	siBlender,
 	siCss,
 	siExpo,
 	siFigma,
@@ -10,6 +11,7 @@ import {
 	siMysql,
 	siOpenjdk,
 	siReact,
+	siThreedotjs,
 	siWebgl,
 	type SimpleIcon
 } from 'simple-icons';
@@ -30,6 +32,8 @@ const TOOL_ICONS: Record<string, SimpleIcon | null> = {
 	CSS: siCss,
 	MySQL: siMysql,
 	WebGL: siWebgl,
+	'three.js': siThreedotjs,
+	Blender: siBlender,
 	Java: siOpenjdk,
 	Git: siGit,
 	GitHub: siGithub,

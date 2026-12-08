@@ -1,0 +1,191 @@
+---
+title: "Gêmeos Digitais CAL"
+slug: gemeosDigitaisCAL
+short_desc: "Site do acervo 3D da Casa da Cultura da América Latina (UnB): obras escaneadas para girar no navegador, museu virtual em three.js e o caminho da peça ao modelo contado na própria página."
+image: img/CAL/CALMarcaTerracota.png
+hover_image: img/CAL/CALTelasTerracota.jpg
+repo_url: https://github.com/Lucas-Balduino/Acervo-CAL
+live_url: https://museuvirtualcal.vercel.app/
+technologies:
+  - three.js
+  - Blender
+  - JavaScript
+  - HTML
+  - CSS
+  - model-viewer
+  - Escaneamento 3D
+  - Fotogrametria
+  - Creality CR-Scan Raptor
+  - EinScan H
+  - KIRI Engine
+order: 1
+summary:
+  type: Projeto de extensão (em andamento)
+  context: "PJ772-2026 · Laboratório Protip, IdA/UnB, com a Casa da Cultura da América Latina"
+  period: Maio a dezembro de 2026
+  advisor: Prof. Miguel Eduardo Gutierrez Paredes
+  role: Desenvolvi o site e participei do escaneamento 3D e do pós-processamento das peças.
+  team: "Grupo de 3: eu e Luara Piccinin (bolsistas) e Vinicius Deleon (voluntário)"
+  deliverable: Site público com 10 obras em 3D, museu virtual e a página do processo
+design_system:
+  title: Identidade Visual
+  colors:
+    - name: Azul CAL
+      hex: "#1d5c86"
+    - name: Azul escuro
+      hex: "#062a57"
+    - name: Azul claro
+      hex: "#f4f8fb"
+    - name: Areia
+      hex: "#d6c7b0"
+    - name: Areia clara
+      hex: "#efe8dc"
+    - name: Texto
+      hex: "#212529"
+    - name: Rodapé
+      hex: "#2c2d2d"
+    - name: Terracota (museu)
+      hex: "#a9452c"
+      main: true
+  fonts:
+    - role: Interface e títulos
+      family: Roboto
+      weights: Regular, Medium e Bold
+      webfont: true
+  link:
+    href: https://museuvirtualcal.vercel.app/
+    label: Ver o site do acervo
+outcome: pendente
+section_titles:
+  introduction: Contexto e Problema
+  main_idea: Decisões de Design
+  images: Telas e Bastidores
+  technical_details: Como Funciona
+  presentation: Processo
+  how_to_run: Resultado e Aprendizados
+gallery:
+  - src: img/CAL/CALInicio.jpg
+    caption: Início, com a moringa girando em 3D e o total de obras no ar
+  - src: img/CAL/CALObras.jpg
+    caption: Obras, com busca e filtros por procedência, tamanho, material e coleção
+  - src: img/CAL/CALObra.jpg
+    caption: Página da obra, com o 3D, o cubo de vistas, a ficha e o download do modelo
+  - src: img/CAL/CALMuseu.jpg
+    caption: Museu virtual, com uma sala por coleção e a ajuda de navegação
+  - src: img/CAL/CALSobreMalha.jpg
+    caption: "Sobre o processo: a moringa vira malha conforme a página rola"
+  - src: img/CAL/CALEscaneamentoPortatil.webp
+    caption: Sessão de teste com o EinScan H, com a peça parada sobre o suporte
+  - src: img/CAL/CALEscaneamentoDupla.webp
+    caption: "Em dupla: uma pessoa conduz o scanner e a outra cuida do cabo"
+  - src: img/CAL/CALEquipeComputador.webp
+    caption: A equipe confere no notebook o que ainda falta registrar
+  - src: img/CAL/CALProgramaScanner.webp
+    caption: O modelo se formando no programa do scanner
+  - src: img/CAL/CALCangaceiro.webp
+    caption: O Cangaceiro na CAL, registrado por fotogrametria
+  - src: img/CAL/CALCangaceiroTextura.jpg
+    caption: Textura do Cangaceiro como saiu do app de fotogrametria
+---
+
+## Contexto e Problema
+
+O **Gêmeos Digitais CAL** é um projeto de extensão da UnB que digitaliza obras da Casa da Cultura da América Latina (CAL) para preservação e acessibilidade. Cada obra escolhida ganha um Gêmeo Digital: uma cópia em 3D da forma e das cores da peça, que não substitui a obra, mas registra o detalhe e a mostra a quem não pode ir à CAL.
+
+A pergunta que guiou o site: *como uma obra do acervo vira um modelo 3D que qualquer pessoa pode girar no navegador?* Sou bolsista do projeto e trabalho nas três pontas: o escaneamento das peças, o pós-processamento dos modelos e o site que leva as obras ao público.
+
+## Decisões de Design
+
+### 1. A identidade do Acervo CAL
+
+![Início do site, com a moringa em 3D](/img/CAL/CALInicio.jpg)
+
+O site segue o acervo 2D da CAL: Roboto, fundo branco e o azul institucional. Quem vem das fichas do Acervo CAL reconhece o lugar, e cada obra aponta para a ficha completa de lá.
+
+### 2. A obra no centro da página
+
+![Página da obra com o visualizador 3D](/img/CAL/CALObra.jpg)
+
+A peça ocupa a maior parte da tela. Um cubo de vistas leva à frente, ao topo ou às costas da obra, e ao lado ficam a ficha, as medidas tiradas do modelo e o botão para baixar o 3D.
+
+### 3. Um museu com a cara das exposições
+
+![Sala do museu virtual](/img/CAL/CALMuseu.jpg)
+
+O museu virtual não segue a identidade do site, e sim a das exposições da CAL: paredes terracota, piso de taco e penumbra, com uma sala por coleção e o botão "Próxima obra" para ir de uma peça à outra.
+
+### 4. O processo contado na mesma peça
+
+![A moringa vista como malha na página Sobre](/img/CAL/CALSobreMalha.jpg)
+
+A página Sobre acompanha uma única obra, a Moringa com dois bicos, enquanto a pessoa rola: pontos, malha, textura e o arquivo final, cada etapa mostrada no próprio modelo.
+
+## Como Funciona
+
+### Stack
+
+- HTML, CSS e JavaScript, sem framework
+- model-viewer no início e na página da obra
+- three.js no museu virtual e na página Sobre
+- Publicado na Vercel; código aberto (MIT)
+
+### Páginas
+
+- Início, com a obra em destaque e as mais recentes
+- Obras, com busca e filtros
+- Obra: 3D, cubo de vistas, ficha e download do modelo
+- Museu virtual 3D, Sobre o processo e 404
+
+### Modelos
+
+- Todas as obras com 200 mil triângulos
+- Um programa do projeto compacta malha e cores: a moringa passa de cerca de 22 MB para 1,6 MB
+- Arquivos de 0,6 a 3,8 MB, que abrem no celular
+- Modelos sob a licença CC BY-NC 4.0
+
+### Dados das obras
+
+- Uma lista de obras com os dados da ficha do Acervo CAL
+- Cada obra gera sua página e entra na sala da sua coleção no museu
+- Medidas da página tiradas do modelo escaneado
+
+## Processo
+
+O caminho de cada obra vai do escaneamento ao site. Aprendi a escanear dentro do projeto, na prática: primeiro nas sessões de teste com o EinScan H, depois nas capturas na CAL com o Creality CR-Scan Raptor.
+
+### Escaneamento
+
+![Escaneamento em dupla, com a peça sobre a mesa](/img/CAL/CALEscaneamentoDupla.webp)
+
+O scanner é calibrado na CAL, logo antes da captura. A obra fica parada sobre um suporte e a equipe circula em volta dela com o scanner na mão. Quando é seguro virar a peça, uma segunda captura registra a base.
+
+### Fotogrametria
+
+![O Cangaceiro na CAL](/img/CAL/CALCangaceiro.webp)
+
+Sem scanner, o caminho foi um vídeo de celular dando voltas na peça, processado no KIRI Engine. A sombra da filmagem fica gravada na cor, e a altura vem da medida registrada no acervo.
+
+### Pós-processamento
+
+![Programa do scanner com o modelo na tela](/img/CAL/CALProgramaScanner.webp)
+
+As capturas viram uma malha de triângulos, com imperfeições suavizadas e furos preenchidos, e as cores viram textura. No Blender, o modelo é centralizado, posto em pé, conferido contra as medidas da obra e tem o material ajustado para lembrar a peça.
+
+### Site
+
+![Lista de obras do site](/img/CAL/CALObras.jpg)
+
+O modelo é compactado para a web, ganha uma página com a ficha do Acervo CAL e entra no museu virtual.
+
+## Resultado e Aprendizados
+
+O site está no ar com **10 obras** em 3D, museu virtual, página do processo e download dos modelos. O projeto segue em andamento.
+
+### Limitações
+
+- Quando não é seguro virar uma obra, a base em que ela se apoia fica sem registro
+- Na fotogrametria, a sombra da filmagem fica na cor da peça e precisa ser corrigida depois
+
+### O que aprendi
+
+Escaneamento 3D com dois scanners e fotogrametria, aprendidos na prática dentro do projeto: calibrar, capturar, juntar as capturas e preparar o modelo no Blender para chegar leve ao navegador.

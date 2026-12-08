@@ -44,6 +44,7 @@ O site continua preto, branco e cinza. A única cor que aparece é a do projeto:
 
 | Projeto | Cor principal | Acento escuro / claro |
 |---|---|---|
+| Gêmeos Digitais CAL | Terracota do museu `#A9452C` | `#b86652` / `#a9452c` |
 | Kinetic | Primary `#005CEE` | `#2e79f1` / `#005cee` |
 | Mapa Virtual do IdA | Amarelo institucional `#FFEB6A` | `#ffeb6a` / `#7a7133` |
 | Descubra Cerrado | Verde cerrado `#006633` | `#3d8b64` / `#006633` |
