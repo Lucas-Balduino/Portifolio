@@ -98,7 +98,7 @@ Se a tarefa tiver **PARAR — decisão do autor** e **Decisão registrada:** `(p
 | 3.1 | Hex de acento + família display | **`#F5F5F6` + Inter** (Syne descartada; no B7 o autor decidiu manter a Inter também nos títulos — detalhes em `docs/context/04-design-system.md`) |
 | 4.3 | Quais cases ganham EN depois do fallback | `(pendente)` — não bloqueia 4.3 |
 | 5.1 | Acervo-CAL entra como case; papel; como citar o aprendizado; fotos com a equipe | **Entra agora, em andamento.** Papel: site + escaneamento + pós-processamento. Aprendizado de escaneamento = prática no projeto (não curso). Luara e Vinicius concordam com as fotos. `outcome` `(pendente)` — não bloqueia. Depois do primeiro commit: cor `main` = terracota do museu `#a9452c` (capas em terracota) e o case em 1º na lista (`order: 1`; os outros descem um) |
-| 5.2 | Contraverso: papel no grupo; cor principal (`#662483` provável, não confirmada); nomes da equipe e período como devem aparecer; `outcome` | **Papel:** todo o processo, do nome e dos pilares em diante; na reta final, refinou a marca e montou o manual. Cor `main` = `#662483`. Ficha com os nomes completos do grupo e da professora como estão nos arquivos do projeto; período 2026.2 (10/08 a 14/12/2026). `outcome`: rascunho do agente, aprovado pelo autor. Depois do primeiro commit, o autor pediu o manual da marca em PDF para baixar no fim do case |
+| 5.2 | Contraverso: papel no grupo; cor principal (`#662483` provável, não confirmada); nomes da equipe e período como devem aparecer; `outcome` | **Papel:** todo o processo, do nome e dos pilares em diante; na reta final, refinou a marca e montou o manual. Cor `main` = `#662483`. Ficha com os nomes completos do grupo e da professora como estão nos arquivos do projeto; período 2026.2 (10/08 a 14/12/2026). `outcome`: rascunho do agente, aprovado pelo autor. Depois do primeiro commit, o autor pediu o manual da marca em PDF para baixar no fim do case. Depois do merge: o case em 2º na lista (`order: 2`, depois do CAL e antes do Kinetic; os outros descem um) |
 | 5.3 | EcoTrack: pode citar a Wert e o Banco do Brasil em público?; papel; quais telas e se o link do sistema (com login) aparece; `outcome` | `(pendente)` |
 | 5.4 | Livro Adriana Varejão: livro impresso e fotografado; memorial; papel no grupo; como creditar as obras da artista; `outcome` | `(pendente)` |
 
@@ -815,6 +815,7 @@ Regras para todos os cases desta fase:
 4. `outcome`: o autor pediu um rascunho ao agente e aprovou o texto.
 5. Depois do primeiro commit, o autor pediu um botão para baixar o manual da marca no fim do case: seção “Manual da Marca” (`section_titles.how_to_run`) e o PDF em `public/Contraverso/`, numa cópia mais leve para a web (fotos recomprimidas, vetores intactos).
 6. Antes do merge, o autor pediu a tipologia fotográfica no case (ponto destacado pela professora): virou uma decisão de design, e as páginas 29 a 32 do manual entraram na galeria.
+7. Depois do merge, o autor pôs o case em 2º na lista: `order: 2`, depois do CAL e antes do Kinetic; os outros descem um.
 
 **Fazer:**
 
