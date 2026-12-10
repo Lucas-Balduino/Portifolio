@@ -814,6 +814,7 @@ Regras para todos os cases desta fase:
 3. Ficha: nomes completos dos integrantes e o nome da professora, como estão nos arquivos do projeto (relatório final e cronograma da disciplina: Malu Clauzet de Oliveira, Maria Clara de Azevedo Lisboa, Vinicius Deleon Neri de Castro; Profa. Ana Mansur). Período: este semestre, com as datas do cronograma (2026.2, 10/08 a 14/12/2026).
 4. `outcome`: o autor pediu um rascunho ao agente e aprovou o texto.
 5. Depois do primeiro commit, o autor pediu um botão para baixar o manual da marca no fim do case: seção “Manual da Marca” (`section_titles.how_to_run`) e o PDF em `public/Contraverso/`, numa cópia mais leve para a web (fotos recomprimidas, vetores intactos).
+6. Antes do merge, o autor pediu a tipologia fotográfica no case (ponto destacado pela professora): virou uma decisão de design, e as páginas 29 a 32 do manual entraram na galeria.
 
 **Fazer:**
 
