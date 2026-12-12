@@ -1,14 +1,19 @@
 import {
 	siBlender,
+	siCaddy,
 	siCss,
+	siDocker,
 	siExpo,
+	siExpress,
 	siFigma,
 	siFirebase,
 	siGit,
 	siGithub,
 	siHtml5,
 	siJavascript,
+	siLeaflet,
 	siMysql,
+	siNodedotjs,
 	siOpenjdk,
 	siReact,
 	siThreedotjs,
@@ -37,6 +42,12 @@ const TOOL_ICONS: Record<string, SimpleIcon | null> = {
 	Java: siOpenjdk,
 	Git: siGit,
 	GitHub: siGithub,
+	'Node.js': siNodedotjs,
+	Express: siExpress,
+	Docker: siDocker,
+	Caddy: siCaddy,
+	Leaflet: siLeaflet,
+	'SQL Server': null,
 	JavaSwing: null
 };
 
