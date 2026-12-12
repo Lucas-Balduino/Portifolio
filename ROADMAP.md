@@ -861,6 +861,7 @@ Regras para todos os cases desta fase:
 2. Papel: Scrum Master e code reviewer; desenhou todas as telas finais, que existem no Figma.
 3. Telas: todas podem entrar. O link do sistema não entra (`live_url` vazio): era só demonstração e a hospedagem vai expirar. `repo_url: ""` (repositório interno).
 4. `outcome`: o autor pediu um rascunho ao agente; fica `pendente` no MDX até ele aprovar o texto.
+5. Depois do primeiro commit, o autor recusou a capa verde: capa de marca e capa de hover com fundo petróleo `#0D3538` e a marca nas cores originais.
 
 O case não pode sugerir que o sistema está em uso nem que teve impacto na empresa.
 
