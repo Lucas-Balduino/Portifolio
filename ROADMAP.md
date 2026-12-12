@@ -86,7 +86,7 @@ Se a tarefa tiver **PARAR — decisão do autor** e **Decisão registrada:** `(p
 - [ ] Fase 5 — Cases novos
 - [x] Tarefa 5.1 — Case Gêmeos Digitais CAL (Acervo-CAL)
 - [x] Tarefa 5.2 — Case Contraverso
-- [ ] Tarefa 5.3 — Case EcoTrack Wert (bloqueada: decisões do autor)
+- [x] Tarefa 5.3 — Case EcoTrack Wert
 - [ ] Tarefa 5.4 — Case Livro Adriana Varejão (bloqueada: livro impresso e memorial)
 
 ### Decisões do autor
@@ -99,7 +99,7 @@ Se a tarefa tiver **PARAR — decisão do autor** e **Decisão registrada:** `(p
 | 4.3 | Quais cases ganham EN depois do fallback | `(pendente)` — não bloqueia 4.3 |
 | 5.1 | Acervo-CAL entra como case; papel; como citar o aprendizado; fotos com a equipe | **Entra agora, em andamento.** Papel: site + escaneamento + pós-processamento. Aprendizado de escaneamento = prática no projeto (não curso). Luara e Vinicius concordam com as fotos. `outcome` `(pendente)` — não bloqueia. Depois do primeiro commit: cor `main` = terracota do museu `#a9452c` (capas em terracota) e o case em 1º na lista (`order: 1`; os outros descem um) |
 | 5.2 | Contraverso: papel no grupo; cor principal (`#662483` provável, não confirmada); nomes da equipe e período como devem aparecer; `outcome` | **Papel:** todo o processo, do nome e dos pilares em diante; na reta final, refinou a marca e montou o manual. Cor `main` = `#662483`. Ficha com os nomes completos do grupo e da professora como estão nos arquivos do projeto; período 2026.2 (10/08 a 14/12/2026). `outcome`: rascunho do agente, aprovado pelo autor. Depois do primeiro commit, o autor pediu o manual da marca em PDF para baixar no fim do case. Depois do merge: o case em 2º na lista (`order: 2`, depois do CAL e antes do Kinetic; os outros descem um) |
-| 5.3 | EcoTrack: pode citar a Wert e o Banco do Brasil em público?; papel; quais telas e se o link do sistema (com login) aparece; `outcome` | `(pendente)` |
+| 5.3 | EcoTrack: pode citar a Wert e o Banco do Brasil em público?; papel; quais telas e se o link do sistema (com login) aparece; `outcome` | **Citar a Wert:** sim; o projeto foi descontinuado e a Wert não vai usar o sistema. Banco do Brasil: `(pendente)`; até lá, “agências bancárias”, sem nome nem marca do banco nas telas. **Papel:** Scrum Master e code reviewer; desenhou todas as telas finais (Figma). **Telas:** todas podem entrar; sem link do sistema (`live_url` vazio: era demonstração e a hospedagem vai expirar) e sem link do código. `outcome`: rascunho do agente, só entra depois de aprovado — não bloqueia |
 | 5.4 | Livro Adriana Varejão: livro impresso e fotografado; memorial; papel no grupo; como creditar as obras da artista; `outcome` | `(pendente)` |
 
 ---
@@ -836,10 +836,10 @@ Regras para todos os cases desta fase:
 
 **Commit sugerido:** `feat(5.2): adiciona case contraverso`
 
-### Tarefa 5.3 — Case EcoTrack Wert [ ]
+### Tarefa 5.3 — Case EcoTrack Wert [x]
 
-- **Tipo:** autor+agente
-- **Bloqueada por:** decisões do autor abaixo; 5.1
+- **Tipo:** autor+agente (decisões do autor registradas abaixo)
+- **Bloqueada por:** nada
 - **Docs obrigatórios:** `docs/context/02-content-model.md`, `docs/context/04-design-system.md`, `src/content/projects/kineticFitnessApp.mdx` (molde Design + bloco técnico); pasta do projeto (`C:\Users\Lucas\Programas\EcoTrack`, só leitura)
 - **Arquivos permitidos (novos):** `src/content/projects/ecoTrack.mdx`; imagens em `src/assets/img/EcoTrack/`
 - **Arquivos permitidos (editar):** `src/lib/technologies.ts` (só ferramentas novas), `ROADMAP.md`
@@ -855,7 +855,14 @@ Regras para todos os cases desta fase:
 3. Quais telas podem aparecer (sem dado real de cliente) e o link do sistema entra como `live_url`?
 4. `outcome` (opcional: sem ele, fica `pendente` e não aparece).
 
-**Decisão registrada:** `(pendente)`
+**Decisão registrada (autor):**
+
+1. Citar a empresa: sim. O projeto foi descontinuado, a Wert não vai usar o sistema, e o autor não vê problema em citar que foi desenvolvido para ela. Banco do Brasil: `(pendente)`. Até a resposta, o case diz “agências bancárias” e nenhuma tela publicada mostra o nome ou a marca do banco.
+2. Papel: Scrum Master e code reviewer; desenhou todas as telas finais, que existem no Figma.
+3. Telas: todas podem entrar. O link do sistema não entra (`live_url` vazio): era só demonstração e a hospedagem vai expirar. `repo_url: ""` (repositório interno).
+4. `outcome`: o autor pediu um rascunho ao agente; fica `pendente` no MDX até ele aprovar o texto.
+
+O case não pode sugerir que o sistema está em uso nem que teve impacto na empresa.
 
 **Fazer:**
 

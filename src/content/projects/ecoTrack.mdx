@@ -1,0 +1,194 @@
+---
+title: "EcoTrack Wert"
+slug: ecoTrack
+short_desc: "Sistema web de rastreabilidade de lixo eletrônico, projetado no CEUB para a Wert: da coleta nas agências bancárias à destinação de cada equipamento, com rotas, dashboard e relatório em PDF."
+image: img/EcoTrack/EcoTrackMarca.png
+hover_image: img/EcoTrack/EcoTrackTelas.jpg
+repo_url: ""
+live_url: ""
+technologies:
+  - Figma
+  - React
+  - JavaScript
+  - Node.js
+  - Express
+  - SQL Server
+  - Docker
+  - Caddy
+  - Leaflet
+  - Design de Interface
+  - Scrum
+  - Code Review
+order: 7
+summary:
+  type: Projeto acadêmico (descontinuado)
+  context: "Projeto Integrador II · Ciência da Computação, CEUB, para a Wert (Brasília)"
+  period: Agosto a novembro de 2026
+  advisor: pendente
+  role: Fui Scrum Master e code reviewer da equipe e desenhei todas as telas finais no Figma.
+  team: Grupo de 4
+  deliverable: Sistema web com cinco perfis de acesso, publicado só para demonstração
+design_system:
+  title: Identidade Visual
+  colors:
+    - name: Verde Wert
+      hex: "#45B892"
+      main: true
+    - name: Petróleo Wert
+      hex: "#0D3538"
+    - name: Verde claro
+      hex: "#E3F4ED"
+    - name: Texto
+      hex: "#333333"
+    - name: Fundo
+      hex: "#F0F0F0"
+    - name: Branco
+      hex: "#FFFFFF"
+  fonts:
+    - role: Títulos e botões
+      family: Poppins
+      weights: Medium, SemiBold e Bold
+      webfont: true
+    - role: Texto e tabelas
+      family: Roboto
+      weights: Regular, Medium e Bold
+      webfont: true
+outcome: pendente
+section_titles:
+  introduction: Contexto e Problema
+  main_idea: Decisões de Design
+  images: Telas
+  technical_details: Como Funciona
+  presentation: Processo
+  how_to_run: Resultado
+gallery:
+  - src: img/EcoTrack/EcoTrackLogin.jpg
+    caption: Login, com o resumo do que o sistema faz
+  - src: img/EcoTrack/EcoTrackDashboard.jpg
+    caption: "Dashboard do gestor: lotes, equipamentos, agências e destinações"
+  - src: img/EcoTrack/EcoTrackDashboardEscuro.jpg
+    caption: O mesmo dashboard no modo escuro
+  - src: img/EcoTrack/EcoTrackAgencias.jpg
+    caption: Agências, com filtro por localização e busca
+  - src: img/EcoTrack/EcoTrackLoteBloqueado.jpg
+    caption: "Lotes: o sistema recusa concluir enquanto faltar destinação"
+  - src: img/EcoTrack/EcoTrackEquipamentos.jpg
+    caption: Equipamentos, filtrados pelo estado de conservação
+  - src: img/EcoTrack/EcoTrackDestinacao.jpg
+    caption: "Destinação de cada item: reciclagem, reuso ou destruição"
+  - src: img/EcoTrack/EcoTrackNovaRota.jpg
+    caption: Nova rota no painel lateral, com a ordem sugerida pela distância
+  - src: img/EcoTrack/EcoTrackMapa.jpg
+    caption: Rota no mapa, com saída para Google Maps, Waze e GPX
+  - src: img/EcoTrack/EcoTrackRotaDoDia.jpg
+    caption: "Rota do dia: o motorista marca o recolhimento de cada parada"
+  - src: img/EcoTrack/EcoTrackRelatorios.jpg
+    caption: Relatórios de conformidade em PDF, um por lote
+  - src: img/EcoTrack/EcoTrackWireframeRota.png
+    caption: Wireframe do planejamento de rota, antes do mapa entrar no escopo
+---
+
+## Contexto e Problema
+
+O **EcoTrack Wert** é um sistema web para acompanhar o descarte de equipamentos eletrônicos, da coleta em agências bancárias à destinação final. Foi desenvolvido para a Wert, empresa de Brasília, por uma equipe de quatro estudantes no Projeto Integrador II do CEUB.
+
+O ponto de partida era um controle feito em planilhas isoladas e processos manuais, sem um histórico único de cada item. A pergunta que guiou o projeto: *como saber, a qualquer momento, de onde veio cada equipamento e que fim ele levou?* Fui Scrum Master e code reviewer da equipe e desenhei todas as telas finais no Figma.
+
+## Decisões de Design
+
+As telas deste case mostram dados fictícios.
+
+### 1. Um caminho só, da agência ao destino
+
+![Lista de lotes com o aviso de que faltam destinações](/img/EcoTrack/EcoTrackLoteBloqueado.jpg)
+
+Agência, lote, equipamento e destinação seguem sempre nessa ordem. Um lote só pode ser concluído quando todos os equipamentos têm destino registrado; se faltar algum, a tela diz o motivo em vez de só desativar o botão.
+
+### 2. Cada perfil vê o que usa
+
+![Rota do dia, com as paradas e os botões de recolhimento](/img/EcoTrack/EcoTrackRotaDoDia.jpg)
+
+Cinco personas viraram cinco perfis: administrador, gestor, técnico, auditor e motorista. O menu muda com o perfil. O motorista entra direto na rota do dia e marca cada parada com um clique.
+
+### 3. A lista continua na tela
+
+![Cadastro de rota no painel lateral](/img/EcoTrack/EcoTrackNovaRota.jpg)
+
+As telas de cadastro seguem o mesmo molde: filtros com contagem, busca e tabela. Criar ou editar abre um painel lateral, sem sair da lista.
+
+### 4. A identidade da Wert, legível
+
+![Dashboard no modo escuro](/img/EcoTrack/EcoTrackDashboardEscuro.jpg)
+
+Petróleo no menu, verde nas ações e status sempre com cor e texto. Sobre o verde o texto é petróleo, porque o branco não tem contraste. Modo escuro, alto contraste e tamanho da fonte ficam no cabeçalho, sempre à mão.
+
+## Como Funciona
+
+### Stack
+
+- React no front-end
+- API REST em Node.js com Express
+- Banco SQL Server
+- Docker Compose para subir banco, API e interface juntos
+
+### Rotas de coleta
+
+- Origem, destino, motorista e paradas em ordem
+- Ordem sugerida pela distância em linha reta, ajustável antes de salvar
+- Mapa com Leaflet e OpenStreetMap
+- Saída para Google Maps, Waze e arquivo GPX
+
+### Acesso e segurança
+
+- Senhas com bcrypt e sessão por token JWT
+- A API recusa o que o perfil não pode fazer, não só o menu
+- Limite de tentativas no login
+- PDFs baixados só com login e perfil permitido
+
+### Publicação
+
+- Docker Compose de produção
+- Caddy com HTTPS automático
+- Senhas e chaves fora do repositório
+- Banco e PDFs preservados entre atualizações
+
+## Processo
+
+### Lean Inception
+
+- Visão do produto, objetivos e escopo fechados com a equipe
+- Cinco personas, uma por perfil de acesso
+- Jornada da coleta até o relatório de conformidade
+- Funcionalidades distribuídas em ondas
+
+### Do wireframe à tela
+
+![Wireframe do planejamento de rota](/img/EcoTrack/EcoTrackWireframeRota.png)
+
+No wireframe, o planejamento de rota avisava: sem mapa e sem GPS. Na última sprint o mapa entrou, com ordem sugerida e navegação por outros aplicativos. O rastreamento do veículo continuou fora.
+
+### Dez sprints
+
+Como Scrum Master, organizei as tarefas e conduzi as reuniões de planejamento e de revisão de cada sprint. O núcleo veio primeiro (agências, lotes, equipamentos e destinação); depois, perfis, rotas e publicação.
+
+### Revisão de código
+
+API, interface e documentação tinham responsáveis diferentes, e cada tarefa entrava por um pull request. A regra era só aceitar depois da revisão de outro integrante; eu revisava os dos colegas.
+
+## Resultado
+
+O sistema foi concluído como projeto acadêmico e publicado só para demonstração. Depois disso o projeto foi descontinuado: a Wert não vai usar o EcoTrack.
+
+### O que ficou pronto
+
+- Cadastro e acompanhamento de agências, lotes, equipamentos e destinações
+- Dashboard e relatório de conformidade em PDF
+- Rotas com mapa, motorista e status de recolhimento
+- Cinco perfis de acesso
+
+### O que ficou de fora
+
+- Rastreamento do veículo em tempo real
+- Atribuição automática de motorista
+- Aplicativo nativo
+- Trajeto pelas ruas: o mapa liga as paradas em linha reta
