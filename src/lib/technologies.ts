@@ -63,6 +63,7 @@ const TOOL_ICONS: Record<string, SimpleIcon | null> = {
 	Caddy: siCaddy,
 	Leaflet: siLeaflet,
 	'SQL Server': null,
+	CapCut: null,
 	JavaSwing: null
 };
 

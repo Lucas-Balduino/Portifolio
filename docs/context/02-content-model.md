@@ -78,6 +78,11 @@ summary: objeto opcional        # ficha no topo do case: type, context, period,
                                 # advisor, role, team, deliverable (todos string).
                                 # "pendente" ou ausente = não aparece. Só o autor
                                 # confirma role/team/period — agente não inventa.
+                                # `period` = só o semestre de desenvolvimento, entre
+                                # aspas: "2026.2" (vários: "2025.2 – 2026.1"). Sem
+                                # datas nem meses. Em andamento: "<início> – atual"
+                                # (CAL: "2025 – atual"); o currículo EN traduz
+                                # "atual" para "present".
 draft: não usar                 # publicação = arquivo no repo
 ```
 
