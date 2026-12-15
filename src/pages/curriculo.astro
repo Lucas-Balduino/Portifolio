@@ -3,7 +3,8 @@
  * Currículo em uma página A4. A mesma página serve para ler no navegador e para gerar o PDF
  * (`npm run cv:pdf`), que substitui public/Resume/CurriculoPT.pdf. Em /en/curriculo, o mesmo conteúdo em
  * inglês gera public/Resume/CurriculoEN.pdf.
- * Os projetos vêm dos cases (summary), então o currículo acompanha o que está no site.
+ * Os projetos vêm dos cases (summary), então o currículo acompanha o que está no site — mas o PDF não:
+ * mudou esta página ou um case, rode `npm run cv:pdf` (o build falha enquanto o PDF estiver velho).
  */
 import '@fontsource-variable/inter/wght.css';
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
@@ -14,7 +15,13 @@ import { canonicalUrl } from '../site-config';
 import { LANG_TAG, LOCALES, localePath, toLocale } from '../lib/i18n';
 import { siGithub } from 'simple-icons';
 
-const projects = await getSortedProjects();
+/**
+ * Quantos cases entram, na ordem do site (`order`). É o que cabe numa A4 com a margem de baixo
+ * igual às outras; o resto fica na linha que aponta para os cases no site. O mesmo número vale para
+ * PT e EN, e o navegador mostra o mesmo que o PDF. `npm run cv:pdf` falha se a folha transbordar.
+ */
+const CV_PROJECTS = 3;
+const projects = (await getSortedProjects()).slice(0, CV_PROJECTS);
 
 const locale = toLocale(Astro.currentLocale);
 const en = locale === 'en';
@@ -42,13 +49,13 @@ const copy = {
 	pt: {
 		title: 'Currículo · Lucas Balduino',
 		description:
-			'Currículo de Lucas Gonçalves Balduino: designer UX/UI e desenvolvedor front-end em formação.',
+			'Currículo de Lucas Gonçalves Balduino: designer gráfico e UX/UI e desenvolvedor front-end em formação.',
 		toolbar: 'Ações do currículo',
 		back: '← Voltar ao portfólio',
 		download: 'Baixar PDF',
 		pdf: '/Resume/CurriculoPT.pdf',
 		photoAlt: 'Foto do Lucas Balduino',
-		role: 'Designer UX/UI e desenvolvedor front-end em formação',
+		role: 'Designer gráfico e UX/UI · desenvolvedor front-end em formação',
 		experience: 'Experiência',
 		projects: 'Projetos',
 		projectsNote: 'Cases completos, com protótipos e imagens, em lucasbalduino.vercel.app',
@@ -61,13 +68,13 @@ const copy = {
 	en: {
 		title: 'CV · Lucas Balduino',
 		description:
-			'CV of Lucas Gonçalves Balduino: UX/UI designer and front-end developer in training.',
+			'CV of Lucas Gonçalves Balduino: graphic and UX/UI designer and front-end developer in training.',
 		toolbar: 'CV actions',
 		back: '← Back to portfolio',
 		download: 'Download PDF',
 		pdf: '/Resume/CurriculoEN.pdf',
 		photoAlt: 'Photo of Lucas Balduino',
-		role: 'UX/UI designer and front-end developer in training',
+		role: 'Graphic and UX/UI designer · front-end developer in training',
 		experience: 'Experience',
 		projects: 'Projects',
 		projectsNote: 'Full case studies, with prototypes and images, at lucasbalduino.vercel.app/en',
@@ -88,7 +95,7 @@ const experience = en
 				points: [
 					'Volunteer in 2025; extension scholarship holder since May 2026.',
 					"Creating 3D digital twins of artworks to build CAL's online collection, with a focus on preservation and accessibility.",
-					'Supporting the scanning of the works and the preparation of the collection website (an appendix to the CAL portal).'
+					"3D scanning and post-processing of the pieces in Blender; development of the collection's public website."
 				]
 			},
 			{
@@ -109,7 +116,7 @@ const experience = en
 				points: [
 					'Voluntário em 2025; bolsista de extensão desde maio de 2026.',
 					'Geração de gêmeos digitais 3D de obras para a formação do acervo online da CAL, com foco em preservação e acessibilidade.',
-					'Apoio ao escaneamento das obras e à preparação do site do acervo (apêndice do portal da CAL).'
+					'Escaneamento 3D e pós-processamento das peças no Blender; desenvolvimento do site público do acervo.'
 				]
 			},
 			{
@@ -125,31 +132,64 @@ const experience = en
 
 const education = en
 	? [
-			{ course: 'Design', school: 'University of Brasília (UnB)', end: 'Expected: 1st semester 2028' },
+			{
+				course: 'Design',
+				school: 'University of Brasília (UnB)',
+				status: '5th semester completed',
+				end: 'Expected: 1st semester 2028'
+			},
 			{ course: 'Computer Science', school: 'UniCEUB', end: 'Expected: 2nd semester 2027' }
 		]
 	: [
-			{ course: 'Design', school: 'Universidade de Brasília (UnB)', end: 'Previsão: 1º sem. 2028' },
+			{
+				course: 'Design',
+				school: 'Universidade de Brasília (UnB)',
+				status: '5º semestre concluído',
+				end: 'Previsão: 1º sem. 2028'
+			},
 			{ course: 'Ciência da Computação', school: 'UniCEUB', end: 'Previsão: 2º sem. 2027' }
 		];
 
 const skills = en
 	? [
-			{ group: 'Design and prototyping', items: ['Wireframes', 'Prototypes', 'Visual identity', 'Design system'] },
 			{
-				group: 'UX',
-				items: ['Exploratory research', 'Information architecture', 'Usability flows', 'Inclusive design (WCAG)']
-			}
+				group: 'Graphic design',
+				items: ['Visual identity', 'Brand manual', 'Editorial layout', 'Typography', 'Print design']
+			},
+			{
+				group: 'UX/UI',
+				items: [
+					'Wireframes',
+					'Prototypes',
+					'Design system',
+					'Exploratory research',
+					'Information architecture',
+					'Inclusive design (WCAG)'
+				]
+			},
+			{ group: '3D and video', items: ['3D scanning', 'Model post-processing', 'Video editing'] }
 		]
 	: [
-			{ group: 'Design e prototipagem', items: ['Wireframes', 'Protótipos', 'Identidade visual', 'Design system'] },
 			{
-				group: 'UX',
-				items: ['Pesquisa exploratória', 'Arquitetura de informação', 'Fluxos de usabilidade', 'Design inclusivo (WCAG)']
-			}
+				group: 'Design gráfico',
+				items: ['Identidade visual', 'Manual de marca', 'Diagramação editorial', 'Tipografia', 'Design para impressão']
+			},
+			{
+				group: 'UX/UI',
+				items: [
+					'Wireframes',
+					'Protótipos',
+					'Design system',
+					'Pesquisa exploratória',
+					'Arquitetura de informação',
+					'Design inclusivo (WCAG)'
+				]
+			},
+			{ group: '3D e vídeo', items: ['Escaneamento 3D', 'Pós-processamento de modelos', 'Edição de vídeo'] }
 		];
 
-const tools = ['Figma', 'HTML', 'CSS', 'JavaScript', 'React', 'React Native', 'Expo', 'Firebase', 'Git', 'GitHub'];
+// Design primeiro (a candidatura é para design gráfico); código depois.
+const tools = ['Figma', 'Affinity', 'Blender', 'CapCut', 'HTML', 'CSS', 'JavaScript', 'React', 'React Native', 'Git'];
 
 const languages = en
 	? [
@@ -169,6 +209,31 @@ const languages = en
  */
 type Summary = { type?: string; context?: string; period?: string; role?: string; deliverable?: string };
 const summaryEn: Record<string, Summary> = {
+	gemeosDigitaisCAL: {
+		type: 'Extension project (ongoing)',
+		context: 'PJ772-2026 · Protip Lab, IdA/UnB, with the Casa da Cultura da América Latina',
+		period: '2025 – present',
+		role: 'I developed the website and took part in the 3D scanning and post-processing of the pieces.',
+		deliverable: 'Public website with 10 works in 3D, a virtual museum and the process page'
+	},
+	contraverso: {
+		type: 'Academic project (fictional brand)',
+		context: 'Visual Programming 2 · Department of Design, IdA/UnB',
+		role: 'I took part in the whole process, from the name and the pillars onward. In the final stretch, I refined the brand and put together the brand manual.',
+		deliverable: '40-page brand manual, saddle-stitched, and prototypes of the ticket, badges, wristbands and sticker'
+	},
+	livroAdrianaVarejao: {
+		type: 'Academic project (art catalog)',
+		context: 'Graphic Analysis 2 · Department of Design, IdA/UnB',
+		role: "I refined the layout, built the grid and developed the table of contents and the logic of the book's two moments.",
+		deliverable: 'Printed 20-page book, 20 × 20 cm, a relational text and the project slides'
+	},
+	ecoTrack: {
+		type: 'Academic project (discontinued)',
+		context: 'Integrator Project II · Computer Science, CEUB, for Wert (Brasília)',
+		role: "I was the team's Scrum Master and code reviewer, designed all the final screens in Figma and deployed it with Docker and HTTPS.",
+		deliverable: 'Web system with five access profiles, published for demonstration only'
+	},
 	kineticFitnessApp: {
 		type: 'Academic project',
 		context: 'Mobile Device Programming · UniCEUB',
@@ -217,6 +282,17 @@ const isFilled = (value?: string) => Boolean(value && value.trim() && value.trim
 		<title>{copy.title}</title>
 		<meta name="description" content={copy.description} />
 		<link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+		<script is:inline>
+			// `npm run cv:pdf` lê este atributo: "overflow" = a folha passou da A4 e o PDF cortaria o fim.
+			addEventListener('load', () =>
+				document.fonts.ready.then(() => {
+					const sheet = document.querySelector('.sheet');
+					const a4 = (297 * 96) / 25.4;
+					document.documentElement.dataset.cvFit = sheet.scrollHeight <= a4 + 1 ? 'ok' : 'overflow';
+					document.documentElement.dataset.cvHeight = `${Math.round(sheet.scrollHeight)}/${Math.round(a4)}`;
+				})
+			);
+		</script>
 	</head>
 	<body>
 		<nav class="cv-toolbar" aria-label={copy.toolbar}>
@@ -283,15 +359,17 @@ const isFilled = (value?: string) => Boolean(value && value.trim() && value.trim
 			{
 				en ? (
 					<p class="cv-profile">
-						I study <strong>Design at UnB</strong> and <strong>Computer Science at UniCEUB</strong> at
-						the same time. I work with research, flows and user-centered interfaces, with attention to
-						usability and accessibility, and I take the prototype from Figma to front-end code.
+						I study <strong>Design at UnB</strong> (5th semester completed) and <strong>Computer Science
+						at UniCEUB</strong>. I work with visual identity, editorial layout and user-centered
+						interfaces, from print to digital: brand manual, book, Figma prototype and front-end code. At
+						CAL/UnB, I do 3D scanning and post-processing of models in Blender.
 					</p>
 				) : (
 					<p class="cv-profile">
-						Estudo <strong>Design na UnB</strong> e <strong>Ciência da Computação no UniCEUB</strong> ao
-						mesmo tempo. Trabalho com pesquisa, fluxos e interfaces centradas no usuário, com atenção à
-						usabilidade e à acessibilidade, e levo o protótipo do Figma até o código front-end.
+						Estudo <strong>Design na UnB</strong> (5º semestre concluído) e <strong>Ciência da Computação
+						no UniCEUB</strong>. Trabalho com identidade visual, diagramação editorial e interfaces
+						centradas no usuário, do impresso ao digital: manual de marca, livro, protótipo no Figma e
+						código front-end. No CAL/UnB, faço escaneamento 3D e pós-processamento de modelos no Blender.
 					</p>
 				)
 			}
@@ -362,6 +440,7 @@ const isFilled = (value?: string) => Boolean(value && value.trim() && value.trim
 								<div class="cv-item">
 									<h3>{item.course}</h3>
 									<p class="cv-org">{item.school}</p>
+									{item.status && <p class="cv-muted">{item.status}</p>}
 									<p class="cv-muted">{item.end}</p>
 								</div>
 							))
@@ -426,7 +505,7 @@ const isFilled = (value?: string) => Boolean(value && value.trim() && value.trim
 		background: #d4d4d8;
 		color: var(--text);
 		font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
-		line-height: 1.45;
+		line-height: 1.42;
 		-webkit-print-color-adjust: exact;
 		print-color-adjust: exact;
 	}
@@ -474,7 +553,7 @@ const isFilled = (value?: string) => Boolean(value && value.trim() && value.trim
 		display: flex;
 		align-items: center;
 		gap: 1.6rem;
-		padding: 2.2rem 2.6rem;
+		padding: 2rem 2.6rem;
 		background: var(--dark);
 		color: var(--on-dark);
 	}
@@ -539,7 +618,7 @@ const isFilled = (value?: string) => Boolean(value && value.trim() && value.trim
 
 	.cv-profile {
 		margin: 0;
-		padding: 1.4rem 2.6rem;
+		padding: 1.2rem 2.6rem;
 		font-size: 1.05rem;
 		line-height: 1.55;
 		border-bottom: 1px solid var(--line);
@@ -548,21 +627,21 @@ const isFilled = (value?: string) => Boolean(value && value.trim() && value.trim
 	.cv-grid {
 		display: grid;
 		flex: 1;
-		grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+		grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr);
 	}
 
 	.cv-main {
-		padding: 1.4rem 2rem 1.6rem 2.6rem;
+		padding: 1.3rem 2rem 2.6rem 2.6rem;
 	}
 
 	.cv-side {
-		padding: 1.4rem 2.6rem 1.6rem 1.8rem;
+		padding: 1.3rem 2.6rem 2.6rem 1.8rem;
 		background: #f7f7f8;
 		border-left: 1px solid var(--line);
 	}
 
 	section + section {
-		margin-top: 1.4rem;
+		margin-top: 1.25rem;
 	}
 
 	h2 {
@@ -582,7 +661,7 @@ const isFilled = (value?: string) => Boolean(value && value.trim() && value.trim
 	}
 
 	.cv-item + .cv-item {
-		margin-top: 0.85rem;
+		margin-top: 0.75rem;
 	}
 
 	.cv-item-head {
