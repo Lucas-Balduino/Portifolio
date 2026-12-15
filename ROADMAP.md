@@ -83,11 +83,11 @@ Se a tarefa tiver **PARAR — decisão do autor** e **Decisão registrada:** `(p
 - [x] Tarefa 4.1 — Rotas `/` e `/en/` com seletor
 - [x] Tarefa 4.2 — Traduzir chrome (nav, hero, sobre, contato)
 - [x] Tarefa 4.3 — Fallback PT quando o case não tiver EN
-- [ ] Fase 5 — Cases novos
+- [x] Fase 5 — Cases novos
 - [x] Tarefa 5.1 — Case Gêmeos Digitais CAL (Acervo-CAL)
 - [x] Tarefa 5.2 — Case Contraverso
 - [x] Tarefa 5.3 — Case EcoTrack Wert
-- [ ] Tarefa 5.4 — Case Livro Adriana Varejão (bloqueada: livro impresso e memorial)
+- [x] Tarefa 5.4 — Case Livro Adriana Varejão
 
 ### Decisões do autor
 
@@ -100,7 +100,7 @@ Se a tarefa tiver **PARAR — decisão do autor** e **Decisão registrada:** `(p
 | 5.1 | Acervo-CAL entra como case; papel; como citar o aprendizado; fotos com a equipe | **Entra agora, em andamento.** Papel: site + escaneamento + pós-processamento. Aprendizado de escaneamento = prática no projeto (não curso). Luara e Vinicius concordam com as fotos. `outcome` `(pendente)` — não bloqueia. Depois do primeiro commit: cor `main` = terracota do museu `#a9452c` (capas em terracota) e o case em 1º na lista (`order: 1`; os outros descem um) |
 | 5.2 | Contraverso: papel no grupo; cor principal (`#662483` provável, não confirmada); nomes da equipe e período como devem aparecer; `outcome` | **Papel:** todo o processo, do nome e dos pilares em diante; na reta final, refinou a marca e montou o manual. Cor `main` = `#662483`. Ficha com os nomes completos do grupo e da professora como estão nos arquivos do projeto; período 2026.2 (10/08 a 14/12/2026). `outcome`: rascunho do agente, aprovado pelo autor. Depois do primeiro commit, o autor pediu o manual da marca em PDF para baixar no fim do case. Depois do merge: o case em 2º na lista (`order: 2`, depois do CAL e antes do Kinetic; os outros descem um) |
 | 5.3 | EcoTrack: pode citar a Wert e o Banco do Brasil em público?; papel; quais telas e se o link do sistema (com login) aparece; `outcome` | **Citar a Wert:** sim; o projeto foi descontinuado e a Wert não vai usar o sistema. Banco do Brasil: não citar; o case diz “agências bancárias”, sem nome nem marca do banco nas telas. **Papel:** Scrum Master e code reviewer; desenhou todas as telas finais (Figma) e fez a implantação (Docker e HTTPS). **Ficha:** nomes da equipe e da professora como estão nos arquivos; agosto a dezembro de 2026. **Telas:** todas podem entrar; sem link do sistema (`live_url` vazio: era demonstração e a hospedagem vai expirar) e sem link do código. `outcome`: rascunho do agente, aprovado pelo autor. **Capa:** fundo petróleo `#0D3538` com a marca colorida |
-| 5.4 | Livro Adriana Varejão: livro impresso e fotografado; memorial; papel no grupo; como creditar as obras da artista; `outcome` | `(pendente)` |
+| 5.4 | Livro Adriana Varejão: livro impresso e fotografado; memorial; papel no grupo; como creditar as obras da artista; `outcome` | **Imagens:** o livro foi impresso, mas saiu com erros de impressão; o case usa **mockups** feitos dos PDFs finais, não fotos do impresso. **Memorial:** os slides da entrega final, que o substituem. **Papel:** refinou a diagramação, montou o grid, desenvolveu o sumário e a lógica dos dois momentos (sem destacar quem fez a capa). **Ficha:** nomes completos do grupo como no Contraverso (Vinicius sem acento), Profa. Ana Mansur, período 2026.2. **Crédito:** obra, ano e “© Adriana Varejão” nas legendas; fotos da artista ficam, com “autoria não identificada”; frase geral no fim do texto. Cor `main` = azul `#153C62`. `outcome`: rascunho do agente, aprovado pelo autor. Depois do primeiro commit: o case em 3º na lista (`order: 3`; os outros descem um) e o Affinity com ícone próprio, traçado do ícone enviado pelo autor |
 
 ---
 
@@ -886,10 +886,10 @@ O case não pode sugerir que o sistema está em uso nem que teve impacto na empr
 
 **Commit sugerido:** `feat(5.3): adiciona case ecotrack`
 
-### Tarefa 5.4 — Case Livro Adriana Varejão [ ]
+### Tarefa 5.4 — Case Livro Adriana Varejão [x]
 
 - **Tipo:** autor+agente
-- **Bloqueada por:** livro impresso e fotografado; memorial escrito; decisões do autor abaixo; 5.1
+- **Bloqueada por:** nada. O bloqueio “livro impresso e fotografado” não vale mais: o case usa mockups (decisão 1)
 - **Docs obrigatórios:** `docs/context/02-content-model.md`, `docs/context/04-design-system.md`, `src/content/projects/descubraCerrado.mdx` (molde Design com peças); pasta do projeto (`C:\Users\Lucas\Unb - Design\Quinto Semestre\Analise Grafica II`, só leitura)
 - **Arquivos permitidos (novos):** `src/content/projects/livroAdrianaVarejao.mdx`; imagens em `src/assets/img/LivroVarejao/`
 - **Arquivos permitidos (editar):** `src/lib/technologies.ts` (só ferramentas novas), `ROADMAP.md`
@@ -906,11 +906,19 @@ O case não pode sugerir que o sistema está em uso nem que teve impacto na empr
 4. Como creditar as obras da Adriana Varejão que aparecem nas fotos e páginas?
 5. `outcome` (opcional: sem ele, fica `pendente` e não aparece).
 
-**Decisão registrada:** `(pendente)`
+**Decisão registrada (autor):**
+
+1. O livro foi impresso, mas saiu com erros de impressão. Por isso as imagens do case são **mockups** feitos a partir dos PDFs finais (`MioloAdrianaVarejao.pdf` e `CapaAdrianaVarejao.pdf`), não fotos do impresso. As fotos de `fotos-impresso/` não entram.
+2. Memorial: os slides da entrega final (`SlidesAdrianaVarejao.pdf`) substituíram o memorial; o texto do case sai deles e da leitura do livro em `entregas/`.
+3. Papel: refinou a diagramação, montou o grid, desenvolveu o sumário e a lógica dos dois momentos. O case diz só o que o autor fez, sem destacar quem fez a capa. Ficha: Malu Clauzet de Oliveira, Maria Clara de Azevedo Lisboa e Vinicius Deleon Neri de Castro; Profa. Ana Mansur; período 2026.2.
+4. Crédito das obras: legenda com obra, ano e “© Adriana Varejão”; no fim do texto, uma frase geral (obras de Adriana Varejão, reproduzidas no livro só para fins acadêmicos; dados do site da artista, do Instituto Inhotim e da Galeria Gagosian). As fotos da artista ficam, com “autoria não identificada”. A capa usa detalhes de *Celacanto provoca maremoto* (confirmado pelo autor).
+5. `outcome`: fala do trabalho de diagramação no contexto da taça de cristal e da taça de cobre (funcionalidade × expressão) e de o livro ser uma exposição de bolso da artista; rascunho do agente, aprovado pelo autor. O autor confirmou os grampos no mockup e que a quarta capa também usa detalhes de *Celacanto provoca maremoto*.
+6. Imagens: capa fechada, capa aberta e os spreads 2–3, 6–7, 8–9, 10–11, 14–15, 16–17 e 18–19; as aberturas ficam fora da galeria. Cor `main` = azul `#153C62`; vinho `#63151D` como segunda cor.
+7. Depois do primeiro commit, o autor pediu o livro completo na galeria (folha de rosto, abertura 2 e colofão entraram), o case em 3º na lista (`order: 3`, depois do Contraverso e antes do Kinetic; os outros descem um) e o Affinity com ícone junto do Figma. O Affinity não está no Simple Icons: o ícone foi traçado do ícone do app enviado pelo autor e mapeado em `src/lib/technologies.ts`.
 
 **Fazer:**
 
-1. Com as respostas gravadas, criar o MDX no molde **Design** (D10), sem Protótipo Interativo; as telas viram páginas e fotos do livro (`section_titles.images`).
+1. Com as respostas gravadas, criar o MDX no molde **Design** (D10), sem Protótipo Interativo; as telas viram mockups das páginas do livro (`section_titles.images`).
 2. Texto a partir do memorial, sem inventar decisão de diagramação.
 3. Crédito das obras da artista e da capa como a resposta 3–4 mandar, nas legendas e no texto.
 4. Ficha, `design_system`, capa de marca e capa de hover no molde da fase.
