@@ -36,7 +36,7 @@ Não há `05-editorial-guidelines.md`: este repo não é caderno de notas.
 
 - Código e páginas: `src/`, `astro.config.mjs`, `package.json`; CSS global em `src/styles/` (tokens só em `tokens.css`)
 - Cases: `src/content/projects/*.mdx` + imagens em `src/assets/img/` (o Astro gera WebP; no MDX o caminho é `img/...`). `img/` na raiz só tem foto, og-image e favicon
-- CV: `public/Resume/CurriculoPT.pdf` (cópia de `Resume/`)
+- CV: página `src/pages/curriculo.astro` → `public/Resume/CurriculoPT.pdf` e `CurriculoEN.pdf` (cópias em `Resume/`). O PDF é estático: mudou o currículo ou o título/ordem/`summary` de um case, rode `npm run cv:pdf` e commite os PDFs e `scripts/cv-pdf-stamp.json` — senão o build falha
 - Spec: `docs/context/`
 - Não misturar copy de case na spec nem copiar o AgentHub para este repo
 
@@ -60,4 +60,5 @@ npm install
 npm run dev      # http://localhost:4321
 npm run build    # saída em dist/
 npm run preview
+npm run cv:pdf   # PDFs do currículo (PT e EN); precisa de Chrome/Edge, não roda na Vercel
 ```
