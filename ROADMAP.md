@@ -1082,7 +1082,7 @@ Regras para todas as tarefas desta fase:
 ### Tarefa 6.4 — Case Kinetic em inglês [ ]
 
 - **Tipo:** agente + revisão do autor
-- **Bloqueada por:** 6.1; a troca de capa do Kinetic em andamento precisa estar na `main` (conferir antes)
+- **Bloqueada por:** 6.1
 - **Docs obrigatórios:** `docs/context/02-content-model.md` (“Idioma dos cases”), `src/content/projects/kineticFitnessApp.mdx`
 - **Arquivos permitidos (novos):** `src/content/projects/en/kineticFitnessApp.mdx`
 - **Arquivos permitidos (editar):** `ROADMAP.md`
@@ -1134,7 +1134,7 @@ Regras para todas as tarefas desta fase:
 ### Tarefa 6.6 — Case Descubra Cerrado em inglês [ ]
 
 - **Tipo:** agente + revisão do autor
-- **Bloqueada por:** 6.1; a troca de capa do Descubra Cerrado em andamento precisa estar na `main` (conferir antes)
+- **Bloqueada por:** 6.1
 - **Docs obrigatórios:** `docs/context/02-content-model.md` (“Idioma dos cases”), `src/content/projects/descubraCerrado.mdx`
 - **Arquivos permitidos (novos):** `src/content/projects/en/descubraCerrado.mdx`
 - **Arquivos permitidos (editar):** `ROADMAP.md`
