@@ -16,7 +16,6 @@ const isFilled = (value?: string) => Boolean(value && value.trim() && value.trim
 const copy = {
 	pt: {
 		title: 'Olá, eu sou Lucas',
-		role: 'Designer UX/UI e desenvolvedor front-end em formação',
 		lead: 'Designer e desenvolvedor em formação (Design na UnB, Ciência da Computação no UniCEUB). Levo a interface do Figma até o app funcionando.',
 		viewProjects: 'Ver projetos',
 		downloadCv: 'Baixar currículo',
@@ -31,7 +30,6 @@ const copy = {
 	},
 	en: {
 		title: "Hi, I'm Lucas",
-		role: 'UX/UI designer and front-end developer in training',
 		lead: 'Designer and developer in training (Design at UnB, Computer Science at UniCEUB). I take the interface from Figma to a working app.',
 		viewProjects: 'View projects',
 		downloadCv: 'Download CV',
@@ -53,7 +51,6 @@ const t = useUi(Astro.currentLocale);
 	<section class="home-hero">
 		<div class="home-hero-text">
 			<h1 class="hero-title">{copy.title}</h1>
-			<p class="home-role">{copy.role}</p>
 			<p class="home-lead">{copy.lead}</p>
 			<div class="home-cta home-cta--hero">
 				<a class="btn-project" href="#projetos">{copy.viewProjects}</a>
@@ -117,18 +114,8 @@ const t = useUi(Astro.currentLocale);
 	}
 
 	.home-hero .hero-title {
-		margin: 0 0 var(--space-4);
-		color: var(--text);
-	}
-
-	/* Cargo logo abaixo do título, discreto para não competir com ele. */
-	.home-role {
 		margin: 0 0 var(--space-5);
-		font-size: var(--text-base);
-		font-weight: 500;
-		line-height: 1.4;
-		color: var(--muted);
-		text-wrap: balance;
+		color: var(--text);
 	}
 
 	/* Entrada em cascata do topo, uma vez por carregamento: 50ms entre itens. */
@@ -143,10 +130,6 @@ const t = useUi(Astro.currentLocale);
 
 	.home-hero-text > :nth-child(3) {
 		animation-delay: 100ms;
-	}
-
-	.home-hero-text > :nth-child(4) {
-		animation-delay: 150ms;
 	}
 
 	.home-photo {
