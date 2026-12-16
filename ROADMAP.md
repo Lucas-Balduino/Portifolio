@@ -88,6 +88,15 @@ Se a tarefa tiver **PARAR — decisão do autor** e **Decisão registrada:** `(p
 - [x] Tarefa 5.2 — Case Contraverso
 - [x] Tarefa 5.3 — Case EcoTrack Wert
 - [x] Tarefa 5.4 — Case Livro Adriana Varejão
+- [ ] Fase 6 — Cases em inglês
+- [ ] Tarefa 6.1 — Estrutura do case EN + Gêmeos Digitais CAL
+- [ ] Tarefa 6.2 — Case Contraverso em inglês
+- [ ] Tarefa 6.3 — Case Livro Adriana Varejão em inglês
+- [ ] Tarefa 6.4 — Case Kinetic em inglês
+- [ ] Tarefa 6.5 — Case Mapa Virtual do IdA em inglês
+- [ ] Tarefa 6.6 — Case Descubra Cerrado em inglês
+- [ ] Tarefa 6.7 — Case JetPack Guy em inglês
+- [ ] Tarefa 6.8 — Case EcoTrack Wert em inglês
 
 ### Decisões do autor
 
@@ -96,11 +105,15 @@ Se a tarefa tiver **PARAR — decisão do autor** e **Decisão registrada:** `(p
 | 2.1 | Gerenciador de pacotes (npm / pnpm / yarn) | **npm** |
 | 2.12 | Projeto Vercel e URL de produção | **https://lucasbalduino.vercel.app** |
 | 3.1 | Hex de acento + família display | **`#F5F5F6` + Inter** (Syne descartada; no B7 o autor decidiu manter a Inter também nos títulos — detalhes em `docs/context/04-design-system.md`) |
-| 4.3 | Quais cases ganham EN depois do fallback | `(pendente)` — não bloqueia 4.3 |
+| 4.3 | Quais cases ganham EN depois do fallback | **Todos podem; principais primeiro** (Fase 6) |
 | 5.1 | Acervo-CAL entra como case; papel; como citar o aprendizado; fotos com a equipe | **Entra agora, em andamento.** Papel: site + escaneamento + pós-processamento. Aprendizado de escaneamento = prática no projeto (não curso). Luara e Vinicius concordam com as fotos. `outcome` `(pendente)` — não bloqueia. Depois do primeiro commit: cor `main` = terracota do museu `#a9452c` (capas em terracota) e o case em 1º na lista (`order: 1`; os outros descem um) |
 | 5.2 | Contraverso: papel no grupo; cor principal (`#662483` provável, não confirmada); nomes da equipe e período como devem aparecer; `outcome` | **Papel:** todo o processo, do nome e dos pilares em diante; na reta final, refinou a marca e montou o manual. Cor `main` = `#662483`. Ficha com os nomes completos do grupo e da professora como estão nos arquivos do projeto; período 2026.2 (10/08 a 14/12/2026). `outcome`: rascunho do agente, aprovado pelo autor. Depois do primeiro commit, o autor pediu o manual da marca em PDF para baixar no fim do case. Depois do merge: o case em 2º na lista (`order: 2`, depois do CAL e antes do Kinetic; os outros descem um) |
 | 5.3 | EcoTrack: pode citar a Wert e o Banco do Brasil em público?; papel; quais telas e se o link do sistema (com login) aparece; `outcome` | **Citar a Wert:** sim; o projeto foi descontinuado e a Wert não vai usar o sistema. Banco do Brasil: não citar; o case diz “agências bancárias”, sem nome nem marca do banco nas telas. **Papel:** Scrum Master e code reviewer; desenhou todas as telas finais (Figma) e fez a implantação (Docker e HTTPS). **Ficha:** nomes da equipe e da professora como estão nos arquivos; agosto a dezembro de 2026. **Telas:** todas podem entrar; sem link do sistema (`live_url` vazio: era demonstração e a hospedagem vai expirar) e sem link do código. `outcome`: rascunho do agente, aprovado pelo autor. **Capa:** fundo petróleo `#0D3538` com a marca colorida |
 | 5.4 | Livro Adriana Varejão: livro impresso e fotografado; memorial; papel no grupo; como creditar as obras da artista; `outcome` | **Imagens:** o livro foi impresso, mas saiu com erros de impressão; o case usa **mockups** feitos dos PDFs finais, não fotos do impresso. **Memorial:** os slides da entrega final, que o substituem. **Papel:** refinou a diagramação, montou o grid, desenvolveu o sumário e a lógica dos dois momentos (sem destacar quem fez a capa). **Ficha:** nomes completos do grupo como no Contraverso (Vinicius sem acento), Profa. Ana Mansur, período 2026.2. **Crédito:** obra, ano e “© Adriana Varejão” nas legendas; fotos da artista ficam, com “autoria não identificada”; frase geral no fim do texto. Cor `main` = azul `#153C62`. `outcome`: rascunho do agente, aprovado pelo autor. Depois do primeiro commit: o case em 3º na lista (`order: 3`; os outros descem um) e o Affinity com ícone próprio, traçado do ícone enviado pelo autor |
+| 6.1 | Formato do case EN | **Collection de tradução `projectsEn`** em `src/content/projects/en/<slug>.mdx`, só texto; imagens, ordem e cores seguem no MDX PT (`02`) |
+| 6.x | Quais são os principais | **Os 4 primeiros da lista:** Gêmeos Digitais CAL, Contraverso, Livro Adriana Varejão, Kinetic (6.1–6.4) |
+| 6.x | Títulos em inglês | **Descritivos traduzidos, nomes próprios ficam**; currículo EN mostra o título EN. Título EN do CAL, do Livro e do IdA: `(pendente)` até o autor aprovar na tarefa. Cerrado: marca ou descritivo `(pendente)` |
+| Cases futuros | Quando entra o EN de um case novo | **Na mesma tarefa, depois do PT aprovado**, no mesmo PR; o autor revisa o inglês antes do merge |
 
 ---
 
@@ -724,7 +737,7 @@ Não reexecutar. Detalhe antigo não vira tarefa SDD.
 Regras para todos os cases desta fase:
 
 - Campos e moldes do `02` (ficha `summary`, `design_system` com uma cor `main`, D10). Sem campo novo na collection.
-- Case só em PT; `/en/projetos/<slug>` usa o fallback da 4.3 sem mudança. Sem MDX em EN.
+- Case só em PT; `/en/projetos/<slug>` usa o fallback da 4.3 sem mudança. Sem MDX em EN. (Valeu para 5.1–5.4. Case novo depois da Fase 5 inclui o EN: ver “Case novo” abaixo.)
 - `outcome`, `role`, `team` e `period` só com o que o autor confirmou; o resto fica `pendente` (não aparece). Sem métrica inventada.
 - Capa de marca (`image`, 1600×1000) e capa com as telas (`hover_image`) no molde das existentes (`src/assets/img/Kinetic/KineticMarca.png` e `KineticTelas.jpg`; `04`, linha Motion). Se o agente não conseguir reproduzir o molde, **PARAR** e pedir as duas imagens ao autor.
 - Decisões visuais que não mudam: acento branco monocromático, sem blockquote (`>`), raios 8/6px, fundo liso, 2 cards por linha em `/projetos`. A cor do projeto só entra pelo `main` (G1).
@@ -936,6 +949,268 @@ O case não pode sugerir que o sistema está em uso nem que teve impacto na empr
 - `npm run build`; abrir o case e conferir as legendas da galeria.
 
 **Commit sugerido:** `feat(5.4): adiciona case livro adriana varejao`
+
+---
+
+## Fase 6 — Cases em inglês
+
+**Objetivo:** dar a cada case uma versão em inglês em `/en/projetos/<slug>`, no lugar do fallback da 4.3, um case por tarefa. Primeiro os principais (Gêmeos Digitais CAL, Contraverso, Livro Adriana Varejão, Kinetic); depois o resto, na ordem do site. A 6.1 monta a estrutura junto com o CAL.
+**Pronto quando:** 6.1–6.8 aceitas, com o inglês de cada case revisado pelo autor. A fase pode ficar aberta depois da primeira leva (6.1–6.4): 6.5–6.8 não têm pressa.
+**Depende de:** Fase 5
+
+Regras para todas as tarefas desta fase:
+
+- Formato e regras de tradução: `docs/context/02-content-model.md`, seção “Idioma dos cases”. Um arquivo `src/content/projects/en/<slug>.mdx` por case, só com texto; imagens, `order`, cores e links ficam no MDX PT.
+- **Não editar o MDX PT** (`src/content/projects/*.mdx`) nem imagens. Erro no PT: avisar o autor no PR, não corrigir na tarefa.
+- Traduzir só o que o PT diz: sem frase, número ou reflexão nova. `outcome`, ficha e créditos dizem o mesmo que no PT.
+- Título: nome próprio fica igual (Contraverso, Kinetic, JetPack Guy, EcoTrack Wert); título descritivo é traduzido. O agente propõe o título EN e o autor aprova na revisão. A tarefa registra o título aprovado. Slug e URL não mudam.
+- Créditos de obras, nomes do design system, `title` de iframe e botões: regras do `02`.
+- Ficha EN coerente com o `summaryEn` do currículo (`src/pages/curriculo.astro`): o case pode ter mais detalhe, mas não pode contradizê-lo.
+- Case que está no currículo (os 3 primeiros da lista) com título EN diferente do PT: rodar `npm run cv:pdf` e commitar `public/Resume/CurriculoEN.pdf`, `Resume/CurriculoEN.pdf` (e o PT, se o script o regravar) e `scripts/cv-pdf-stamp.json`, senão o build falha.
+- **Revisão do autor:** o agente abre o PR com uma tabela PT | EN no corpo (título, `short_desc`, `outcome`, ficha, títulos de seção, legendas, nomes do design system e o corpo, seção por seção). O autor revisa o inglês no preview da Vercel. Pedido de ajuste: novo commit no mesmo PR. O `[x]` da tarefa entra no último commit do PR, **só depois de o autor dizer na conversa que aprovou o inglês**. O agente nunca marca a revisão como feita.
+- Uma tarefa = um case. Não traduzir o case seguinte na mesma conversa.
+
+### Tarefa 6.1 — Estrutura do case EN + Gêmeos Digitais CAL [ ]
+
+- **Tipo:** agente + revisão do autor
+- **Bloqueada por:** nada
+- **Docs obrigatórios:** `AGENTS.md`, `docs/context/02-content-model.md` (“Idioma dos cases”), `docs/context/06-roadmap-briefing.md`, `src/content.config.ts`, `src/pages/projetos/[slug].astro`, `src/i18n/ui.ts`, `src/pages/curriculo.astro`, `scripts/cv-pdf-stamp.mjs`
+- **Arquivos permitidos (novos):** `src/content/projects/en/gemeosDigitaisCAL.mdx`; um helper em `src/lib/` (ex.: `src/lib/project-locale.ts`)
+- **Arquivos permitidos (editar):** `src/content.config.ts`, `src/lib/projects.ts`, `src/pages/projetos/[slug].astro`, `src/pages/en/projetos/[slug].astro`, `src/pages/index.astro`, `src/pages/projetos.astro`, `src/pages/404.astro` (só se precisar do filtro), `src/components/ProjectCard.astro`, `ProjectRow.astro`, `CaseSummary.astro`, `DesignSystem.astro`, `Gallery.astro` (só o `lang`), `src/i18n/ui.ts`, `src/pages/curriculo.astro` (só o título EN), `scripts/cv-pdf-stamp.mjs`, PDFs do currículo e `scripts/cv-pdf-stamp.json` (se o título mudar), `docs/context/02-content-model.md` (só se a implementação mudar um detalhe do formato), `ROADMAP.md`
+
+**Decisão registrada (autor):**
+
+1. Formato: collection de tradução `projectsEn` em `src/content/projects/en/<slug>.mdx`, só com texto (campos no `02`).
+2. Principais, nesta ordem: Gêmeos Digitais CAL, Contraverso, Livro Adriana Varejão, Kinetic.
+3. Títulos descritivos são traduzidos; nomes próprios ficam. O currículo EN mostra o título EN.
+4. Título EN do CAL: `(pendente)` — o agente propõe, o autor aprova na revisão.
+
+**Fazer:**
+
+1. `src/content.config.ts`: o loader do `projects` passa a `*.mdx` (só a pasta raiz); nova collection `projectsEn` (loader em `./src/content/projects/en`) com o schema de texto do `02`.
+2. Helper que, para um case e um locale, devolve o texto EN quando existe e o PT quando não existe, mais a língua do conteúdo (`undefined` com EN; `pt-BR` no fallback). As legendas entram pelo `src`; os nomes de cor e os papéis de fonte, pelo hex e pela família. O build falha, com o nome do arquivo, se um EN tiver slug, `src`, hex ou família sem par no PT, ou se faltar legenda EN para uma imagem do PT.
+3. A página do case usa o helper: sem aviso da 4.3 e sem `lang="pt-BR"` quando há EN; título, descrição e Open Graph em EN; o “próximo projeto” em EN quando o próximo tiver EN. Os componentes recebem a língua do conteúdo por case, não mais só pelo locale (`t.contentLang`).
+4. Home e `/projetos` (PT e EN): o card usa o texto EN do case em `/en/`, e o PT com `lang="pt-BR"` no resto. Nenhum card duplicado.
+5. Currículo EN: o título do case vem do EN quando existe. `scripts/cv-pdf-stamp.mjs` passa a incluir os MDX de `src/content/projects/en/` (mesmos campos: `title`, `slug`, `order`, `summary`).
+6. Traduzir o CAL em `src/content/projects/en/gemeosDigitaisCAL.mdx`: título (propor), `short_desc`, `outcome` (se o PT tiver), ficha, títulos de seção, legenda de todas as imagens, nomes do design system e o corpo inteiro.
+7. Depois do título aprovado: `npm run cv:pdf` (o CAL está no currículo) e commitar os PDFs e o carimbo.
+8. PR com a tabela PT | EN (regras da fase).
+
+**Fora de escopo:** traduzir outro case; mudar o fallback da 4.3 para os cases sem EN; mexer no MDX PT, em imagens ou no `summaryEn` do currículo; sitemap e `hreflang` (já cobrem as duas línguas); ES.
+
+**Critérios de aceite:**
+
+- `npm run build` passa, sem `CV_PDF_STALE_OK`.
+- `/en/projetos/gemeosDigitaisCAL`: sem o aviso “only available in Portuguese”, `<html lang="en">` e nenhum `lang="pt-BR"` no conteúdo do case; `<title>` e `og:description` em inglês; ficha, legendas, `alt` e design system em inglês.
+- `/en/projetos/kineticFitnessApp` (sem EN) igual a antes: aviso da 4.3 e texto PT com `lang="pt-BR"`.
+- `/projetos/gemeosDigitaisCAL` (PT) sem mudança visível.
+- `/en` e `/en/projetos`: card do CAL em inglês, os outros em PT com `lang="pt-BR"`; `/projetos` e `/en/projetos` com os mesmos 8 cases, sem duplicata; sitemap com as mesmas URLs de antes.
+- Teste negativo: tirar uma imagem da galeria EN faz o build falhar com o nome do arquivo (desfazer depois).
+- `/en/curriculo` mostra o título EN aprovado do CAL; o PDF EN bate com a página.
+- O autor aprovou o inglês na conversa (o agente não marca sozinho). Título aprovado registrado no item 4 da Decisão.
+
+**Como testar:**
+
+- `npm run build`; em `dist/`, procurar `lang="pt-BR"` e “only available in Portuguese” no HTML do CAL EN (nenhum) e do Kinetic EN (os dois).
+- `npm run dev`: abrir o CAL em PT e EN, `/en`, `/en/projetos`, `/en/curriculo`; navegar pela galeria EN e conferir o `alt` das imagens.
+- Contar as entradas de case em `dist/sitemap.xml` antes e depois (16).
+
+**Commit sugerido:** `feat(6.1): adiciona estrutura de case em ingles e traduz o cal`
+
+### Tarefa 6.2 — Case Contraverso em inglês [ ]
+
+- **Tipo:** agente + revisão do autor
+- **Bloqueada por:** 6.1
+- **Docs obrigatórios:** `docs/context/02-content-model.md` (“Idioma dos cases”), `src/content/projects/contraverso.mdx`, `src/content/projects/en/gemeosDigitaisCAL.mdx` (molde da 6.1)
+- **Arquivos permitidos (novos):** `src/content/projects/en/contraverso.mdx`
+- **Arquivos permitidos (editar):** `ROADMAP.md`
+
+**Decisão registrada:** título fica “Contraverso” (nome próprio).
+
+**Fazer:**
+
+1. Traduzir o case inteiro no formato do `02`.
+2. Botão do manual da marca: texto em inglês com “(in Portuguese)”; o PDF não muda.
+3. PR com a tabela PT | EN.
+
+**Fora de escopo:** traduzir o manual da marca; outros cases.
+
+**Critérios de aceite:**
+
+- `npm run build` passa; `/en/projetos/contraverso` sem aviso e sem `lang="pt-BR"` no conteúdo; legendas e `alt` em inglês.
+- Nomes da equipe e da professora iguais ao PT.
+- O autor aprovou o inglês na conversa.
+
+**Como testar:**
+
+- `npm run build`; abrir o case em EN e baixar o manual pelo botão.
+
+**Commit sugerido:** `feat(6.2): traduz case contraverso para ingles`
+
+### Tarefa 6.3 — Case Livro Adriana Varejão em inglês [ ]
+
+- **Tipo:** agente + revisão do autor
+- **Bloqueada por:** 6.1
+- **Docs obrigatórios:** `docs/context/02-content-model.md` (“Idioma dos cases”), `src/content/projects/livroAdrianaVarejao.mdx`, decisão 5.4 (crédito das obras)
+- **Arquivos permitidos (novos):** `src/content/projects/en/livroAdrianaVarejao.mdx`
+- **Arquivos permitidos (editar):** PDFs do currículo e `scripts/cv-pdf-stamp.json` (o case está no currículo e o título é traduzido), `ROADMAP.md`
+
+**Decisão registrada:** título descritivo, traduzido. Título EN: `(pendente)` — o agente propõe, o autor aprova.
+
+**Fazer:**
+
+1. Traduzir o case inteiro no formato do `02`.
+2. Créditos (decisão 5.4): título da obra no original, em itálico; ano e “© Adriana Varejão” iguais; “autoria não identificada” → “photographer unknown”; a frase geral de crédito no fim do texto, traduzida.
+3. Depois do título aprovado: `npm run cv:pdf` e commitar os PDFs e o carimbo.
+4. PR com a tabela PT | EN.
+
+**Fora de escopo:** traduzir títulos de obras; outros cases.
+
+**Critérios de aceite:**
+
+- `npm run build` passa; `/en/projetos/livroAdrianaVarejao` sem aviso e sem `lang="pt-BR"` no conteúdo.
+- Toda legenda com obra da artista mantém título original, ano e “© Adriana Varejão”.
+- `/en/curriculo` mostra o título EN aprovado.
+- O autor aprovou o inglês na conversa.
+
+**Como testar:**
+
+- `npm run build`; conferir as legendas da galeria EN uma a uma contra as do PT.
+
+**Commit sugerido:** `feat(6.3): traduz case livro adriana varejao para ingles`
+
+### Tarefa 6.4 — Case Kinetic em inglês [ ]
+
+- **Tipo:** agente + revisão do autor
+- **Bloqueada por:** 6.1
+- **Docs obrigatórios:** `docs/context/02-content-model.md` (“Idioma dos cases”), `src/content/projects/kineticFitnessApp.mdx`
+- **Arquivos permitidos (novos):** `src/content/projects/en/kineticFitnessApp.mdx`
+- **Arquivos permitidos (editar):** `ROADMAP.md`
+
+**Decisão registrada:** título fica “Kinetic — Fitness App” (nome próprio).
+
+**Fazer:**
+
+1. Traduzir o case inteiro no formato do `02`, com o `title` do iframe do Figma e o botão “Abrir em tela cheia no Figma” em inglês.
+2. Seções `pendente` no PT continuam ausentes no EN.
+3. PR com a tabela PT | EN.
+
+**Fora de escopo:** escrever Processo ou Resultado que o PT não tem; outros cases.
+
+**Critérios de aceite:**
+
+- `npm run build` passa; `/en/projetos/kineticFitnessApp` sem aviso e sem `lang="pt-BR"` no conteúdo; protótipo do Figma abre.
+- O autor aprovou o inglês na conversa.
+
+**Como testar:**
+
+- `npm run build`; abrir o case em EN e o protótipo.
+
+**Commit sugerido:** `feat(6.4): traduz case kinetic para ingles`
+
+### Tarefa 6.5 — Case Mapa Virtual do IdA em inglês [ ]
+
+- **Tipo:** agente + revisão do autor
+- **Bloqueada por:** 6.1
+- **Docs obrigatórios:** `docs/context/02-content-model.md` (“Idioma dos cases”), `src/content/projects/mapaVirtualIdA.mdx`
+- **Arquivos permitidos (novos):** `src/content/projects/en/mapaVirtualIdA.mdx`
+- **Arquivos permitidos (editar):** `ROADMAP.md`
+
+**Decisão registrada:** título descritivo, traduzido (“IdA” fica). Título EN: `(pendente)` — o agente propõe, o autor aprova.
+
+**Fazer:** traduzir o case inteiro no formato do `02`, com iframe e botão do Figma em inglês; PR com a tabela PT | EN.
+
+**Fora de escopo:** outros cases.
+
+**Critérios de aceite:**
+
+- `npm run build` passa; `/en/projetos/mapaVirtualIdA` sem aviso e sem `lang="pt-BR"` no conteúdo.
+- O autor aprovou o inglês na conversa.
+
+**Como testar:** `npm run build`; abrir o case em EN e o protótipo.
+
+**Commit sugerido:** `feat(6.5): traduz case mapa virtual do ida para ingles`
+
+### Tarefa 6.6 — Case Descubra Cerrado em inglês [ ]
+
+- **Tipo:** agente + revisão do autor
+- **Bloqueada por:** 6.1
+- **Docs obrigatórios:** `docs/context/02-content-model.md` (“Idioma dos cases”), `src/content/projects/descubraCerrado.mdx`
+- **Arquivos permitidos (novos):** `src/content/projects/en/descubraCerrado.mdx`
+- **Arquivos permitidos (editar):** `ROADMAP.md`
+
+**Decisão registrada:** “Descubra Cerrado” é nome da marca do projeto ou título descritivo? `(pendente)` — perguntar ao autor antes de traduzir o título.
+
+**Fazer:** traduzir o case inteiro no formato do `02`, com iframes e botão do Figma em inglês; PR com a tabela PT | EN.
+
+**Fora de escopo:** traduzir textos dentro das imagens; outros cases.
+
+**Critérios de aceite:**
+
+- `npm run build` passa; `/en/projetos/descubraCerrado` sem aviso e sem `lang="pt-BR"` no conteúdo.
+- O autor aprovou o inglês na conversa.
+
+**Como testar:** `npm run build`; abrir o case em EN e os dois protótipos.
+
+**Commit sugerido:** `feat(6.6): traduz case descubra cerrado para ingles`
+
+### Tarefa 6.7 — Case JetPack Guy em inglês [ ]
+
+- **Tipo:** agente + revisão do autor
+- **Bloqueada por:** 6.1
+- **Docs obrigatórios:** `docs/context/02-content-model.md` (“Idioma dos cases”), `src/content/projects/jetPackGuy.mdx`
+- **Arquivos permitidos (novos):** `src/content/projects/en/jetPackGuy.mdx`
+- **Arquivos permitidos (editar):** `ROADMAP.md`
+
+**Decisão registrada:** título fica “JetPack Guy” (nome próprio).
+
+**Fazer:** traduzir o case inteiro no formato do `02` (Como Executar com os comandos iguais); PR com a tabela PT | EN.
+
+**Fora de escopo:** traduzir o jogo; outros cases.
+
+**Critérios de aceite:**
+
+- `npm run build` passa; `/en/projetos/jetPackGuy` sem aviso e sem `lang="pt-BR"` no conteúdo; botão “Jogar” em inglês continua carregando o jogo.
+- O autor aprovou o inglês na conversa.
+
+**Como testar:** `npm run build`; abrir o case em EN e jogar.
+
+**Commit sugerido:** `feat(6.7): traduz case jetpack guy para ingles`
+
+### Tarefa 6.8 — Case EcoTrack Wert em inglês [ ]
+
+- **Tipo:** agente + revisão do autor
+- **Bloqueada por:** 6.1
+- **Docs obrigatórios:** `docs/context/02-content-model.md` (“Idioma dos cases”), `src/content/projects/ecoTrack.mdx`, decisão 5.3
+- **Arquivos permitidos (novos):** `src/content/projects/en/ecoTrack.mdx`
+- **Arquivos permitidos (editar):** `ROADMAP.md`
+
+**Decisão registrada:** título fica “EcoTrack Wert” (nome próprio).
+
+**Fazer:** traduzir o case inteiro no formato do `02`; manter as restrições da 5.3 (sem nome do banco: “bank branches”; não sugerir que o sistema está em uso); PR com a tabela PT | EN.
+
+**Fora de escopo:** link do sistema ou do código; outros cases.
+
+**Critérios de aceite:**
+
+- `npm run build` passa; `/en/projetos/ecoTrack` sem aviso e sem `lang="pt-BR"` no conteúdo.
+- Nenhuma menção ao Banco do Brasil; a frase de encerramento diz que o sistema foi descontinuado.
+- O autor aprovou o inglês na conversa.
+
+**Como testar:** `npm run build`; procurar “Banco do Brasil” e “BB” no MDX EN.
+
+**Commit sugerido:** `feat(6.8): traduz case ecotrack para ingles`
+
+---
+
+## Case novo (depois da Fase 5)
+
+Case novo entra como tarefa nova, no padrão da Fase 5 (decisões do autor, regras da Fase 5, um case por tarefa), com uma diferença (decisão do autor): **a versão EN é a última etapa da tarefa.**
+
+- Depois que o autor aprovar o texto PT, o agente cria `src/content/projects/en/<slug>.mdx` no formato do `02`, no mesmo PR.
+- O autor revisa o inglês antes do merge; o `[x]` só entra depois do sim dele (regras da Fase 6).
+- Aceite da tarefa inclui `/en/projetos/<slug>` sem o aviso da 4.3.
+- Exige a estrutura da 6.1: case novo antes da 6.1 aceita fica só em PT, e o EN entra numa tarefa da Fase 6.
 
 ---
 

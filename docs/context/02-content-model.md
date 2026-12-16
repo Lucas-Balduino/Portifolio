@@ -107,15 +107,54 @@ A ordem das seções `##` segue um de dois moldes. A barra de seções do case l
 
 Não usar os títulos genéricos "Introdução", "Ideia Principal" nem "Imagens". `section_titles.main_idea` diz depois de qual seção entram o design system e as telas; `section_titles.images` dá o título das telas (padrão: "Telas").
 
-### Idioma dos cases (4.3)
+### Idioma dos cases (4.3 e Fase 6)
 
-Os MDX são escritos só em português. Em `/en/projetos/<slug>` o case aparece em português, sem tradução inventada:
+O MDX em português (`src/content/projects/<slug>.mdx`) é a fonte do case. A versão em inglês é opcional por case (decisão do autor em 16/12/2026: todos podem ganhar EN, os principais primeiro).
+
+**Case sem versão EN (fallback da 4.3, continua valendo).** Em `/en/projetos/<slug>` o case aparece em português, sem tradução inventada:
 
 - Antes do título, um aviso em inglês: "This case study is only available in Portuguese for now."
 - O texto que vem do MDX (título, `outcome`, `short_desc`, valores da ficha, seções, legendas das telas, nomes do design system, próximo projeto) leva `lang="pt-BR"`, para leitor de tela e buscadores.
 - Os rótulos da página (ficha, barra de seções, galeria, botões, próximo projeto) ficam em inglês, em `src/i18n/ui.ts` (`caseStudy`).
 
-Não há campo de idioma na collection, porque nenhum case tem corpo em inglês. Quais cases ganham versão em inglês: `pendente`. O formato do corpo EN também é `pendente`: arquivo separado por idioma ou campo no frontmatter, a decidir junto com o primeiro case traduzido. Até lá, nenhum campo novo.
+**Case com versão EN (Fase 6; a estrutura entra na tarefa 6.1).** Collection de tradução `projectsEn`, um arquivo por case traduzido em `src/content/projects/en/<slug>.mdx`, com o mesmo nome de arquivo e o mesmo `slug` do PT. O loader do `projects` passa a ler só a pasta raiz (`*.mdx`), para o EN não virar case duplicado. O arquivo EN guarda **só texto**:
+
+```text
+slug: string                    # igual ao do PT; o build falha se não existir case PT
+title: string                   # nome próprio fica igual ao PT (Contraverso, Kinetic,
+                                # JetPack Guy, EcoTrack Wert); título descritivo é
+                                # traduzido (ex.: Livro Adriana Varejão, Mapa Virtual
+                                # do IdA). O EN de cada título: o agente propõe, o
+                                # autor aprova na revisão. O slug e a URL não mudam.
+short_desc: string
+outcome: string opcional        # mesma regra do PT: só o que o autor aprovou
+section_titles: objeto opcional # mesmas chaves do PT
+summary: objeto opcional        # mesmas chaves do PT; nomes de pessoas, disciplinas
+                                # com nome próprio e instituições não se traduzem
+gallery: [{src, caption}]       # mesmos `src` do PT, um por imagem; a legenda EN
+                                # também vira o alt. O build falha se faltar ou
+                                # sobrar `src`
+design_system: objeto opcional  # title?, colors[{hex, name}], fonts[{family, role}],
+                                # link?{label}: ligados ao PT pelo hex e pela família;
+                                # hex, família, pesos e href não são repetidos
+corpo                           # as mesmas seções `##`/`###`, na mesma ordem do PT
+```
+
+Tudo o que não é texto (imagens, `image`, `hover_image`, `order`, `technologies`, `repo_url`, `live_url`, `playable`, hex, fontes, cor `main`) fica só no MDX PT, e o EN herda. Mudou a ordem, uma imagem ou uma cor no PT: o EN não precisa mudar. Mudou o texto do PT: o EN do mesmo case precisa acompanhar (o agente avisa no PR).
+
+Na página EN de um case traduzido: sem aviso, sem `lang="pt-BR"` nos trechos (a página inteira fica `lang="en"`), e o texto EN também no card da home e de `/en/projetos`, no `<title>`, na descrição/Open Graph e no “próximo projeto”. `hreflang` e sitemap já listam as duas línguas de todos os cases e não mudam.
+
+**Regras de tradução:**
+
+- Só traduzir o que está no PT. Sem frase, número ou reflexão nova; sem “melhorar” o case no inglês.
+- Créditos de obras: título da obra no original, em itálico (*Celacanto provoca maremoto*); ano e “© Adriana Varejão” iguais; “autoria não identificada” vira “photographer unknown”.
+- Nomes do design system: nome da cor e papel da fonte em inglês; hex e família iguais.
+- HTML dentro do corpo: `title` de iframe do Figma e texto de botão em inglês. Arquivo que só existe em PT (ex.: manual do Contraverso) continua o mesmo, com “(in Portuguese)” no botão.
+- Currículo EN: lê o título EN quando existe. O `summaryEn` de `src/pages/curriculo.astro` continua como resumo próprio do currículo, e o case EN não pode contradizê-lo. O carimbo do PDF (`scripts/cv-pdf-stamp.mjs`) passa a incluir `src/content/projects/en/`: título EN novo em case do currículo pede `npm run cv:pdf`.
+
+**Revisão:** o agente traduz e o autor revisa o inglês antes do merge, como na 4.2. O agente não marca a tradução como revisada nem aprovada.
+
+**Case novo (depois da Fase 5):** a versão EN é a última etapa da tarefa do case. Depois que o autor aprovar o texto PT, o agente cria o arquivo EN no mesmo PR, e o autor revisa o inglês antes do merge.
 
 ### Página estática (não é collection)
 
