@@ -17,12 +17,12 @@ Recrutadores e o próprio autor precisam de um lugar único onde case studies (F
 
 O artefato útil **já existe** (site no ar, inscrição CEIA enviada, Fase E do ROADMAP antigo fechada). O próximo passo não é “começar um site”: é **migrar o mesmo conteúdo** para a stack decidida no Checkpoint A (Astro + MDX + Vercel), depois identidade dark-first e i18n PT+EN. Loop: uma tarefa SDD → aceite testável → um commit. Conteúdo novo só quando o autor tiver case real; não preencher vitrine por quota.
 
-Migração, identidade e i18n (Fases 2–4) estão cumpridas. Agora (Fase 5, decisão do autor em 03/12/2026) entram **cases novos**, um por tarefa, começando pelo Acervo-CAL — prova do vínculo com a extensão da UnB e resultado público.
+Migração, identidade e i18n (Fases 2–4) estão cumpridas, e os cases novos da Fase 5 (decisão do autor em 03/12/2026) também. Agora (Fase 6, decisão do autor em 16/12/2026) os cases ganham **versão em inglês**, um por tarefa, começando pelos principais (Gêmeos Digitais CAL, Contraverso, Livro Adriana Varejão, Kinetic) — o site já está em EN, mas os cases ainda abrem em português com aviso. Daqui em diante, todo case novo inclui o inglês.
 
 ## Escopo — dentro (agora)
 
-1. Adicionar cases novos à collection `projects`, um por tarefa, só com fatos confirmados pelo autor: Acervo-CAL primeiro; Contraverso, EcoTrack e o livro da Adriana Varejão quando as decisões deles estiverem registradas no ROADMAP.
-2. Cases de design gráfico e editorial entram como cases normais, sem agrupamento nem collection própria.
+1. Versão em inglês dos cases, uma por tarefa, sem acrescentar nada ao PT; o autor revisa o inglês antes do merge.
+2. Case novo, quando houver: em PT e em EN na mesma tarefa, só com fatos confirmados pelo autor. Cases de design gráfico e editorial entram como cases normais, sem agrupamento nem collection própria.
 3. Manter spec (`docs/context/`) e lista executável (`ROADMAP.md`) em dia com cada case.
 
 ## Escopo — fora (agora)
